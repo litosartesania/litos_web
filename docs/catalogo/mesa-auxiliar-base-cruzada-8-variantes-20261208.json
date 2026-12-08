@@ -1,0 +1,73 @@
+{
+  "product_id": "mesa-auxiliar-base-cruzada",
+  "edition": "2026-12-08",
+  "category": "conceptual illustrations",
+  "notes": "Independent original vector illustrations for eight materials; not photographs or verified samples. The original November travertine PNG remains unchanged.",
+  "original_travertine": "assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png",
+  "images": [
+    {
+      "stone_id": "caliza",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__caliza.svg",
+      "git_blob_sha": "819d22e7b06079ed47412e59e6285d7bb9b2ec29",
+      "size_bytes": 28836,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "stone_id": "macael",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__macael.svg",
+      "git_blob_sha": "bb2966ea678d9052302bbce1a1df9b925272ed97",
+      "size_bytes": 19317,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "stone_id": "carrara",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__carrara.svg",
+      "git_blob_sha": "c168a0ad5fef4201c9f9b01d6cd5864fe29594eb",
+      "size_bytes": 17576,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "stone_id": "marquina",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__marquina.svg",
+      "git_blob_sha": "1613adb1942e675bddcb01131828c0e33f08b63c",
+      "size_bytes": 15049,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "stone_id": "granito",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__granito.svg",
+      "git_blob_sha": "9991da2a457fb8890ec10c8adfc453b6c70af4bf",
+      "size_bytes": 133093,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "stone_id": "cuarcita",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__cuarcita.svg",
+      "git_blob_sha": "c71be27973daf8464920c8c30161c8ab2dbe0e56",
+      "size_bytes": 18478,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "stone_id": "calacatta",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__calacatta.svg",
+      "git_blob_sha": "9f87ed7d735cfe39c84010431ea8532c6475de09",
+      "size_bytes": 15544,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "stone_id": "verde-alpi",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__verde-alpi.svg",
+      "git_blob_sha": "46145a6f715ae30d159e4487dcd737112781bf67",
+      "size_bytes": 18558,
+      "width": 1254,
+      "height": 1254
+    }
+  ]
+}
