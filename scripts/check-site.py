@@ -61,6 +61,19 @@ for item in stone_metal_images:
  assert webp_dimensions(blob)==(item['width'],item['height']) and min(item['width'],item['height'])>=1024,('stone-and-metal image dimensions',path)
 stone_metal_bytes=sum(i['size_bytes'] for i in stone_metal_images)
 expected.update(stone_metal_paths)
+# Product 22 keeps its approved travertine PNG and adds eight distinct conceptual
+# stone textures; they must be actual render files, not a CSS hue filter.
+base_cross_ids=stone_metal_ids-{'travertino'}
+base_cross_paths={'assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.webp' for stone in base_cross_ids}
+base_cross_sizes=[]
+for path in sorted(base_cross_paths):
+ blob=(root/path).read_bytes()
+ assert len(blob)>25000 and webp_dimensions(blob)==(1408,1408),('crossed-base material view',path)
+ assert (root/'catalogo-precios.js').read_text(encoding='utf-8').count(path)==1,('crossed-base mapping missing',path)
+ base_cross_sizes.append(len(blob))
+assert len(base_cross_sizes)==8
+assert len({hashlib.sha256((root/path).read_bytes()).hexdigest() for path in base_cross_paths})==8,'crossed-base images are duplicated'
+expected.update(base_cross_paths)
 engraving_paths={'assets/grabados/'+name+'.webp' for name in ('si-mural-jardin','si-placa-a3','paisaje-grabado','velero-grabado')}
 expected.update(engraving_paths)
 tessera_paths={'assets/teselas/'+name+'.webp' for name in ('hero-velero','motivos-geometricos','paisajes','elementos-naturales','inspiracion-clasica','mosaico-piscina-peces-circular')}
@@ -334,8 +347,8 @@ for item in items:
  data=f.read_bytes()
  assert len(data)==item['size_bytes'], ('wrong PNG size',item['path'])
  assert hashlib.sha256(data).hexdigest()==item['sha256'], ('wrong PNG SHA-256',item['path'])
-assert sum((root/p).stat().st_size for p in actual-variants-plan_paths-review_paths-selection_paths-extra_paths-new_drawings-mesa_aux_paths-mesa_bal_paths-new80_paths-bandeja_paths-macetero_paths-memorial_paths-hq_images-stone_metal_paths-engraving_paths-tessera_paths)<2500000, 'non-variant site unexpectedly large'
-assert sum((root/p).stat().st_size for p in actual)<sum(i['size_bytes'] for i in items)+sum(p['size_bytes'] for p in plans)+sum(i['size_bytes'] for i in corrections)+sum(i['size_bytes'] for i in selection)+sum(i['size_bytes'] for i in extra_selection)+sum(i['size_bytes'] for i in selected_drawings)+sum(i['size_bytes'] for i in mesa_aux_photos)+sum(i['size_bytes'] for i in mesa_bal_photos)+sum(i['size_bytes'] for i in new80)+sum(i['size_bytes'] for i in bandeja_images)+sum(i['size_bytes'] for i in macetero_images)+2500000+memorial_bytes+sum((root/p).stat().st_size for p in hq_images)+stone_metal_bytes+sum((root/p).stat().st_size for p in engraving_paths)+sum((root/p).stat().st_size for p in tessera_paths), 'site package unexpectedly large'
+assert sum((root/p).stat().st_size for p in actual-variants-plan_paths-review_paths-selection_paths-extra_paths-new_drawings-mesa_aux_paths-mesa_bal_paths-new80_paths-bandeja_paths-macetero_paths-memorial_paths-hq_images-stone_metal_paths-base_cross_paths-engraving_paths-tessera_paths)<2500000, 'non-variant site unexpectedly large'
+assert sum((root/p).stat().st_size for p in actual)<sum(i['size_bytes'] for i in items)+sum(p['size_bytes'] for p in plans)+sum(i['size_bytes'] for i in corrections)+sum(i['size_bytes'] for i in selection)+sum(i['size_bytes'] for i in extra_selection)+sum(i['size_bytes'] for i in selected_drawings)+sum(i['size_bytes'] for i in mesa_aux_photos)+sum(i['size_bytes'] for i in mesa_bal_photos)+sum(i['size_bytes'] for i in new80)+sum(i['size_bytes'] for i in bandeja_images)+sum(i['size_bytes'] for i in macetero_images)+2500000+memorial_bytes+sum((root/p).stat().st_size for p in hq_images)+stone_metal_bytes+sum(base_cross_sizes)+sum((root/p).stat().st_size for p in engraving_paths)+sum((root/p).stat().st_size for p in tessera_paths), 'site package unexpectedly large'
 htmls={p:(root/p).read_text() for p in pages}
 # Canonical global navigation must remain byte-equivalent across all pages
 # except the current-page accessibility marker.
