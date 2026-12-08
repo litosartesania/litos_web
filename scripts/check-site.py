@@ -442,14 +442,12 @@ assert 'arte funerario' in htmls['index.html'].lower() and 'mobiliario' in htmls
 for page in ('index.html','funerario.html','mobiliario.html'):
  assert len(parsers[page].forms)==1,(page,'one contact form expected')
  form=parsers[page].forms[0]
- assert form.get('id')=='contact-form' and 'data-litos-contact' in form,(page,'contact mockup expected')
- assert not form.get('action') and not form.get('method'),(page,'network submit forbidden')
- assert 'type="submit" disabled' in htmls[page],(page,'fail closed without JavaScript')
- assert 'data-litos-contact-preview' in form and 'inert' in form and form.get('aria-hidden')=='true',(page,'mockup must be noninteractive')
- assert 'data-litos-public-preview="true"' in htmls[page],(page,'noncommercial status marker missing')
- assert 'public-preview-note' not in htmls[page],(page,'obsolete top banner still rendered')
- assert 'mailto:' not in htmls[page],(page,'commercial email link forbidden in public preview')
+ assert form.get('id')=='contact-form' and 'data-litos-contact' in form,(page,'contact form expected')
+ assert form.get('action')=='https://formsubmit.co/litos.artesania@gmail.com' and form.get('method')=='POST',(page,'real email endpoint missing')
+ assert 'type="submit" disabled' not in htmls[page] and 'inert' not in form,(page,'contact form remains disabled')
  assert 'id="contact-privacy"' in htmls[page],(page,'consent missing')
+ assert 'data-litos-public-preview="true"' in htmls[page]
+ assert 'public-preview-note' not in htmls[page]
  assert 'solicitar presupuesto' not in htmls[page].lower(),(page,'outdated CTA')
  assert 'class="project-status"' not in htmls[page] and 'class="made-to-measure"' not in htmls[page],(page,'obsolete blocks')
 assert 'FormSubmit' in htmls['privacidad.html'] and 'litos.artesania@gmail.com' in htmls['privacidad.html']
