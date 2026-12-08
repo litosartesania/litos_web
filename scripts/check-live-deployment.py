@@ -46,7 +46,7 @@ FILES = {
     "mobiliario.html": (
         "id=\"material-picker\"",
         "styles.css?v=litos-piedra-metal-20261208",
-        "catalogo-precios.js?v=stone-piedra-metal-20261208",
+        "catalogo-precios.js?v=base-cross-9-20261208",
         "Colección conceptual · 25 productos · 9 piedras · 21 planos",
         'class="catalog-workspace"',
         'action="https://formsubmit.co/litos.artesania@gmail.com"',
@@ -93,6 +93,8 @@ FILES = {
         "mesa-centro-mon__calacatta",
         "mesa-centro-red__calacatta",
         "macetero__verde-alpi",
+        "mesa-auxiliar-base-cruzada__marquina.webp",
+        "mesa-auxiliar-base-cruzada__verde-alpi.webp",
         "mesa-auxiliar-base-cruzada.png",
         "mesa-parchis-taracea-piedra.png",
         "ajedrez-blanco-negro.webp",
@@ -189,6 +191,16 @@ def check(attempt):
         actual = read_live(path, attempt)
         assert len(actual) == item["bytes"] and hashlib.sha256(actual).hexdigest() == item["sha256"], ("memorial asset mismatch", path)
     script = read_live("catalogo-precios.js", attempt).decode("utf-8")
+    # Product 22: verify the eight published material views are real, distinct image files.
+    other_stones=('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi')
+    hashes=set()
+    for stone in other_stones:
+        path='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.webp'
+        assert script.count(path)==1,('missing product 22 material image',path)
+        blob=read_live(path,attempt)
+        assert blob[:4]==b'RIFF' and blob[8:12]==b'WEBP' and len(blob)>25000,('bad product 22 image',path)
+        hashes.add(hashlib.sha256(blob).hexdigest())
+    assert len(hashes)==8,'duplicate product 22 material views'
     for item in STONE_METAL['images']:
         path=item['path']
         assert script.count(path)==1,('stone-and-metal image mapping missing or duplicated',path)
