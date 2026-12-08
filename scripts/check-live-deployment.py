@@ -191,6 +191,7 @@ def check(attempt):
         target="assets/catalogo/conceptos/20261108/"+name
         data=read_live(target,attempt)
         assert len(data)==size and hashlib.sha256(data).hexdigest()==digest,(target,"published asset mismatch")
+    script = read_live("catalogo-precios.js", attempt).decode("utf-8")
     for item in CROSS_BASE['images']:
         path=item['path']
         assert script.count(path)==1,('missing or duplicated cross-base material path',path)
@@ -203,7 +204,6 @@ def check(attempt):
         assert path.startswith("assets/funerario/") and ".." not in Path(path).parts, ("unexpected memorial path", path)
         actual = read_live(path, attempt)
         assert len(actual) == item["bytes"] and hashlib.sha256(actual).hexdigest() == item["sha256"], ("memorial asset mismatch", path)
-    script = read_live("catalogo-precios.js", attempt).decode("utf-8")
     for item in STONE_METAL['images']:
         path=item['path']
         assert script.count(path)==1,('stone-and-metal image mapping missing or duplicated',path)
