@@ -357,6 +357,23 @@ with sync_playwright() as app:
     assert form.locator('button[type="submit"]').is_enabled()
     assert form.get_attribute('inert') is None
     assert page.locator('.public-preview-note').count()==0
+    # Nunca enviar datos reales durante la QA: simular fallo 521 del proveedor y
+    # comprobar que el formulario conserva los datos y ofrece correo alternativo.
+    if file=='index.html' and width==390:
+     page.route('https://formsubmit.co/ajax/**',lambda route:route.fulfill(status=521,body='Web server is down'))
+     form.locator('#contact-name').fill('Prueba QA LITOS')
+     form.locator('#contact-email').fill('prueba@example.com')
+     form.locator('#contact-topic').select_option('Mobiliario y objetos')
+     form.locator('#contact-message').fill('Consulta de prueba sobre una mesa de piedra')
+     form.locator('#contact-privacy').check()
+     form.locator('button[type="submit"]').click()
+     alternative=page.locator('.contact-fallback')
+     alternative.wait_for(state='visible',timeout=20000)
+     assert page.locator('.contact-feedback').inner_text().startswith('No hemos podido confirmar')
+     assert 'mail.google.com/mail/' in alternative.locator('a').first.get_attribute('href')
+     assert alternative.locator('a').last.get_attribute('href').startswith('mailto:litos.artesania@gmail.com')
+     assert form.locator('#contact-message').input_value()=='Consulta de prueba sobre una mesa de piedra'
+     assert page.url.startswith('file:'),(page.url,'unexpected navigation outside LITOS')
     if width in (390,1440):
      out=root/'contact-screenshots';out.mkdir(parents=True,exist_ok=True)
      form.screenshot(path=str(out/f'CONTACTO_{file[:-5]}_{width}.png'))
