@@ -230,9 +230,8 @@ with sync_playwright() as pw:
             for stone in ('travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
                 page.locator('#detail-material-picker').select_option(stone)
                 assert page.locator('#material-picker').input_value()==stone
-                image_path=('assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png' if stone=='travertino'
-                         else 'assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.svg')
-                dimensions=[1408,1408] if stone=='travertino' else [1254,1254]
+                image_path='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.webp'
+                dimensions=[1254,1254]
                 for image in (cross.locator('.cross-base-figure img'),page.locator('.detail-stage .cross-base-figure img')):
                     assert image.count()==1 and image.get_attribute('src')==image_path,(width,stone,image.get_attribute('src'))
                     image.evaluate('(im)=>{im.loading="eager"}')

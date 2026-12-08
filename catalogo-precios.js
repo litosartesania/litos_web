@@ -73,9 +73,9 @@ const showTechnical=(card)=>{
   host.dataset.view=key;
  }
 };
-// Nueve propuestas conceptuales independientes para el tablero y la base cruzada.
-// La imagen original de travertino se conserva intacta; las otras ocho son visualizaciones gráficas.
-const crossBaseVariants=Object.freeze({"travertino":"assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png","caliza":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__caliza.svg","macael":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__macael.svg","carrara":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__carrara.svg","marquina":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__marquina.svg","granito":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__granito.svg","cuarcita":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__cuarcita.svg","calacatta":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__calacatta.svg","verde-alpi":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__verde-alpi.svg"});
+// Nueve renders fotorrealistas conceptuales coherentes para todas las piedras.
+// Los SVG anteriores y el travertino histórico permanecen archivados, pero no se publican en la ficha.
+const crossBaseVariants=Object.freeze({"travertino":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__travertino.webp","caliza":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__caliza.webp","macael":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__macael.webp","carrara":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__carrara.webp","marquina":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__marquina.webp","granito":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__granito.webp","cuarcita":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__cuarcita.webp","calacatta":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__calacatta.webp","verde-alpi":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__verde-alpi.webp"});
 const specialConcepts=Object.freeze({
  "mesa-parchis-taracea-piedra":{src:"assets/catalogo/conceptos/20261108/mesa-parchis-taracea-piedra.png",material:"composición multicolor",width:1122,height:1402}
 });
@@ -110,10 +110,10 @@ const showMaterial=(card,material)=>{
   if(host.dataset.view!==key){
    host.replaceChildren();
    const figure=document.createElement('figure');figure.className='special-concept-figure cross-base-figure';
-   const img=document.createElement('img');img.src=file;img.width=material[0]==='travertino'?1408:1254;img.height=img.width;
+   const img=document.createElement('img');img.src=file;img.width=1254;img.height=1254;
    img.loading='lazy';img.decoding='async';
    img.alt='Mesa auxiliar con tablero rectangular y base de piedra cruzada en '+material[1]+'. Imagen conceptual';
-   const caption=document.createElement('figcaption');caption.textContent='Propuesta en '+material[1];
+   const caption=document.createElement('figcaption');caption.textContent='Render conceptual · '+material[1]+' · No es una obra ejecutada';
    figure.append(img,caption);host.append(figure);host.dataset.view=key;
   }
   return;

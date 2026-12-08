@@ -61,23 +61,23 @@ for item in stone_metal_images:
  assert webp_dimensions(blob)==(item['width'],item['height']) and min(item['width'],item['height'])>=1024,('stone-and-metal image dimensions',path)
 stone_metal_bytes=sum(i['size_bytes'] for i in stone_metal_images)
 expected.update(stone_metal_paths)
-cross_base_manifest=json.loads((root.parent/'docs/catalogo/mesa-auxiliar-base-cruzada-8-variantes-20261208.json').read_text(encoding='utf-8'))
+cross_base_manifest=json.loads((root.parent/'docs/catalogo/mesa-auxiliar-base-cruzada-9-renders-20261208.json').read_text(encoding='utf-8'))
 cross_base_images=cross_base_manifest['images']
-cross_base_ids={'caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'}
+cross_base_ids={'travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'}
 assert cross_base_manifest['product_id']=='mesa-auxiliar-base-cruzada'
-assert len(cross_base_images)==8 and {i['stone_id'] for i in cross_base_images}==cross_base_ids
-assert cross_base_manifest['original_travertine']=='assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png'
+assert len(cross_base_images)==9 and {i['stone_id'] for i in cross_base_images}==cross_base_ids
+assert cross_base_manifest['legacy_travertine']=='assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png'
 cross_base_paths=set()
 for item in cross_base_images:
  path=item['path'];stone=item['stone_id']
- assert path=='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.svg'
+ assert path=='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.webp'
  assert path not in cross_base_paths
+ assert re.fullmatch(r'[0-9a-f]{64}',item['sha256']) and re.fullmatch(r'[0-9a-f]{40}',item['git_blob_sha'])
  blob=(root/path).read_bytes()
- assert len(blob)==item['size_bytes'] and item['width']==item['height']==1254
+ assert len(blob)==item['size_bytes'] and hashlib.sha256(blob).hexdigest()==item['sha256'],('cross-base render integrity',path)
  gitblob=hashlib.sha1(b'blob '+str(len(blob)).encode('ascii')+b'\x00'+blob).hexdigest()
- assert gitblob==item['git_blob_sha'],('base-cross variant integrity',path)
- assert b'<svg' in blob and b'<script' not in blob and b'onload=' not in blob and b'<foreignObject' not in blob
- assert b'xmlns="http://www.w3.org/2000/svg"' in blob
+ assert gitblob==item['git_blob_sha'],('cross-base Git integrity',path)
+ assert webp_dimensions(blob)==(item['width'],item['height'])==(1254,1254),('cross-base render dimensions',path)
  cross_base_paths.add(path)
 cross_base_bytes=sum(i['size_bytes'] for i in cross_base_images)
 expected.update(cross_base_paths)
@@ -440,7 +440,7 @@ assert htmls['mobiliario.html'].count('class="catalog-workspace"')==1, 'sidebar 
 assert 'id="material-color"' in htmls['mobiliario.html'] and 'value="verde-alpi"' in htmls['mobiliario.html']
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
 assert 'styles.css?v=contacto-fallback-20261208' in htmls['mobiliario.html']
-assert 'catalogo-precios.js?v=base-cruzada-9-piedras-v2-20261208' in htmls['mobiliario.html']
+assert 'catalogo-precios.js?v=base-cruzada-9-renders-v3-20261208' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
 assert all((root/'catalogo-precios.js').read_text().count(item['path'])==(0 if item['path'].startswith('assets/catalogo/variantes/consola-esc__') else 1) for item in items)
