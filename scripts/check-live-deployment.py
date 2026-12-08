@@ -26,14 +26,15 @@ for item in STONE_METAL['images']:
     assert item['path']=='assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__'+item['stone_id']+'.webp'
     assert re.fullmatch(r'[0-9a-f]{64}',item['sha256']) and item['size_bytes']>0
     assert min(item['width'],item['height'])>=1024
-CROSS_BASE = json.loads((ROOT/'docs/catalogo/mesa-auxiliar-base-cruzada-8-variantes-20261208.json').read_text(encoding='utf-8'))
-CROSS_BASE_IDS = {'caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'}
+CROSS_BASE = json.loads((ROOT/'docs/catalogo/mesa-auxiliar-base-cruzada-9-renders-20261208.json').read_text(encoding='utf-8'))
+CROSS_BASE_IDS = {'travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'}
 assert CROSS_BASE['product_id']=='mesa-auxiliar-base-cruzada'
-assert len(CROSS_BASE['images'])==8 and {item['stone_id'] for item in CROSS_BASE['images']}==CROSS_BASE_IDS
-assert CROSS_BASE['original_travertine']=='assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png'
+assert len(CROSS_BASE['images'])==9 and {item['stone_id'] for item in CROSS_BASE['images']}==CROSS_BASE_IDS
+assert CROSS_BASE['legacy_travertine']=='assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png'
 for item in CROSS_BASE['images']:
- assert item['path']=='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+item['stone_id']+'.svg'
- assert len(item['git_blob_sha'])==40 and item['size_bytes']>5000
+ assert item['path']=='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+item['stone_id']+'.webp'
+ assert re.fullmatch(r'[0-9a-f]{64}',item['sha256']) and re.fullmatch(r'[0-9a-f]{40}',item['git_blob_sha'])
+ assert item['width']==item['height']==1254 and item['size_bytes']>5000
 # Read the release URLs from the actual HTML; do not keep a second, stale version string.
 MEMORIAL_URLS = re.findall(r'(?:href|src)="((?:styles\.css|funerario-[a-z]+\.js)\?v=[^"]+)"', (ROOT/'funerario.html').read_text())
 assert len(MEMORIAL_URLS) == 5
@@ -54,7 +55,7 @@ FILES = {
     "mobiliario.html": (
         "id=\"material-picker\"",
         "styles.css?v=contacto-fallback-20261208",
-        "catalogo-precios.js?v=base-cruzada-9-piedras-v2-20261208",
+        "catalogo-precios.js?v=base-cruzada-9-renders-v3-20261208",
         "Colección conceptual · 25 productos · 9 piedras · 21 planos",
         'class="catalog-workspace"',
         'action="https://formsubmit.co/litos.artesania@gmail.com"',
@@ -101,7 +102,7 @@ FILES = {
         "mesa-centro-mon__calacatta",
         "mesa-centro-red__calacatta",
         "macetero__verde-alpi",
-        "mesa-auxiliar-base-cruzada.png",
+        "mesa-auxiliar-base-cruzada__travertino.webp",
         "mesa-parchis-taracea-piedra.png",
         "ajedrez-blanco-negro.webp",
         "ajedrez-blanco-verde.webp",
@@ -194,11 +195,12 @@ def check(attempt):
     script = read_live("catalogo-precios.js", attempt).decode("utf-8")
     for item in CROSS_BASE['images']:
         path=item['path']
-        assert script.count(path)==1,('missing or duplicated cross-base material path',path)
+        assert script.count(path)==1,('missing or duplicated cross-base render path',path)
         blob=read_live(path,attempt)
-        assert len(blob)==item['size_bytes'] and blob.startswith(b'<?xml'),('invalid SVG size/type',path)
+        assert len(blob)==item['size_bytes'] and blob[:4]==b'RIFF' and blob[8:12]==b'WEBP',('invalid live WebP size/type',path)
+        assert hashlib.sha256(blob).hexdigest()==item['sha256'],('published cross-base WebP SHA-256 differs',path)
         sha=hashlib.sha1(b'blob '+str(len(blob)).encode('ascii')+b'\x00'+blob).hexdigest()
-        assert sha==item['git_blob_sha'],('public cross-base material image changed',path)
+        assert sha==item['git_blob_sha'],('public cross-base render changed',path)
     for item in MEMORIAL["files"]:
         path = item["path"]
         assert path.startswith("assets/funerario/") and ".." not in Path(path).parts, ("unexpected memorial path", path)
