@@ -1403,3 +1403,7 @@ html { scroll-padding-top: 94px; }
  .tessera-process-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.tessera-visual img{transition:none}}
+
+/* Presentación comercial: sin leyendas técnicas superpuestas a fotografías. */
+.catalog-mobiliario .piece-card figcaption,.catalog-mobiliario .detail-stage figcaption,.catalog-mobiliario .detail-disclaimer{display:none!important}
+.contact-honey{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
