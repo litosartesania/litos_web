@@ -412,7 +412,7 @@ assert picker and picker.group(1).count('<option value=')==10 and picker.group(1
 assert htmls['mobiliario.html'].count('class="catalog-workspace"')==1, 'sidebar layout missing'
 assert 'id="material-color"' in htmls['mobiliario.html'] and 'value="verde-alpi"' in htmls['mobiliario.html']
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
-assert 'styles.css?v=litos-piedra-metal-20261208' in htmls['mobiliario.html']
+assert 'styles.css?v=contacto-fallback-20261208' in htmls['mobiliario.html']
 assert 'catalogo-precios.js?v=stone-piedra-metal-20261208' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
@@ -453,8 +453,8 @@ for page in ('index.html','funerario.html','mobiliario.html'):
 assert 'FormSubmit' in htmls['privacidad.html'] and 'litos.artesania@gmail.com' in htmls['privacidad.html']
 assert 'no procesa pagos' in htmls['aviso-legal.html']
 css=(root/'styles.css').read_text();js=(root/'script.js').read_text()
-assert 'formResponse' not in js and 'fetch(' not in (root/'catalogo-precios.js').read_text() and 'fonts.googleapis.com' not in css and 'new FormData(' not in js
-assert 'submit.disabled = true' not in js and 'window.location.assign' not in js
+assert 'formResponse' not in js and 'fetch(' not in (root/'catalogo-precios.js').read_text() and 'fonts.googleapis.com' not in css and 'new FormData(form)' in js
+assert 'submit.disabled = true' not in js and 'window.location.assign' not in js and 'formsubmit.co/ajax/' in js and 'contact-fallback' in js
 for link in re.findall(r'url\([\'" ]?([^\)\'" ]+)',css):
  if not link.startswith(('data:','#','https:','http:')):assert (root/link).is_file(),link
 if '--production' in sys.argv:

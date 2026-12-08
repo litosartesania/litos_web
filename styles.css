@@ -1407,3 +1407,11 @@ html { scroll-padding-top: 94px; }
 /* Presentación comercial: sin leyendas técnicas superpuestas a fotografías. */
 .catalog-mobiliario .piece-card figcaption,.catalog-mobiliario .detail-stage figcaption,.catalog-mobiliario .detail-disclaimer{display:none!important}
 .contact-honey{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+
+/* Contacto: alternativa accesible si falla el proveedor de envío. */
+.contact-fallback[hidden]{display:none!important}
+.contact-fallback{margin-top:1rem;padding:1.15rem;border:1px solid rgba(241,232,218,.35);background:rgba(255,255,255,.035);color:#f5eee6}
+.contact-fallback p{margin:0 0 .85rem;font-size:.95rem;line-height:1.5}
+.contact-fallback-links{display:flex;flex-wrap:wrap;gap:.7rem 1rem}
+.contact-fallback-links a{display:inline-block;padding:.65rem .85rem;border:1px solid rgba(241,232,218,.6);color:#fff;text-decoration:underline;text-underline-offset:.2rem;font-size:.9rem}
+.contact-fallback-links a:focus-visible{outline:2px solid #d6bd94;outline-offset:3px}
