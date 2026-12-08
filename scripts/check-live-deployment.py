@@ -26,6 +26,14 @@ for item in STONE_METAL['images']:
     assert item['path']=='assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__'+item['stone_id']+'.webp'
     assert re.fullmatch(r'[0-9a-f]{64}',item['sha256']) and item['size_bytes']>0
     assert min(item['width'],item['height'])>=1024
+CROSS_BASE = json.loads((ROOT/'docs/catalogo/mesa-auxiliar-base-cruzada-8-variantes-20261208.json').read_text(encoding='utf-8'))
+CROSS_BASE_IDS = {'caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'}
+assert CROSS_BASE['product_id']=='mesa-auxiliar-base-cruzada'
+assert len(CROSS_BASE['images'])==8 and {item['stone_id'] for item in CROSS_BASE['images']}==CROSS_BASE_IDS
+assert CROSS_BASE['original_travertine']=='assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png'
+for item in CROSS_BASE['images']:
+ assert item['path']=='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+item['stone_id']+'.svg'
+ assert len(item['git_blob_sha'])==40 and item['size_bytes']>5000
 # Read the release URLs from the actual HTML; do not keep a second, stale version string.
 MEMORIAL_URLS = re.findall(r'(?:href|src)="((?:styles\.css|funerario-[a-z]+\.js)\?v=[^"]+)"', (ROOT/'funerario.html').read_text())
 assert len(MEMORIAL_URLS) == 5
@@ -183,6 +191,13 @@ def check(attempt):
         target="assets/catalogo/conceptos/20261108/"+name
         data=read_live(target,attempt)
         assert len(data)==size and hashlib.sha256(data).hexdigest()==digest,(target,"published asset mismatch")
+    for item in CROSS_BASE['images']:
+        path=item['path']
+        assert script.count(path)==1,('missing or duplicated cross-base material path',path)
+        blob=read_live(path,attempt)
+        assert len(blob)==item['size_bytes'] and blob.startswith(b'<?xml'),('invalid SVG size/type',path)
+        sha=hashlib.sha1(b'blob '+str(len(blob)).encode('ascii')+b'\x00'+blob).hexdigest()
+        assert sha==item['git_blob_sha'],('public cross-base material image changed',path)
     for item in MEMORIAL["files"]:
         path = item["path"]
         assert path.startswith("assets/funerario/") and ".." not in Path(path).parts, ("unexpected memorial path", path)
