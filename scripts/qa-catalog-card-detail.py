@@ -243,6 +243,7 @@ with sync_playwright() as pw:
             assert page.locator('.detail-stage .technical-placeholder').count()==1
             page.locator('.detail-close').click()
             assert not dialog.is_visible()
+            page.locator('#material-picker').select_option('travertino')
         # New product: exercise all nine photos, honest pricing and keyboard behavior on mobile and desktop.
         if width in (390,1440):
             card=page.locator('.piece-grid [data-product="mesa-auxiliar-piedra-metal"]')
