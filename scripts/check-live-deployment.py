@@ -70,7 +70,7 @@ FILES = {
     ),
     "aviso-legal.html": ("actualmente no vende piezas ni acepta encargos", "formulario permite enviar mensajes"),
     "privacidad.html": ("FormSubmit", "GitHub Pages"),
-    "script.js": ("const menuButton =",),
+    "script.js": ("const menuButton =", "formsubmit.co/ajax/", "contact-fallback"),
     "styles.css": (
         ".memorial-studio",
         ".material-preview",
@@ -107,7 +107,7 @@ FORBIDDEN = {
     "grabados.html": ('mailto:', 'href="tel:', "public-preview-note", "data-litos-contact-preview",),
     "teselas.html": ('mailto:', 'href="tel:', "public-preview-note", "data-litos-contact-preview",),
     "mobiliario.html": ("public-preview-note", "simulación digital de tonalidad", 'href="mailto:', "Imagen conceptual · Línea en estudio, no portfolio ejecutado.", "Explora 21 conceptos en una galería", "Imágenes conceptuales, no portfolio ejecutado"),
-    "script.js": ("mailto:", "window.location.assign"),
+    "script.js": ("window.location.assign",),
     "styles.css": ("--stone-photo-filter", "--stone-preview-tint",
                    ".catalog-mobiliario .material-heading > p{visibility:hidden}"),
     "catalogo-precios.js": ("--stone-photo-filter", "const visual=",
