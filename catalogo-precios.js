@@ -73,6 +73,7 @@ const showTechnical=(card)=>{
   host.dataset.view=key;
  }
 };
+const baseCrossStoneVariants=Object.freeze({"caliza":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__caliza.webp","macael":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__macael.webp","carrara":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__carrara.webp","marquina":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__marquina.webp","granito":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__granito.webp","cuarcita":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__cuarcita.webp","calacatta":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__calacatta.webp","verde-alpi":"assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__verde-alpi.webp"});
 const specialConcepts=Object.freeze({
  "mesa-auxiliar-base-cruzada":{src:"assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png",material:"travertino beige",width:1408,height:1408},
  "mesa-parchis-taracea-piedra":{src:"assets/catalogo/conceptos/20261108/mesa-parchis-taracea-piedra.png",material:"composición multicolor",width:1122,height:1402}
@@ -97,6 +98,21 @@ const showMaterial=(card,material)=>{
    const caption=document.createElement('figcaption');
    caption.textContent='Imagen conceptual · '+material[1]+' · No es una obra ejecutada';
    figure.append(img,caption);host.append(figure);host.dataset.view=key;
+  }
+  return;
+ }
+ if(card.dataset.product==='mesa-auxiliar-base-cruzada' && material[0]!=='travertino'){
+  const host=card.querySelector('.material-preview');
+  const file=baseCrossStoneVariants[material[0]];
+  if(!file)throw Error('Missing product 22 stone: '+material[0]);
+  const key='basecross__'+material[0];
+  if(host.dataset.view!==key){
+   host.replaceChildren();
+   const fig=document.createElement('figure');fig.className='special-concept-figure';
+   const img=document.createElement('img');img.src=file;img.width=1408;img.height=1408;
+   img.loading='lazy';img.decoding='async';img.alt='Mesa auxiliar de piedra con base cruzada en '+material[1]+' (recreación conceptual)';
+   const cap=document.createElement('figcaption');cap.textContent='Imagen conceptual · '+material[1];
+   fig.append(img,cap);host.append(fig);host.dataset.view=key;
   }
   return;
  }

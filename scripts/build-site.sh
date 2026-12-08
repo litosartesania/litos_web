@@ -116,6 +116,13 @@ for asset in mesa-auxiliar-base-cruzada.png mesa-parchis-taracea-piedra.png ajed
  cp "assets/catalogo/conceptos/20261108/$asset" "$site/assets/catalogo/conceptos/20261108/$asset"
 done
 
+# Product 22: eight additional material-specific conceptual renders based on
+# the existing anonymous crossed-base design. Keep the approved travertine PNG unchanged.
+if ! python3 -c 'import PIL,numpy' >/dev/null 2>&1; then
+  python3 -m pip install --quiet 'pillow>=10,<12' 'numpy>=1.26,<3'
+fi
+python3 scripts/render-base-cross-stones.py "$site"
+
 # Nine original stone-and-metal concepts only; never publish the shop reference photos.
 mkdir -p "$site/assets/catalogo/conceptos/20261208"
 for stone in travertino caliza macael carrara marquina granito cuarcita calacatta verde-alpi; do

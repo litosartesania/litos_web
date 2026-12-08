@@ -11,7 +11,7 @@ def inline(page):
   assert 'simulación digital de tonalidad' not in html
   assert 'Explora las imágenes conceptuales originales' in html
   assert 'href="styles.css?v=litos-piedra-metal-20261208"' in html
-  assert 'src="catalogo-precios.js?v=stone-piedra-metal-20261208"' in html
+  assert 'src="catalogo-precios.js?v=base-cross-9-20261208"' in html
  css=(site/'styles.css').read_text()
  js=(site/'script.js').read_text()
  assets=['hero-workshop.webp','workshop-strip.webp','concept-mesa.webp','concept-lavabo.webp','concept-objetos.webp','limestone-texture.webp']+['catalogo/litos-'+x+'.webp' for x in ["banco-01","banco-02","consola-01","consola-02","lavabo-01","lavabo-02","mesa-auxiliar-01","mesa-auxiliar-02","mesa-centro-01","mesa-centro-02","mesa-comedor-01","mesa-comedor-02"]]
@@ -24,7 +24,7 @@ def inline(page):
  html=html.replace('<script src="script.js?v=litos-public-preview-20261021"></script>','<script>'+js+'</script>')
  if page=='mobiliario.html':
   catalog=(site/'catalogo-precios.js').read_text()
-  html=html.replace('<script src="catalogo-precios.js?v=stone-piedra-metal-20261208"></script>','<script>'+catalog+'</script>')
+  html=html.replace('<script src="catalogo-precios.js?v=base-cross-9-20261208"></script>','<script>'+catalog+'</script>')
  return re.sub(r'<link rel="icon"[^>]+>','',html)
 with sync_playwright() as app:
  browser=app.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files'])
@@ -149,6 +149,17 @@ with sync_playwright() as app:
       assert image.evaluate('(im)=>getComputedStyle(im).objectFit')=='contain'
       assert page.locator(f'[data-product="{model}"] .piece-amount').inner_text()=='Sin precio publicado'
       assert page.locator(f'[data-product="{model}"] .piece-comparison a').count()==0
+     # Product 22 must follow the same nine-stone selection as other tables.
+     for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
+      page.locator('#material-picker').select_option(stone)
+      image=page.locator('[data-product="mesa-auxiliar-base-cruzada"] .special-concept-figure img')
+      expected='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.webp'
+      assert image.get_attribute('src')==expected,(width,stone,'crossed-base view')
+      image.evaluate('(im)=>{im.loading="eager"}')
+      image.evaluate('(im)=>im.decode()')
+      assert image.evaluate('(im)=>[im.naturalWidth,im.naturalHeight]')==[1408,1408],(width,stone)
+     page.locator('#material-picker').select_option('travertino')
+     assert page.locator('[data-product="mesa-auxiliar-base-cruzada"] .special-concept-figure img').get_attribute('src')=='assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png'
      assert page.locator('#material-picker option').count()==10
      assert page.evaluate('window.LITOS_CATALOG_INFO.materials')==9
      assert page.locator('#material-color').get_attribute('title')=='Abrir selector de piedras'
