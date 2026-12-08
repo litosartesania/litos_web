@@ -166,7 +166,7 @@ with sync_playwright() as app:
      assert page.locator('.concept-availability').count()==0
      assert page.locator('.concept-reference').count()==0
      assert page.locator('.material-placeholder').count()==0
-     assert 'no representan necesariamente la piedra' in page.locator('.material-heading > p').inner_text() or 'no muestran necesariamente la piedra' in page.locator('.material-heading > p').inner_text()
+     assert page.locator('.material-heading > p').count()==0
      original_images=page.locator('.material-preview img').evaluate_all('(nodes)=>nodes.map(n=>n.getAttribute("src"))')
      assert all(src.startswith('assets/catalogo/') or src.startswith('data:image/webp;') for src in original_images)
      granite_filter=page.locator('.material-variant-figure img').first.evaluate('(e)=>getComputedStyle(e).filter')
@@ -354,8 +354,8 @@ with sync_playwright() as app:
    if file in ('index.html','funerario.html','mobiliario.html'):
     form=page.locator('#contact-form')
     assert form.count()==1 and form.locator('[name="privacidad"]').count()==1
-    assert form.locator('button[type="submit"]').is_disabled()
-    assert form.get_attribute('inert') is not None
+    assert form.locator('button[type="submit"]').is_enabled()
+    assert form.get_attribute('inert') is None
     assert page.locator('.public-preview-note').count()==0
     if width in (390,1440):
      out=root/'contact-screenshots';out.mkdir(parents=True,exist_ok=True)

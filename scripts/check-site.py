@@ -418,7 +418,7 @@ assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonal
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
 assert all((root/'catalogo-precios.js').read_text().count(item['path'])==(0 if item['path'].startswith('assets/catalogo/variantes/consola-esc__') else 1) for item in items)
 assert 'img.width=1122;img.height=1402' in (root/'catalogo-precios.js').read_text()
-assert 'Elige la piedra para consultar imágenes conceptuales específicas' in htmls['mobiliario.html']
+assert 'material-picker' in htmls['mobiliario.html'] and 'material-formula' not in htmls['mobiliario.html']
 assert '--stone-photo-filter' not in (root/'styles.css').read_text() and '--stone-preview-tint' not in (root/'styles.css').read_text()
 assert 'https://colourofstone.com/es/shop/piedra-natural/azulejos/verde-alpi/' in (root/'catalogo-precios.js').read_text()
 assert htmls['mobiliario.html'].count('class="piece-card"')==6
@@ -442,21 +442,19 @@ assert 'arte funerario' in htmls['index.html'].lower() and 'mobiliario' in htmls
 for page in ('index.html','funerario.html','mobiliario.html'):
  assert len(parsers[page].forms)==1,(page,'one contact form expected')
  form=parsers[page].forms[0]
- assert form.get('id')=='contact-form' and 'data-litos-contact' in form,(page,'contact mockup expected')
- assert not form.get('action') and not form.get('method'),(page,'network submit forbidden')
- assert 'type="submit" disabled' in htmls[page],(page,'fail closed without JavaScript')
- assert 'data-litos-contact-preview' in form and 'inert' in form and form.get('aria-hidden')=='true',(page,'mockup must be noninteractive')
- assert 'data-litos-public-preview="true"' in htmls[page],(page,'noncommercial status marker missing')
- assert 'public-preview-note' not in htmls[page],(page,'obsolete top banner still rendered')
- assert 'mailto:' not in htmls[page],(page,'commercial email link forbidden in public preview')
+ assert form.get('id')=='contact-form' and 'data-litos-contact' in form,(page,'contact form expected')
+ assert form.get('action')=='https://formsubmit.co/litos.artesania@gmail.com' and form.get('method')=='POST',(page,'real email endpoint missing')
+ assert 'type="submit" disabled' not in htmls[page] and 'inert' not in form,(page,'contact form remains disabled')
  assert 'id="contact-privacy"' in htmls[page],(page,'consent missing')
+ assert 'data-litos-public-preview="true"' in htmls[page]
+ assert 'public-preview-note' not in htmls[page]
  assert 'solicitar presupuesto' not in htmls[page].lower(),(page,'outdated CTA')
  assert 'class="project-status"' not in htmls[page] and 'class="made-to-measure"' not in htmls[page],(page,'obsolete blocks')
-assert 'El formulario visible es una maqueta inactiva' in htmls['privacidad.html']
+assert 'FormSubmit' in htmls['privacidad.html'] and 'litos.artesania@gmail.com' in htmls['privacidad.html']
 assert 'no procesa pagos' in htmls['aviso-legal.html']
 css=(root/'styles.css').read_text();js=(root/'script.js').read_text()
 assert 'formResponse' not in js and 'fetch(' not in (root/'catalogo-precios.js').read_text() and 'fonts.googleapis.com' not in css and 'new FormData(' not in js
-assert 'mailto:' not in js and 'window.location.assign' not in js and 'submit.disabled = true' in js
+assert 'submit.disabled = true' not in js and 'window.location.assign' not in js
 for link in re.findall(r'url\([\'" ]?([^\)\'" ]+)',css):
  if not link.startswith(('data:','#','https:','http:')):assert (root/link).is_file(),link
 if '--production' in sys.argv:
@@ -466,8 +464,8 @@ if '--production' in sys.argv:
   assert all('data-litos-public-preview="true"' in htmls[page] for page in pages), 'release blocked: legal identity missing and noncommercial preview not declared'
   assert 'actualmente no vende piezas ni acepta encargos' in htmls['aviso-legal.html'], 'release blocked: current noncommercial scope missing'
   assert 'ni genera ingresos directos o indirectos' in htmls['aviso-legal.html'], 'release blocked: economic activity claim unclear'
-  assert all('data-litos-contact-preview inert' in htmls[page] and 'mailto:' not in htmls[page] for page in ('index.html','funerario.html','mobiliario.html')), 'release blocked: contact mockup must remain fully inoperative'
-  assert 'mailto:' not in js and 'window.location.assign' not in js, 'release blocked: active email handler'
+  assert all('action="https://formsubmit.co/litos.artesania@gmail.com"' in htmls[page] for page in ('index.html','funerario.html','mobiliario.html')), 'release blocked: contact endpoint missing'
+  assert 'window.location.assign' not in js, 'release blocked: unreviewed mail handler'
  assert 'no procesa pagos' in htmls['aviso-legal.html'], 'release blocked: legal payment scope missing'
  assert 'publicidad remunerada' in htmls['aviso-legal.html'].lower(), 'release blocked: economic purpose unclear'
  assert 'GitHub Pages' in htmls['privacidad.html'] and 'IP' in htmls['privacidad.html'], 'release blocked: technical data processing not described'

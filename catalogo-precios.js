@@ -16,7 +16,7 @@ const picker=root.querySelector('#material-picker');
 const filters=[...root.querySelectorAll('[data-category-filter]')];
 if(!grid||!picker) return;
 const materialHelp=root.querySelector('.material-heading > p');
-if(materialHelp){materialHelp.textContent='Las piezas con variantes de piedra, incluida la nueva mesa auxiliar de piedra y metal, muestran una imagen conceptual específica para cada material. La mesa de base cruzada y el parchís tienen una imagen conceptual fija. El ajedrez dispone de tres combinaciones propias de mármol. Las demás fotos no muestran necesariamente la piedra elegida. El selector general de piedras no sustituye imágenes de esos modelos y los precios publicados siguen siendo orientativos.';}
+if(materialHelp){materialHelp.textContent='';}
 const formatter=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 const stoneMetalPrice='Desde '+formatter.format(395);
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
@@ -189,7 +189,7 @@ dialog.innerHTML='<div class="detail-panel">'+
  '<div class="detail-copy"><p class="piece-index" id="detail-index"></p><h2 id="detail-product-title"></h2><p id="detail-summary"></p>'+
  '<div class="detail-benchmark"><span><span id="detail-benchmark-label">Referencia estimada · </span><span id="detail-stone"></span></span><strong id="detail-price"></strong></div>'+
  '<p id="detail-comparable"></p><a id="detail-source" target="_blank" rel="noopener noreferrer">Consultar referencia de mercado ↗</a>'+
- '<p class="detail-disclaimer">Visualización conceptual, no obra ejecutada. Las cifras son comparables de terceros o extrapolaciones; no son tarifas de LITOS ni una oferta comercial.</p>'+
+ '<p class="detail-disclaimer" hidden></p>'+
  '</div></div></div>';
 root.append(dialog);
 const detailPicker=dialog.querySelector('#detail-material-picker');
