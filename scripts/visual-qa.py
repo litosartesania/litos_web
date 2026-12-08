@@ -149,6 +149,17 @@ with sync_playwright() as app:
       assert image.evaluate('(im)=>getComputedStyle(im).objectFit')=='contain'
       assert page.locator(f'[data-product="{model}"] .piece-amount').inner_text()=='Sin precio publicado'
       assert page.locator(f'[data-product="{model}"] .piece-comparison a').count()==0
+     # Product 22 must follow the same nine-stone selection as other tables.
+     for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
+      page.locator('#material-picker').select_option(stone)
+      image=page.locator('[data-product="mesa-auxiliar-base-cruzada"] .special-concept-figure img')
+      expected='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.webp'
+      assert image.get_attribute('src')==expected,(width,stone,'crossed-base view')
+      image.evaluate('(im)=>{im.loading="eager"}')
+      image.evaluate('(im)=>im.decode()')
+      assert image.evaluate('(im)=>[im.naturalWidth,im.naturalHeight]')==[1408,1408],(width,stone)
+     page.locator('#material-picker').select_option('travertino')
+     assert page.locator('[data-product="mesa-auxiliar-base-cruzada"] .special-concept-figure img').get_attribute('src')=='assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png'
      assert page.locator('#material-picker option').count()==10
      assert page.evaluate('window.LITOS_CATALOG_INFO.materials')==9
      assert page.locator('#material-color').get_attribute('title')=='Abrir selector de piedras'
