@@ -45,7 +45,7 @@ FILES = {
     ),
     "mobiliario.html": (
         "Elige la piedra para consultar imágenes conceptuales específicas",
-        "styles.css?v=litos-ajedrez-20261108",
+        "styles.css?v=litos-piedra-metal-20261208",
         "catalogo-precios.js?v=stone-piedra-metal-20261208",
         "Colección conceptual · 25 productos · 9 piedras · 21 planos",
         'class="catalog-workspace"',
