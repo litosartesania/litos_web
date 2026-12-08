@@ -54,7 +54,7 @@ FILES = {
     "mobiliario.html": (
         "id=\"material-picker\"",
         "styles.css?v=contacto-fallback-20261208",
-        "catalogo-precios.js?v=base-cruzada-9-piedras-20261208",
+        "catalogo-precios.js?v=base-cruzada-9-piedras-v2-20261208",
         "Colección conceptual · 25 productos · 9 piedras · 21 planos",
         'class="catalog-workspace"',
         'action="https://formsubmit.co/litos.artesania@gmail.com"',
