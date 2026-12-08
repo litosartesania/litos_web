@@ -45,7 +45,7 @@ FILES = {
     ),
     "mobiliario.html": (
         "id=\"material-picker\"",
-        "styles.css?v=litos-piedra-metal-20261208",
+        "styles.css?v=contacto-fallback-20261208",
         "catalogo-precios.js?v=stone-piedra-metal-20261208",
         "Colección conceptual · 25 productos · 9 piedras · 21 planos",
         'class="catalog-workspace"',
