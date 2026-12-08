@@ -219,6 +219,30 @@ with sync_playwright() as pw:
         assert page.locator('.piece-card:visible').count()==3,(width,'family filter not retained')
         page.locator('[data-category-filter="Todos"]').click()
         assert page.locator('.piece-card:visible').count()==25
+        # Product 22: nine material-specific concepts synchronized in grid and detail.
+        if width in (390,1440):
+            page.locator('#material-picker').select_option('travertino')
+            cross=page.locator('.piece-grid [data-product="mesa-auxiliar-base-cruzada"]')
+            assert cross.count()==1
+            cross.locator('.product-open').click()
+            assert dialog.is_visible()
+            assert page.locator('#detail-product-title').inner_text()=='Mesa auxiliar de piedra con base cruzada'
+            for stone in ('travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
+                page.locator('#detail-material-picker').select_option(stone)
+                assert page.locator('#material-picker').input_value()==stone
+                image_path=('assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png' if stone=='travertino'
+                         else 'assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.svg')
+                dimensions=[1408,1408] if stone=='travertino' else [1254,1254]
+                for image in (cross.locator('.cross-base-figure img'),page.locator('.detail-stage .cross-base-figure img')):
+                    assert image.count()==1 and image.get_attribute('src')==image_path,(width,stone,image.get_attribute('src'))
+                    image.evaluate('(im)=>{im.loading="eager"}')
+                    image.evaluate('(im)=>im.decode()')
+                    assert image.evaluate('(im)=>[im.naturalWidth,im.naturalHeight]')==dimensions
+                    assert image.evaluate('(im)=>getComputedStyle(im).filter')=='none'
+            page.locator('#detail-material-picker').select_option('plano-tecnico')
+            assert page.locator('.detail-stage .technical-placeholder').count()==1
+            page.locator('.detail-close').click()
+            assert not dialog.is_visible()
         # New product: exercise all nine photos, honest pricing and keyboard behavior on mobile and desktop.
         if width in (390,1440):
             card=page.locator('.piece-grid [data-product="mesa-auxiliar-piedra-metal"]')
