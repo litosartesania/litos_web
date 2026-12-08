@@ -27,6 +27,40 @@ expected=set(pages+['styles.css','script.js','funerario-personalizador.js','cata
 expected.update('assets/catalogo/litos-'+x+'.webp' for x in ["banco-01","banco-02","consola-01","consola-02","lavabo-01","lavabo-02","mesa-auxiliar-01","mesa-auxiliar-02","mesa-centro-01","mesa-centro-02","mesa-comedor-01","mesa-comedor-02"])
 hq_images={'assets/catalogo/conceptos/20261108/'+name for name in ('mesa-auxiliar-base-cruzada.png','mesa-parchis-taracea-piedra.png','ajedrez-blanco-negro.webp','ajedrez-blanco-verde.webp','ajedrez-blanco-rojo.webp')}
 expected.update(hq_images)
+# This package is independent from the 189 historical PNG material variants.
+stone_metal_manifest=json.loads((root.parent/'docs/catalogo/mesa-auxiliar-piedra-metal-20261208.json').read_text(encoding='utf-8'))
+stone_metal_images=stone_metal_manifest['images']
+stone_metal_ids={'travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'}
+assert stone_metal_manifest['product_id']=='mesa-auxiliar-piedra-metal'
+assert len(stone_metal_images)==9 and {i['stone_id'] for i in stone_metal_images}==stone_metal_ids
+stone_metal_paths={'assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__'+stone+'.webp' for stone in stone_metal_ids}
+assert {i['path'] for i in stone_metal_images}==stone_metal_paths,'unexpected stone-and-metal image path'
+def webp_dimensions(blob):
+ assert blob[:4]==b'RIFF' and blob[8:12]==b'WEBP','not a WebP image'
+ assert int.from_bytes(blob[4:8],'little')+8==len(blob),'invalid WebP length'
+ offset=12
+ while offset+8<=len(blob):
+  kind=blob[offset:offset+4];size=int.from_bytes(blob[offset+4:offset+8],'little')
+  payload=blob[offset+8:offset+8+size]
+  assert len(payload)==size,'truncated WebP chunk'
+  if kind==b'VP8X' and size>=10:
+   return int.from_bytes(payload[4:7],'little')+1,int.from_bytes(payload[7:10],'little')+1
+  if kind==b'VP8 ' and size>=10 and payload[3:6]==b'\x9d\x01\x2a':
+   return int.from_bytes(payload[6:8],'little')&0x3fff,int.from_bytes(payload[8:10],'little')&0x3fff
+  if kind==b'VP8L' and size>=5 and payload[0]==0x2f:
+   bits=int.from_bytes(payload[1:5],'little')
+   return (bits&0x3fff)+1,((bits>>14)&0x3fff)+1
+  offset+=8+size+(size&1)
+ raise AssertionError('WebP dimensions missing')
+for item in stone_metal_images:
+ path=item['path']
+ assert path=='assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__'+item['stone_id']+'.webp'
+ assert re.fullmatch(r'[0-9a-f]{64}',item['sha256']) and item['size_bytes']>0
+ blob=(root/path).read_bytes()
+ assert len(blob)==item['size_bytes'] and hashlib.sha256(blob).hexdigest()==item['sha256'],('stone-and-metal image integrity',path)
+ assert webp_dimensions(blob)==(item['width'],item['height']) and min(item['width'],item['height'])>=1024,('stone-and-metal image dimensions',path)
+stone_metal_bytes=sum(i['size_bytes'] for i in stone_metal_images)
+expected.update(stone_metal_paths)
 engraving_paths={'assets/grabados/'+name+'.webp' for name in ('si-mural-jardin','si-placa-a3','paisaje-grabado','velero-grabado')}
 expected.update(engraving_paths)
 tessera_paths={'assets/teselas/'+name+'.webp' for name in ('hero-velero','motivos-geometricos','paisajes','elementos-naturales','inspiracion-clasica','mosaico-piscina-peces-circular')}
@@ -186,6 +220,10 @@ all_variants=re.search(r'const approvedVariants=Object\.freeze\((\{[^\n]*\})\);'
 assert all_variants
 chosen=json.loads(all_variants.group(1))
 assert len(chosen)==189 and chosen['mesa-aux-ped__travertino']=='assets/catalogo/revisiones/20261013/travertino-seleccion/mesa-aux-ped__travertino.png'
+new_variant_map=re.search(r'const stoneMetalVariants=Object\.freeze\((\{.*?\})\);',js,re.S)
+assert new_variant_map,'stone-and-metal material map missing'
+assert json.loads(new_variant_map.group(1))=={i['stone_id']:i['path'] for i in stone_metal_images},'stone-and-metal map differs from manifest'
+assert all(js.count(path)==1 for path in stone_metal_paths),'stone-and-metal material image missing or duplicated'
 assert all(chosen['mesa-aux-ped__'+x['stone_id']]==x['path'] for x in mesa_aux_photos)
 expected.update(mesa_aux_paths)
 # Mesa auxiliar con baldas: eight newly selected original PNGs, with strict SHA-256 and allowlist.
@@ -296,8 +334,8 @@ for item in items:
  data=f.read_bytes()
  assert len(data)==item['size_bytes'], ('wrong PNG size',item['path'])
  assert hashlib.sha256(data).hexdigest()==item['sha256'], ('wrong PNG SHA-256',item['path'])
-assert sum((root/p).stat().st_size for p in actual-variants-plan_paths-review_paths-selection_paths-extra_paths-new_drawings-mesa_aux_paths-mesa_bal_paths-new80_paths-bandeja_paths-macetero_paths-memorial_paths-hq_images-engraving_paths-tessera_paths)<2500000, 'non-variant site unexpectedly large'
-assert sum((root/p).stat().st_size for p in actual)<sum(i['size_bytes'] for i in items)+sum(p['size_bytes'] for p in plans)+sum(i['size_bytes'] for i in corrections)+sum(i['size_bytes'] for i in selection)+sum(i['size_bytes'] for i in extra_selection)+sum(i['size_bytes'] for i in selected_drawings)+sum(i['size_bytes'] for i in mesa_aux_photos)+sum(i['size_bytes'] for i in mesa_bal_photos)+sum(i['size_bytes'] for i in new80)+sum(i['size_bytes'] for i in bandeja_images)+sum(i['size_bytes'] for i in macetero_images)+2500000+memorial_bytes+sum((root/p).stat().st_size for p in hq_images)+sum((root/p).stat().st_size for p in engraving_paths)+sum((root/p).stat().st_size for p in tessera_paths), 'site package unexpectedly large'
+assert sum((root/p).stat().st_size for p in actual-variants-plan_paths-review_paths-selection_paths-extra_paths-new_drawings-mesa_aux_paths-mesa_bal_paths-new80_paths-bandeja_paths-macetero_paths-memorial_paths-hq_images-stone_metal_paths-engraving_paths-tessera_paths)<2500000, 'non-variant site unexpectedly large'
+assert sum((root/p).stat().st_size for p in actual)<sum(i['size_bytes'] for i in items)+sum(p['size_bytes'] for p in plans)+sum(i['size_bytes'] for i in corrections)+sum(i['size_bytes'] for i in selection)+sum(i['size_bytes'] for i in extra_selection)+sum(i['size_bytes'] for i in selected_drawings)+sum(i['size_bytes'] for i in mesa_aux_photos)+sum(i['size_bytes'] for i in mesa_bal_photos)+sum(i['size_bytes'] for i in new80)+sum(i['size_bytes'] for i in bandeja_images)+sum(i['size_bytes'] for i in macetero_images)+2500000+memorial_bytes+sum((root/p).stat().st_size for p in hq_images)+stone_metal_bytes+sum((root/p).stat().st_size for p in engraving_paths)+sum((root/p).stat().st_size for p in tessera_paths), 'site package unexpectedly large'
 htmls={p:(root/p).read_text() for p in pages}
 # Canonical global navigation must remain byte-equivalent across all pages
 # except the current-page accessibility marker.
@@ -374,8 +412,8 @@ assert picker and picker.group(1).count('<option value=')==10 and picker.group(1
 assert htmls['mobiliario.html'].count('class="catalog-workspace"')==1, 'sidebar layout missing'
 assert 'id="material-color"' in htmls['mobiliario.html'] and 'value="verde-alpi"' in htmls['mobiliario.html']
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
-assert 'styles.css?v=litos-ajedrez-20261108' in htmls['mobiliario.html']
-assert 'catalogo-precios.js?v=stone-ajedrez-20261108' in htmls['mobiliario.html']
+assert 'styles.css?v=litos-piedra-metal-20261208' in htmls['mobiliario.html']
+assert 'catalogo-precios.js?v=stone-piedra-metal-20261208' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
 assert all((root/'catalogo-precios.js').read_text().count(item['path'])==(0 if item['path'].startswith('assets/catalogo/variantes/consola-esc__') else 1) for item in items)
@@ -433,9 +471,9 @@ if '--production' in sys.argv:
  assert 'no procesa pagos' in htmls['aviso-legal.html'], 'release blocked: legal payment scope missing'
  assert 'publicidad remunerada' in htmls['aviso-legal.html'].lower(), 'release blocked: economic purpose unclear'
  assert 'GitHub Pages' in htmls['privacidad.html'] and 'IP' in htmls['privacidad.html'], 'release blocked: technical data processing not described'
- assert 'Colección conceptual · 24 productos · 9 piedras · 21 planos' in htmls['mobiliario.html']
+ assert 'Colección conceptual · 25 productos · 9 piedras · 21 planos' in htmls['mobiliario.html']
  assert 'Explora 21 conceptos en una galería' not in htmls['mobiliario.html']
  assert 'Imagen conceptual · Línea en estudio' not in htmls['mobiliario.html']
  assert 'Imágenes conceptuales, no portfolio ejecutado' not in htmls['mobiliario.html']
-print(f'PASS: seven pages, four mosaic models, four engraving studies, nine material options, 12 source WebP, 63 historical PNG SHA-256 + 14 selected travertine original PNG SHA-256, no tint or collection; {len(actual)} allowlisted files')
+print(f'PASS: seven pages, five mosaic models, four engraving studies, nine material options, nine stone-and-metal WebP SHA-256, 12 source WebP, 63 historical PNG SHA-256 + 14 selected travertine original PNG SHA-256, no tint or collection; {len(actual)} allowlisted files')
 

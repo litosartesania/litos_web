@@ -2,11 +2,14 @@
 """Assert editorial five-column catalog and keyboard-accessible product modal, offline."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+import json
 
 root=Path(__file__).resolve().parents[1]
 url=(root/'_site/mobiliario.html').resolve().as_uri()
 out=root/'review-layout/screenshots'
 out.mkdir(parents=True,exist_ok=True)
+stone_metal=json.loads((root/'docs/catalogo/mesa-auxiliar-piedra-metal-20261208.json').read_text(encoding='utf-8'))
+stone_metal_photos={item['stone_id']:item for item in stone_metal['images']}
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files'])
@@ -16,11 +19,11 @@ with sync_playwright() as pw:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url,wait_until='domcontentloaded')
         cards=page.locator('.piece-card:visible')
-        assert cards.count()==24,(width,cards.count())
+        assert cards.count()==25,(width,cards.count())
         assert page.locator('.category-filter-bar button').count()==7
         assert page.locator('#material-picker option').count()==10
         assert page.locator('#detail-material-picker option').count()==10
-        assert page.locator('.product-open').count()==24
+        assert page.locator('.product-open').count()==25
         assert page.locator('form[data-litos-contact-preview][inert]').count()==1
         assert page.locator('form button[type="submit"]').is_disabled()
         boxes=[cards.nth(i).bounding_box() for i in range(6)]
@@ -78,7 +81,7 @@ with sync_playwright() as pw:
         assert drawing.evaluate('(im)=>im.naturalWidth===1600&&im.naturalHeight===1200')
         assert drawing.evaluate('(im)=>getComputedStyle(im).objectFit')=='contain'
         assert page.locator('.piece-grid .technical-drawing-figure img').count()==21
-        assert page.locator('.piece-grid .technical-placeholder').count()==3
+        assert page.locator('.piece-grid .technical-placeholder').count()==4
         assert page.locator('#detail-price').inner_text()==last_price
         assert 'Negro Marquina' in page.locator('#detail-stone').inner_text()
         if width in (390,1440):page.screenshot(path=str(out/f'plano-mon-detalle-{width}.png'),animations='disabled')
@@ -215,13 +218,59 @@ with sync_playwright() as pw:
         page.locator('[data-category-filter="Baño"]').click()
         assert page.locator('.piece-card:visible').count()==3,(width,'family filter not retained')
         page.locator('[data-category-filter="Todos"]').click()
-        assert page.locator('.piece-card:visible').count()==24
+        assert page.locator('.piece-card:visible').count()==25
+        # New product: exercise all nine photos, honest pricing and keyboard behavior on mobile and desktop.
+        if width in (390,1440):
+            card=page.locator('.piece-grid [data-product="mesa-auxiliar-piedra-metal"]')
+            assert card.count()==1 and card.locator('.piece-comparison a').count()==0
+            trigger=card.locator('.product-open')
+            trigger.focus()
+            page.keyboard.press('Enter')
+            assert dialog.is_visible()
+            assert page.locator('#detail-product-title').inner_text()=='Mesa auxiliar de piedra y metal'
+            assert page.locator('.detail-material-row').is_visible()
+            assert page.locator('#detail-source').is_hidden() and page.locator('#detail-source').get_attribute('href') is None
+            assert 'Orientación inicial' in page.locator('#detail-comparable').inner_text()
+            for stone in ('travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
+                page.locator('#detail-material-picker').select_option(stone)
+                assert page.locator('#material-picker').input_value()==stone
+                expected=stone_metal_photos[stone]
+                images=[page.locator('.detail-stage .special-concept-figure img'),card.locator('.special-concept-figure img')]
+                for image in images:
+                    assert image.count()==1 and image.get_attribute('src')==expected['path']
+                    image.evaluate('(im)=>{im.loading="eager"}')
+                    image.evaluate('(im)=>im.decode()')
+                    assert image.evaluate('(im)=>[im.naturalWidth,im.naturalHeight]')==[expected['width'],expected['height']]
+                    assert image.evaluate('(im)=>getComputedStyle(im).filter')=='none'
+                assert ' '.join(page.locator('#detail-price').inner_text().split())=='Desde 395 €'
+                assert ' '.join(card.locator('.piece-amount').inner_text().split())=='Desde 395 €'
+                assert page.locator('#detail-source').is_hidden() and page.locator('#detail-source').get_attribute('href') is None
+            page.locator('#detail-material-picker').select_option('plano-tecnico')
+            assert page.locator('.detail-stage .technical-placeholder').count()==1
+            assert page.locator('.piece-grid .technical-placeholder').count()==4
+            assert page.locator('.piece-grid .technical-drawing-figure img').count()==21
+            assert ' '.join(page.locator('#detail-price').inner_text().split())=='Desde 395 €'
+            page.locator('#detail-material-picker').select_option('macael')
+            assert page.locator('.detail-stage .technical-placeholder').count()==0
+            page.screenshot(path=str(out/f'mesa-piedra-metal-detalle-{width}.png'),animations='disabled')
+            page.keyboard.press('Escape')
+            assert not dialog.is_visible()
+            page.wait_for_function('() => document.activeElement === document.querySelector(\'[data-product="mesa-auxiliar-piedra-metal"] .product-open\')',timeout=4000)
+            # A cold deep link must open the correct product and synchronize its default material.
+            page.goto('about:blank')
+            page.goto(url+'#mesa-auxiliar-piedra-metal',wait_until='domcontentloaded')
+            assert dialog.is_visible() and page.locator('#detail-product-title').inner_text()=='Mesa auxiliar de piedra y metal'
+            assert page.locator('#detail-material-picker').input_value()=='macael'
+            assert page.locator('#material-picker').input_value()=='macael'
+            assert ' '.join(page.locator('#detail-price').inner_text().split())=='Desde 395 €'
+            page.locator('.detail-close').click()
+            assert not dialog.is_visible()
         assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),(width,'horizontal overflow')
         assert not errors,(width,errors)
         if width in (390,820,1440,1600):
             page.locator('#catalogo').scroll_into_view_if_needed()
             page.screenshot(path=str(out/f'catalogo-grid-{width}.png'),animations='disabled')
-        print('PASS',width,'gallery columns, left filters, 24 cards, synced modal, ESC, image fallback, filters')
+        print('PASS',width,'gallery columns, left filters, 25 cards, synced modal, ESC, image fallback, filters')
         page.close()
     browser.close()
 

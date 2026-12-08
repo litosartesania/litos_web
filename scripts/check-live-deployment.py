@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the deployed LITOS catalog and all 63 original PNGs from the public Pages URL."""
+"""Verify release files and all allowlisted catalog assets from the public Pages URL."""
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from pathlib import Path
@@ -18,6 +18,14 @@ assert [len(m["items"]) for m in MANIFESTS] == [10, 8, 9, 9, 9, 9, 9]
 ITEMS = [i for m in MANIFESTS for i in m["items"]]
 MEMORIAL = json.loads((ROOT / "docs/FUNERARIO_ASSETS_MANIFEST.json").read_text(encoding="utf-8"))
 assert len(MEMORIAL["files"]) == 145
+STONE_METAL = json.loads((ROOT/'docs/catalogo/mesa-auxiliar-piedra-metal-20261208.json').read_text(encoding='utf-8'))
+STONE_METAL_IDS = {'travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'}
+assert STONE_METAL['product_id']=='mesa-auxiliar-piedra-metal' and len(STONE_METAL['images'])==9
+assert {item['stone_id'] for item in STONE_METAL['images']}==STONE_METAL_IDS
+for item in STONE_METAL['images']:
+    assert item['path']=='assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__'+item['stone_id']+'.webp'
+    assert re.fullmatch(r'[0-9a-f]{64}',item['sha256']) and item['size_bytes']>0
+    assert min(item['width'],item['height'])>=1024
 # Read the release URLs from the actual HTML; do not keep a second, stale version string.
 MEMORIAL_URLS = re.findall(r'(?:href|src)="((?:styles\.css|funerario-[a-z]+\.js)\?v=[^"]+)"', (ROOT/'funerario.html').read_text())
 assert len(MEMORIAL_URLS) == 5
@@ -27,7 +35,6 @@ FILES = {
         'data-litos-contact-preview inert',
         '<main id="contenido"><section class="hero"',
         '<h1 id="hero-title">Productos en piedra natural</h1>',
-        'class="hero-actions"',
         'class="landing-choices" id="rutas" aria-label="Categorías del catálogo"',
     ),
     "funerario.html": (
@@ -38,9 +45,9 @@ FILES = {
     ),
     "mobiliario.html": (
         "Elige la piedra para consultar imágenes conceptuales específicas",
-        "styles.css?v=litos-ajedrez-20261108",
-        "catalogo-precios.js?v=stone-ajedrez-20261108",
-        "Colección conceptual · 24 productos · 9 piedras · 21 planos",
+        "styles.css?v=litos-piedra-metal-20261208",
+        "catalogo-precios.js?v=stone-piedra-metal-20261208",
+        "Colección conceptual · 25 productos · 9 piedras · 21 planos",
         'class="catalog-workspace"',
         'data-litos-contact-preview inert',
     ),
@@ -75,6 +82,9 @@ FILES = {
     ),
     "catalogo-precios.js": (
         "const approvedVariants=Object.freeze(",
+        "const stoneMetalVariants=Object.freeze(",
+        "mesa-auxiliar-piedra-metal__macael.webp",
+        "mesa-auxiliar-piedra-metal__verde-alpi.webp",
         "consola-esc__travertino",
         "banco-esc__marquina",
         "mesa-comedor-oval__calacatta",
@@ -92,7 +102,7 @@ FILES = {
     ),
 }
 FORBIDDEN = {
-    "index.html": ('href="mailto:', "public-preview-note", "La piedra.<br>El oficio.", "Cada proyecto merece su propio espacio.", "landing-heading"),
+    "index.html": ('href="mailto:', "public-preview-note", "La piedra.<br>El oficio.", "Cada proyecto merece su propio espacio.", "landing-heading", 'class="hero-actions"'),
     "funerario.html": ('href="mailto:', "public-preview-note"),
     "grabados.html": ('mailto:', 'href="tel:', "public-preview-note", "data-litos-contact-preview",),
     "teselas.html": ('mailto:', 'href="tel:', "public-preview-note", "data-litos-contact-preview",),
@@ -133,10 +143,10 @@ def check(attempt):
                 expected_count=0 if item["path"].startswith("assets/catalogo/variantes/consola-esc__") else 1
                 if content.count(item["path"]) != expected_count:
                     raise AssertionError(f"{file}: missing/duplicated PNG map: {item['path']}")
-    for name in ("index.html", "funerario.html", "mobiliario.html", "grabados.html", "teselas.html", "aviso-legal.html", "privacidad.html", "styles.css", "script.js", "funerario-recursos.js", "funerario-compositor.js", "funerario-exportar.js", "funerario-personalizador.js"):
+    for name in ("index.html", "funerario.html", "mobiliario.html", "grabados.html", "teselas.html", "aviso-legal.html", "privacidad.html", "styles.css", "script.js", "catalogo-precios.js", "funerario-recursos.js", "funerario-compositor.js", "funerario-exportar.js", "funerario-personalizador.js"):
         expected = (ROOT / name).read_bytes()
         actual = read_live(name, attempt)
-        assert hashlib.sha256(actual).digest() == hashlib.sha256(expected).digest(), ("memorial module mismatch", name)
+        assert hashlib.sha256(actual).digest() == hashlib.sha256(expected).digest(), ("release file mismatch", name)
     for name,size,digest in (
       ("si-mural-jardin",460550,"87b5e291c68c5e035b53cdc78874709db7bbd358c2113f540ec1e67836c15d9a"),
       ("si-placa-a3",378416,"c0028d4d2a8dfbe911bf30f91bcb14932020378b836e80787f2a579ee3fca7a9"),
@@ -179,6 +189,12 @@ def check(attempt):
         actual = read_live(path, attempt)
         assert len(actual) == item["bytes"] and hashlib.sha256(actual).hexdigest() == item["sha256"], ("memorial asset mismatch", path)
     script = read_live("catalogo-precios.js", attempt).decode("utf-8")
+    for item in STONE_METAL['images']:
+        path=item['path']
+        assert script.count(path)==1,('stone-and-metal image mapping missing or duplicated',path)
+        actual=read_live(path,attempt)
+        assert len(actual)==item['size_bytes'] and hashlib.sha256(actual).hexdigest()==item['sha256'],('stone-and-metal live image differs from manifest',path)
+        assert actual[:4]==b'RIFF' and actual[8:12]==b'WEBP',('stone-and-metal asset is not WebP',path)
     for item in REVISIONS:
         rel=item["path"]
         assert rel.startswith("assets/catalogo/revisiones/20261013/") and ".." not in Path(rel).parts
@@ -278,7 +294,7 @@ for attempt in range(1, 25):
             data=read_live(p['path'],attempt)
             assert len(data)==p['size_bytes'] and hashlib.sha256(data).hexdigest()==p['sha256'], 'drawing SHA-256 mismatch'
 
-        print("PASS: live Pages seven HTML views, CSS/JS, memorial configurator, 145 public memorial assets and catalog source images hash-verified.", flush=True)
+        print("PASS: live Pages seven HTML views, CSS/JS, memorial configurator, 145 public memorial assets and catalog source images including nine stone-and-metal variants hash-verified.", flush=True)
         sys.exit(0)
     except (AssertionError, URLError, HTTPError, TimeoutError, UnicodeDecodeError) as exc:
         print(f"WAIT {attempt}/24: {exc}", flush=True)

@@ -1,0 +1,96 @@
+{
+  "product_id": "mesa-auxiliar-piedra-metal",
+  "name": "Mesa auxiliar de piedra y metal",
+  "created": "2026-12-08",
+  "image_status": "Representaciones conceptuales generadas; no son fotografías de obras ejecutadas",
+  "design": {
+    "surfaces": 2,
+    "frame_finish": "Bronce envejecido",
+    "dimensions_cm": {
+      "width": 60,
+      "depth": 45,
+      "height": 61
+    },
+    "dimensions_status": "Orientativas; pendientes de validación técnica"
+  },
+  "price": {
+    "currency": "EUR",
+    "proposed_base_from": 395,
+    "status": "Orientación inicial de la versión base; precio según piedra, medidas y acabado pendiente de validar. No es una oferta comercial.",
+    "material_supplements": null
+  },
+  "images": [
+    {
+      "stone_id": "travertino",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__travertino.webp",
+      "width": 1254,
+      "height": 1254,
+      "size_bytes": 116776,
+      "sha256": "477fd1d9d3caa5487daa2308709cce2437b243d580d29cd9006b2382a8f0ad3f"
+    },
+    {
+      "stone_id": "caliza",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__caliza.webp",
+      "width": 1254,
+      "height": 1254,
+      "size_bytes": 97956,
+      "sha256": "4c2a9f5b37df0dc86932fa99f200550fdcc1ef24c0902eb499e2bef5f5015a56"
+    },
+    {
+      "stone_id": "macael",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__macael.webp",
+      "width": 1254,
+      "height": 1254,
+      "size_bytes": 75504,
+      "sha256": "9f6f2a2694bc811691fa44c7fb6644624bd4abf40f3ce3ccd35c800a62aee63d"
+    },
+    {
+      "stone_id": "carrara",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__carrara.webp",
+      "width": 1254,
+      "height": 1254,
+      "size_bytes": 86708,
+      "sha256": "4dd92361a0e9f5c6f3574412779cab64f0245ad10cedc7be790f3c8aa47d2259"
+    },
+    {
+      "stone_id": "marquina",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__marquina.webp",
+      "width": 1254,
+      "height": 1254,
+      "size_bytes": 112062,
+      "sha256": "fbe4faab9ee70a4856f52fe59174775e15c76e90ac2e7dfc72dc3f3ecfa26e76"
+    },
+    {
+      "stone_id": "granito",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__granito.webp",
+      "width": 1254,
+      "height": 1254,
+      "size_bytes": 186686,
+      "sha256": "5a901815f08381aae6f358d30ac4c9ff957f8d40a34bc50f135aa1f71134c1e5"
+    },
+    {
+      "stone_id": "cuarcita",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__cuarcita.webp",
+      "width": 1254,
+      "height": 1254,
+      "size_bytes": 101570,
+      "sha256": "e83b031b4d74bc51dc176b365a91374e27b2e0cd7e345bbdcf861cffe54e6b5d"
+    },
+    {
+      "stone_id": "calacatta",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__calacatta.webp",
+      "width": 1254,
+      "height": 1254,
+      "size_bytes": 97128,
+      "sha256": "53edccd98b05d2c7b4be7d82f15cc8ffb3338f717cd8b23ec33c78f7b8cf2034"
+    },
+    {
+      "stone_id": "verde-alpi",
+      "path": "assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__verde-alpi.webp",
+      "width": 1254,
+      "height": 1254,
+      "size_bytes": 149012,
+      "sha256": "e2fc1214d37b4590a00a2599109ed55230809865dabe6edfa05315c2b7947718"
+    }
+  ]
+}

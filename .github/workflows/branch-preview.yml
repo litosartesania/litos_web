@@ -22,6 +22,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check script.js
+          node --check catalogo-precios.js
           node --check funerario-personalizador.js
           node --check funerario-compositor.js
           node --check funerario-exportar.js
@@ -44,8 +45,10 @@ jobs:
         run: |
           python3 -m pip install playwright
           python3 -m playwright install --with-deps chromium
-      - name: Run browser checks on all five pages and three viewport sizes
-        run: python3 scripts/visual-qa.py
+      - name: Run responsive page and catalog detail checks
+        run: |
+          python3 scripts/visual-qa.py
+          python3 scripts/qa-catalog-card-detail.py
       - name: Prepare preview with disabled form submission
         run: |
           node tools/build-preview.mjs
@@ -79,6 +82,8 @@ jobs:
             contact-screenshots/CONTACTO_funerario_1440.png
             contact-screenshots/CONTACTO_mobiliario_390.png
             contact-screenshots/CONTACTO_mobiliario_1440.png
+            review-layout/screenshots/mesa-piedra-metal-detalle-390.png
+            review-layout/screenshots/mesa-piedra-metal-detalle-1440.png
             preview/LITOS_TECNICAS_PR72.html
             preview/LITOS_PR72_320.png
             preview/LITOS_PR72_390.png
