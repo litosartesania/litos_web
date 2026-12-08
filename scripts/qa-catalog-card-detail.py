@@ -261,8 +261,15 @@ with sync_playwright() as pw:
                 assert page.locator('#material-picker').input_value()==stone
                 expected=stone_metal_photos[stone]
                 images=[page.locator('.detail-stage .special-concept-figure img'),card.locator('.special-concept-figure img')]
+                page.wait_for_function(
+                    """({target}) => {
+                        const d=document.querySelector('.detail-stage .special-concept-figure img');
+                        const c=document.querySelector('[data-product="mesa-auxiliar-piedra-metal"] .special-concept-figure img');
+                        return d && c && d.getAttribute('src')===target && c.getAttribute('src')===target;
+                    }""",arg={'target':expected['path']},timeout=10000)
                 for image in images:
-                    assert image.count()==1 and image.get_attribute('src')==expected['path']
+                    actual_src=image.get_attribute('src') if image.count() else None
+                    assert image.count()==1 and actual_src==expected['path'],(width,stone,expected['path'],actual_src,image.count())
                     image.evaluate('(im)=>{im.loading="eager"}')
                     image.evaluate('(im)=>im.decode()')
                     assert image.evaluate('(im)=>[im.naturalWidth,im.naturalHeight]')==[expected['width'],expected['height']]
