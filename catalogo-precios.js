@@ -291,6 +291,9 @@ dialog.addEventListener('click',event=>{
  if(event.target===dialog)dialog.close();
 });
 dialog.addEventListener('close',()=>{
+ // El evento close es asíncrono. Una ficha nueva puede abrirse antes de que
+ // llegue el evento anterior: no borrar entonces el producto ya activo.
+ if(dialog.open)return;
  detailStage.dataset.product='';
  if(detailOpener&&detailOpener.isConnected)detailOpener.focus({preventScroll:true});
 });
