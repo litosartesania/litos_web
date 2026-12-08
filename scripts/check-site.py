@@ -453,8 +453,8 @@ for page in ('index.html','funerario.html','mobiliario.html'):
 assert 'FormSubmit' in htmls['privacidad.html'] and 'litos.artesania@gmail.com' in htmls['privacidad.html']
 assert 'no procesa pagos' in htmls['aviso-legal.html']
 css=(root/'styles.css').read_text();js=(root/'script.js').read_text()
-assert 'formResponse' not in js and 'fetch(' not in (root/'catalogo-precios.js').read_text() and 'fonts.googleapis.com' not in css and 'new FormData(' not in js
-assert 'submit.disabled = true' not in js and 'window.location.assign' not in js
+assert 'formResponse' not in js and 'fetch(' not in (root/'catalogo-precios.js').read_text() and 'fonts.googleapis.com' not in css and 'new FormData(form)' in js
+assert 'submit.disabled = true' not in js and 'window.location.assign' not in js and 'formsubmit.co/ajax/' in js and 'contact-fallback' in js
 for link in re.findall(r'url\([\'" ]?([^\)\'" ]+)',css):
  if not link.startswith(('data:','#','https:','http:')):assert (root/link).is_file(),link
 if '--production' in sys.argv:
