@@ -245,9 +245,10 @@ new_variant_map=re.search(r'const stoneMetalVariants=Object\.freeze\((\{.*?\})\)
 assert new_variant_map,'stone-and-metal material map missing'
 assert json.loads(new_variant_map.group(1))=={i['stone_id']:i['path'] for i in stone_metal_images},'stone-and-metal map differs from manifest'
 assert all(js.count(path)==1 for path in stone_metal_paths),'stone-and-metal material image missing or duplicated'
-cross_base_map=re.search(r'const crossBaseVariants=Object\\.freeze\\((\\{[^\\n]*\\})\\);',js)
+cross_base_text=next((line for line in js.splitlines() if line.startswith('const crossBaseVariants=Object.freeze(')),None)
+cross_base_map=json.loads(cross_base_text[len('const crossBaseVariants=Object.freeze('):-2]) if cross_base_text else None
 assert cross_base_map,'cross-base material image mapping missing'
-assert json.loads(cross_base_map.group(1))=={'travertino':cross_base_manifest['original_travertine'],**{i['stone_id']:i['path'] for i in cross_base_images}},'cross-base mapping differs from manifest'
+assert cross_base_map=={'travertino':cross_base_manifest['original_travertine'],**{i['stone_id']:i['path'] for i in cross_base_images}},'cross-base mapping differs from manifest'
 assert all(js.count(path)==1 for path in cross_base_paths),'missing or duplicated cross-base image mapping'
 
 assert all(chosen['mesa-aux-ped__'+x['stone_id']]==x['path'] for x in mesa_aux_photos)
@@ -439,7 +440,7 @@ assert htmls['mobiliario.html'].count('class="catalog-workspace"')==1, 'sidebar 
 assert 'id="material-color"' in htmls['mobiliario.html'] and 'value="verde-alpi"' in htmls['mobiliario.html']
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
 assert 'styles.css?v=contacto-fallback-20261208' in htmls['mobiliario.html']
-assert 'catalogo-precios.js?v=stone-piedra-metal-20261208' in htmls['mobiliario.html']
+assert 'catalogo-precios.js?v=base-cruzada-9-piedras-20261208' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
 assert all((root/'catalogo-precios.js').read_text().count(item['path'])==(0 if item['path'].startswith('assets/catalogo/variantes/consola-esc__') else 1) for item in items)
