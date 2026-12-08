@@ -139,7 +139,7 @@ with sync_playwright() as app:
      assert ' '.join(stone_metal.locator('.piece-amount').inner_text().split())=='Desde 395 €'
      assert stone_metal.locator('.piece-comparison a').count()==0
      assert 'conceptual' in stone_metal.locator('figcaption').inner_text().lower()
-     for model,wh in (('mesa-auxiliar-base-cruzada',(1408,1408)),('mesa-parchis-taracea-piedra',(1122,1402))):
+     for model,wh in (('mesa-parchis-taracea-piedra',(1122,1402)),):
       image=page.locator(f'[data-product="{model}"] .special-concept-figure img')
       assert image.count()==1
       assert image.get_attribute('src')=='assets/catalogo/conceptos/20261108/'+model+'.png'
@@ -149,6 +149,22 @@ with sync_playwright() as app:
       assert image.evaluate('(im)=>getComputedStyle(im).objectFit')=='contain'
       assert page.locator(f'[data-product="{model}"] .piece-amount').inner_text()=='Sin precio publicado'
       assert page.locator(f'[data-product="{model}"] .piece-comparison a').count()==0
+     # Product 22: image must change for every stone; no tinting or stale travertine.
+     cross=page.locator('.piece-grid [data-product="mesa-auxiliar-base-cruzada"]')
+     assert cross.count()==1
+     card_img=cross.locator('.cross-base-figure img')
+     assert card_img.get_attribute('src')=='assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png'
+     for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
+      page.locator('#material-picker').select_option(stone)
+      image=cross.locator('.cross-base-figure img')
+      expected='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.svg'
+      assert image.get_attribute('src')==expected,(width,stone,image.get_attribute('src'))
+      image.evaluate('(im)=>{im.loading="eager"}')
+      image.evaluate('(im)=>im.decode()')
+      assert image.evaluate('(im)=>[im.naturalWidth,im.naturalHeight]')==[1254,1254],(width,stone,'cross-base dimensions')
+      assert image.evaluate('(im)=>getComputedStyle(im).filter')=='none'
+     page.locator('#material-picker').select_option('travertino')
+     assert card_img.get_attribute('src')=='assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png'
      assert page.locator('#material-picker option').count()==10
      assert page.evaluate('window.LITOS_CATALOG_INFO.materials')==9
      assert page.locator('#material-color').get_attribute('title')=='Abrir selector de piedras'
