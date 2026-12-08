@@ -116,6 +116,12 @@ for asset in mesa-auxiliar-base-cruzada.png mesa-parchis-taracea-piedra.png ajed
  cp "assets/catalogo/conceptos/20261108/$asset" "$site/assets/catalogo/conceptos/20261108/$asset"
 done
 
+# Nine original stone-and-metal concepts only; never publish the shop reference photos.
+mkdir -p "$site/assets/catalogo/conceptos/20261208"
+for stone in travertino caliza macael carrara marquina granito cuarcita calacatta verde-alpi; do
+ cp "assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__${stone}.webp" "$site/assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__${stone}.webp"
+done
+
 # Four original approved high-resolution engraving concept photos (WebP).
 mkdir -p "$site/assets/grabados"
 for art in si-mural-jardin.webp si-placa-a3.webp paisaje-grabado.webp velero-grabado.webp; do
