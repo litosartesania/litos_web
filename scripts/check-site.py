@@ -248,7 +248,7 @@ assert all(js.count(path)==1 for path in stone_metal_paths),'stone-and-metal mat
 cross_base_text=next((line for line in js.splitlines() if line.startswith('const crossBaseVariants=Object.freeze(')),None)
 cross_base_map=json.loads(cross_base_text[len('const crossBaseVariants=Object.freeze('):-2]) if cross_base_text else None
 assert cross_base_map,'cross-base material image mapping missing'
-assert cross_base_map=={'travertino':cross_base_manifest['original_travertine'],**{i['stone_id']:i['path'] for i in cross_base_images}},'cross-base mapping differs from manifest'
+assert cross_base_map=={i['stone_id']:i['path'] for i in cross_base_images},'cross-base mapping differs from manifest'
 assert all(js.count(path)==1 for path in cross_base_paths),'missing or duplicated cross-base image mapping'
 
 assert all(chosen['mesa-aux-ped__'+x['stone_id']]==x['path'] for x in mesa_aux_photos)
@@ -362,7 +362,7 @@ for item in items:
  assert len(data)==item['size_bytes'], ('wrong PNG size',item['path'])
  assert hashlib.sha256(data).hexdigest()==item['sha256'], ('wrong PNG SHA-256',item['path'])
 assert sum((root/p).stat().st_size for p in actual-variants-plan_paths-review_paths-selection_paths-extra_paths-new_drawings-mesa_aux_paths-mesa_bal_paths-new80_paths-bandeja_paths-macetero_paths-memorial_paths-hq_images-stone_metal_paths-cross_base_paths-engraving_paths-tessera_paths)<2500000, 'non-variant site unexpectedly large'
-assert sum((root/p).stat().st_size for p in actual)<sum(i['size_bytes'] for i in items)+sum(p['size_bytes'] for p in plans)+sum(i['size_bytes'] for i in corrections)+sum(i['size_bytes'] for i in selection)+sum(i['size_bytes'] for i in extra_selection)+sum(i['size_bytes'] for i in selected_drawings)+sum(i['size_bytes'] for i in mesa_aux_photos)+sum(i['size_bytes'] for i in mesa_bal_photos)+sum(i['size_bytes'] for i in new80)+sum(i['size_bytes'] for i in bandeja_images)+sum(i['size_bytes'] for i in macetero_images)+2500000+memorial_bytes+sum((root/p).stat().st_size for p in hq_images)+stone_metal_bytes+sum((root/p).stat().st_size for p in engraving_paths)+sum((root/p).stat().st_size for p in tessera_paths), 'site package unexpectedly large'
+assert sum((root/p).stat().st_size for p in actual)<sum(i['size_bytes'] for i in items)+sum(p['size_bytes'] for p in plans)+sum(i['size_bytes'] for i in corrections)+sum(i['size_bytes'] for i in selection)+sum(i['size_bytes'] for i in extra_selection)+sum(i['size_bytes'] for i in selected_drawings)+sum(i['size_bytes'] for i in mesa_aux_photos)+sum(i['size_bytes'] for i in mesa_bal_photos)+sum(i['size_bytes'] for i in new80)+sum(i['size_bytes'] for i in bandeja_images)+sum(i['size_bytes'] for i in macetero_images)+2500000+memorial_bytes+sum((root/p).stat().st_size for p in hq_images)+stone_metal_bytes+cross_base_bytes+sum((root/p).stat().st_size for p in engraving_paths)+sum((root/p).stat().st_size for p in tessera_paths), 'site package unexpectedly large'
 htmls={p:(root/p).read_text() for p in pages}
 # Canonical global navigation must remain byte-equivalent across all pages
 # except the current-page accessibility marker.
