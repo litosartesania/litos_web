@@ -261,13 +261,6 @@ with sync_playwright() as pw:
                 assert page.locator('#material-picker').input_value()==stone
                 expected=stone_metal_photos[stone]
                 images=[page.locator('.detail-stage .special-concept-figure img'),card.locator('.special-concept-figure img')]
-                snapshot=page.evaluate("""() => ({
-                    material:document.querySelector('#material-picker')?.value,
-                    modalProduct:document.querySelector('.detail-stage')?.dataset.product,
-                    detailImages:[...document.querySelectorAll('.detail-stage .special-concept-figure img')].map(x=>x.getAttribute('src')),
-                    cardImages:[...document.querySelectorAll('[data-product="mesa-auxiliar-piedra-metal"] .special-concept-figure img')].map(x=>x.getAttribute('src'))
-                })""")
-                print('QA25 source check',width,stone,expected['path'],snapshot,flush=True)
                 page.wait_for_function(
                     """({target}) => {
                         const d=document.querySelector('.detail-stage .special-concept-figure img');

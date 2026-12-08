@@ -440,7 +440,7 @@ assert htmls['mobiliario.html'].count('class="catalog-workspace"')==1, 'sidebar 
 assert 'id="material-color"' in htmls['mobiliario.html'] and 'value="verde-alpi"' in htmls['mobiliario.html']
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
 assert 'styles.css?v=contacto-fallback-20261208' in htmls['mobiliario.html']
-assert 'catalogo-precios.js?v=base-cruzada-9-piedras-20261208' in htmls['mobiliario.html']
+assert 'catalogo-precios.js?v=base-cruzada-9-piedras-v2-20261208' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
 assert all((root/'catalogo-precios.js').read_text().count(item['path'])==(0 if item['path'].startswith('assets/catalogo/variantes/consola-esc__') else 1) for item in items)
