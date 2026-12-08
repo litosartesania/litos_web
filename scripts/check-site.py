@@ -74,7 +74,7 @@ for item in cross_base_images:
  assert path not in cross_base_paths
  blob=(root/path).read_bytes()
  assert len(blob)==item['size_bytes'] and item['width']==item['height']==1254
- gitblob=hashlib.sha1(b'blob '+str(len(blob)).encode('ascii')+b'\\x00'+blob).hexdigest()
+ gitblob=hashlib.sha1(b'blob '+str(len(blob)).encode('ascii')+b'\x00'+blob).hexdigest()
  assert gitblob==item['git_blob_sha'],('base-cross variant integrity',path)
  assert b'<svg' in blob and b'<script' not in blob and b'onload=' not in blob and b'<foreignObject' not in blob
  assert b'xmlns="http://www.w3.org/2000/svg"' in blob
