@@ -265,6 +265,24 @@ with sync_playwright() as pw:
             assert ' '.join(page.locator('#detail-price').inner_text().split())=='Desde 395 €'
             page.locator('.detail-close').click()
             assert not dialog.is_visible()
+        # Product 22 card and modal must use the SAME stone-specific image.
+        crossed=page.locator('[data-product="mesa-auxiliar-base-cruzada"]')
+        crossed.locator('.product-open').click()
+        assert dialog.is_visible()
+        assert page.locator('#detail-product-title').inner_text()=='Mesa auxiliar de piedra con base cruzada'
+        for stone in ('travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
+            page.locator('#detail-material-picker').select_option(stone)
+            assert page.locator('#material-picker').input_value()==stone
+            expected=('assets/catalogo/conceptos/20261108/mesa-auxiliar-base-cruzada.png' if stone=='travertino'
+                      else 'assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.webp')
+            for image in (crossed.locator('.special-concept-figure img'),
+                          page.locator('.detail-stage .special-concept-figure img')):
+                assert image.count()==1 and image.get_attribute('src')==expected,(width,stone)
+                image.evaluate('(im)=>{im.loading="eager"}')
+                image.evaluate('(im)=>im.decode()')
+                assert image.evaluate('(im)=>[im.naturalWidth,im.naturalHeight]')==[1408,1408]
+        page.locator('.detail-close').click()
+        assert not dialog.is_visible()
         assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),(width,'horizontal overflow')
         assert not errors,(width,errors)
         if width in (390,820,1440,1600):
