@@ -32,7 +32,7 @@ assert len(MEMORIAL_URLS) == 5
 FILES = {
     "index.html": (
         'data-litos-public-preview="true"',
-        'data-litos-contact-preview inert',
+        'action="https://formsubmit.co/litos.artesania@gmail.com"',
         '<main id="contenido"><section class="hero"',
         '<h1 id="hero-title">Productos en piedra natural</h1>',
         'class="landing-choices" id="rutas" aria-label="Categorías del catálogo"',
@@ -41,15 +41,15 @@ FILES = {
         'id="memorial-workbench"',
         *MEMORIAL_URLS,
         "Recreación digital orientativa",
-        'data-litos-contact-preview inert',
+        'action="https://formsubmit.co/litos.artesania@gmail.com"',
     ),
     "mobiliario.html": (
-        "Elige la piedra para consultar imágenes conceptuales específicas",
+        "id=\"material-picker\"",
         "styles.css?v=litos-piedra-metal-20261208",
         "catalogo-precios.js?v=stone-piedra-metal-20261208",
         "Colección conceptual · 25 productos · 9 piedras · 21 planos",
         'class="catalog-workspace"',
-        'data-litos-contact-preview inert',
+        'action="https://formsubmit.co/litos.artesania@gmail.com"',
     ),
     "grabados.html": (
         "Inscripciones en piedra",
@@ -68,9 +68,9 @@ FILES = {
         "Arte en piedra, pieza a pieza.",
         'data-litos-public-preview="true"',
     ),
-    "aviso-legal.html": ("actualmente no vende piezas ni acepta encargos", "formulario de contacto se conserva como maqueta visual"),
-    "privacidad.html": ("El formulario visible es una maqueta inactiva", "GitHub Pages"),
-    "script.js": ("submit.disabled = true",),
+    "aviso-legal.html": ("actualmente no vende piezas ni acepta encargos", "formulario permite enviar mensajes"),
+    "privacidad.html": ("FormSubmit", "GitHub Pages"),
+    "script.js": ("const menuButton =",),
     "styles.css": (
         ".memorial-studio",
         ".material-preview",
@@ -102,7 +102,7 @@ FILES = {
     ),
 }
 FORBIDDEN = {
-    "index.html": ('href="mailto:', "public-preview-note", "La piedra.<br>El oficio.", "Cada proyecto merece su propio espacio.", "landing-heading", 'class="hero-actions"'),
+    "index.html": ('href="mailto:', "Imagen conceptual · portfolio real en preparación", "data-litos-contact-preview inert", "public-preview-note", "La piedra.<br>El oficio.", "Cada proyecto merece su propio espacio.", "landing-heading", 'class="hero-actions"'),
     "funerario.html": ('href="mailto:', "public-preview-note"),
     "grabados.html": ('mailto:', 'href="tel:', "public-preview-note", "data-litos-contact-preview",),
     "teselas.html": ('mailto:', 'href="tel:', "public-preview-note", "data-litos-contact-preview",),
