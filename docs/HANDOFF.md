@@ -865,3 +865,11 @@ Rama `work/funerario-fase2-20261018` desde el `main` con PR #55 fusionada. La au
 | Cuarcita común | 42 € | 1.030 € |
 | Mármol Calacatta Gold | 74 € | 1.810 € |
 | Mármol Verde Alpi | 82 € | 2.010 € |
+
+## 30/12/2026 — Simplificación de cuatro páginas de la colección
+
+- Mobiliario conserva las 25 piezas, los filtros, las muestras y los precios. Se retiran la indicación junto al título y la nota al final del catálogo.
+- Grabados conserva los títulos, los enlaces y los cuatro ejemplos. Se quitan los párrafos de introducción de Inscripciones y Dibujos. En el pisapapeles se retiran la fila de medidas y cantos y la nota bajo el nombre. La vista «Medidas» mantiene el plano y el acabado. Se conserva el tratamiento local del nombre y del logotipo.
+- Murales pasa de la portada a los cinco modelos y termina con «Precio por presupuesto». Se retiran la franja de iconos, la nota anterior y la sección sobre el proceso.
+- En Arte funerario se retiran las tres tarjetas de servicios y sus precios. Los generadores del personalizador y de la vista portátil usan una marca propia de cierre para conservar todas las secciones del estudio. Se mantiene el formulario de contacto.
+- Pasaron la compilación, la sintaxis de JavaScript, las validaciones del paquete y de producción, la vista portátil y la comprobación HTTP en local. Se probaron las siete páginas y las fichas del catálogo. La revisión de los diez cambios en Chromium y WebKit abarcó 390, 1194 y 1440 px. Las capturas se conservan fuera del repositorio. La comprobación de la publicación corresponde al flujo de Pages.

@@ -412,11 +412,13 @@ assert all(bad not in htmls['index.html'] for bad in ('La piedra.<br>El oficio.'
 assert 'src="assets/hero-workshop.webp"' in htmls['index.html']
 assert 'class="hero-actions"' not in htmls['index.html'], 'duplicate hero buttons must remain removed'
 assert re.findall(r'<a class="path path-[^"]+" href="([^"]+)">',htmls['index.html'])==['mobiliario.html','grabados.html','teselas.html','funerario.html'], 'four home categories must end with funeral art'
-for page,count in [('funerario.html',3)]:
- p=parsers[page]
- assert p.cards==count and p.prices==count,(page,p.cards,p.prices)
- assert len(p.forms)==1 and 'id="precios"' not in htmls[page]
- assert 'id="contacto"' in htmls[page]
+for page in ('mobiliario.html','grabados.html','teselas.html','funerario.html'):
+ assert 'styles.css?v=limpieza-20261230' in htmls[page],page
+funerary=parsers['funerario.html']
+assert funerary.cards==funerary.prices==0 and 'class="catalog-grid"' not in htmls['funerario.html']
+assert len(funerary.forms)==1 and 'id="precios"' not in htmls['funerario.html'] and 'id="contacto"' in htmls['funerario.html']
+assert all(token not in htmls['mobiliario.html'] for token in ('catalog-guide','catalog-note','Elige la piedra de cada pieza.','Las imágenes son conceptuales.'))
+assert all(token not in htmls['grabados.html'] for token in ('Placas limpias, rectangulares','Diseños lineales y figurativos','class="facts"','El texto y el logotipo se quedan en tu dispositivo.'))
 assert htmls['grabados.html'].count('class="engraving-card"')==4,'four independent engraving studies required'
 assert 'engraving-hero' not in htmls['grabados.html'],'removed promotional block must not reappear'
 assert '<h1 id="inscripciones-title">Inscripciones en piedra</h1>' in htmls['grabados.html']
@@ -427,9 +429,8 @@ assert htmls['teselas.html'].count('class="tessera-card"')==5,'five mosaic model
 assert '<h1 id="tessera-title">Murales de teselas</h1>' in htmls['teselas.html']
 assert all(('data-tessera-model="'+name+'"') in htmls['teselas.html'] for name in ('geometrico','paisaje','olivo','clasico','piscina-peces'))
 assert len(parsers['teselas.html'].forms)==0 and 'mailto:' not in htmls['teselas.html']
-assert all(p in htmls['teselas.html'] for p in ('Arte en piedra, pieza a pieza.', 'Piedra natural','Trabajo artesanal','Alta durabilidad','Espacios versátiles','Inspiración clásica'))
-assert 'Diseños conceptuales' not in htmls['teselas.html'] or 'Sin precio publicado' in htmls['teselas.html']
-assert 'Imágenes conceptuales' in htmls['teselas.html'] and 'Sin precio publicado' in htmls['teselas.html']
+assert all(p in htmls['teselas.html'] for p in ('Arte en piedra, pieza a pieza.','Inspiración clásica','Precio por presupuesto'))
+assert all(p not in htmls['teselas.html'] for p in ('tessera-features','tessera-process','Imágenes conceptuales de referencia','Sin precio publicado'))
 assert 'mosaico-piscina-peces-circular.webp' in htmls['teselas.html'] and 'El uso sumergido requiere comprobar' in htmls['teselas.html'], 'pool mosaic disclosures missing'
 assert 'id="memorial-workbench"' in htmls['funerario.html'] and 'id="memorial-text"' in htmls['funerario.html']
 assert 'Lápida de columbario' in htmls['funerario.html'] and 'Lápida con portada' in htmls['funerario.html'] and 'Losa para panteón' in htmls['funerario.html']
@@ -444,7 +445,7 @@ assert 'material-picker' not in htmls['mobiliario.html']+js
 assert 'material-planner' not in htmls['mobiliario.html']
 assert 'id="catalog-count"' in htmls['mobiliario.html']
 for page in ('mobiliario.html','grabados.html'):
- assert 'muestras.js?v=precios-20261230' in htmls[page] and 'styles.css?v=precios-20261230' in htmls[page]
+ assert 'muestras.js?v=precios-20261230' in htmls[page]
 samples=(root/'muestras.js').read_text(encoding='utf-8')
 stones=json.loads(re.search(r'const materials = (\[.*?\n  \]);',samples,re.S).group(1))
 assert len(stones)==9 and {s[0] for s in stones}==stone_metal_ids
@@ -456,11 +457,10 @@ assert len(bases)==25 and all(value>0 for value in bases.values())
 assert bases['mesa-parchis-taracea-piedra']==4500 and bases['mesa-auxiliar-base-cruzada']==1100 and bases['ajedrez-marmol']==345
 assert all(x in htmls['grabados.html'] for x in ('id="paper-price"','Precio orientativo por unidad','Incluye un nombre o un logotipo sencillo.'))
 assert 'const selections = new Map(' in js and 'drawCard(id)' in js
-assert all(x in htmls['grabados.html'] for x in ('pisapapeles.js?v=precios-20261230','id="pisapapeles"','10 × 10 × 2 cm','Rectos y pulidos a 90°','Nombre Apellido Apellido','pisapapeles-verde-carrara.webp'))
+assert all(x in htmls['grabados.html'] for x in ('pisapapeles.js?v=precios-20261230','id="pisapapeles"','data-paper-view="dimensions"','id="dimensions"','>10 cm<','>2 cm<','Canto recto pulido','Esquina a 90°','Nombre Apellido Apellido','pisapapeles-verde-carrara.webp'))
 paper=(root/'pisapapeles.js').read_text(encoding='utf-8')
 assert all(x not in paper+samples for x in ('fetch(', 'XMLHttpRequest','sendBeacon','localStorage','sessionStorage','document.cookie','innerHTML'))
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
-assert 'styles.css?v=precios-20261230' in htmls['mobiliario.html']
 assert 'catalogo-precios.js?v=precios-20261230' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
