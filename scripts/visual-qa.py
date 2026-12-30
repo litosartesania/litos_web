@@ -378,6 +378,8 @@ with sync_playwright() as app:
     assert page.locator('#dibujos-title:last-child').count()==1
     assert page.locator('.engraving-picture img').evaluate_all('(xs)=>xs.every(x=>x.currentSrc.endsWith(".webp")&&x.naturalWidth>=1000)')
     assert page.locator('.engraving-card').count()==4
+    assert page.locator('.engraving-picture figcaption').count()==0
+    assert page.locator('#paper-caption').count()==1
     assert page.locator('.engraving-picture img').count()==4
     assert page.locator('#inscripciones .engraving-card').count()==2
     assert page.locator('#dibujos .engraving-card').count()==2

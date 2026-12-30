@@ -8,6 +8,8 @@ on:
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  schedule:
+    - cron: "8,23,38,53 * * * *"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -23,8 +25,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
+  prices:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.read.outputs.changed }}
+      prices: ${{ steps.read.outputs.prices }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/sync_prices.py
+            /catalogo-precios.js
+            /muestras.js
+      - name: Read and validate the public price columns
+        id: read
+        run: python3 scripts/sync_prices.py collect
+
   deploy:
+    needs: prices
+    if: needs.prices.outputs.changed == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -61,6 +85,14 @@ jobs:
           python3 scripts/qa-funerario-public-loading.py
           python3 scripts/qa-funerario-redesign.py
           python3 scripts/qa-funerario-ceramic.py
+      - name: Install checked prices and verify every variant
+        env:
+          LITOS_PRICES: ${{ needs.prices.outputs.prices }}
+        run: |
+          python3 scripts/sync_prices.py install
+          node --check _site/muestras.js
+          python3 scripts/check-site.py _site --production
+          python3 scripts/qa_sheet_prices.py
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -87,4 +119,3 @@ jobs:
         uses: actions/deploy-pages@v5
       - name: Verify actual public HTML CSS and JS after Pages deployment
         run: python3 scripts/check-live-deployment.py
-

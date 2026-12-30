@@ -419,6 +419,7 @@ assert funerary.cards==funerary.prices==0 and 'class="catalog-grid"' not in html
 assert len(funerary.forms)==1 and 'id="precios"' not in htmls['funerario.html'] and 'id="contacto"' in htmls['funerario.html']
 assert all(token not in htmls['mobiliario.html'] for token in ('catalog-guide','catalog-note','Elige la piedra de cada pieza.','Las imágenes son conceptuales.'))
 assert all(token not in htmls['grabados.html'] for token in ('Placas limpias, rectangulares','Diseños lineales y figurativos','class="facts"','El texto y el logotipo se quedan en tu dispositivo.'))
+assert 'Simulación digital orientativa' not in htmls['grabados.html']
 assert htmls['grabados.html'].count('class="engraving-card"')==4,'four independent engraving studies required'
 assert 'engraving-hero' not in htmls['grabados.html'],'removed promotional block must not reappear'
 assert '<h1 id="inscripciones-title">Inscripciones en piedra</h1>' in htmls['grabados.html']
@@ -445,23 +446,23 @@ assert 'material-picker' not in htmls['mobiliario.html']+js
 assert 'material-planner' not in htmls['mobiliario.html']
 assert 'id="catalog-count"' in htmls['mobiliario.html']
 for page in ('mobiliario.html','grabados.html'):
- assert 'muestras.js?v=precios-20261230' in htmls[page]
+ assert 'muestras.js?v=hoja-20261230' in htmls[page]
 samples=(root/'muestras.js').read_text(encoding='utf-8')
 stones=json.loads(re.search(r'const materials = (\[.*?\n  \]);',samples,re.S).group(1))
 assert len(stones)==9 and {s[0] for s in stones}==stone_metal_ids
 assert 'radiogroup' in samples and 'aria-checked' in samples
-assert 'function priceByIndex(' in samples
+assert 'function priceByIndex(' in samples and 'function publishedPrice(' in samples
 price_rows=json.loads(re.search(r'const products=(.*);',js).group(1))
 bases={row[0]:row[3] for row in price_rows}
 assert len(bases)==25 and all(value>0 for value in bases.values())
 assert bases['mesa-parchis-taracea-piedra']==4500 and bases['mesa-auxiliar-base-cruzada']==1100 and bases['ajedrez-marmol']==345
 assert all(x in htmls['grabados.html'] for x in ('id="paper-price"','Precio orientativo por unidad','Incluye un nombre o un logotipo sencillo.'))
 assert 'const selections = new Map(' in js and 'drawCard(id)' in js
-assert all(x in htmls['grabados.html'] for x in ('pisapapeles.js?v=precios-20261230','id="pisapapeles"','data-paper-view="dimensions"','id="dimensions"','>10 cm<','>2 cm<','Canto recto pulido','Esquina a 90°','Nombre Apellido Apellido','pisapapeles-verde-carrara.webp'))
+assert all(x in htmls['grabados.html'] for x in ('pisapapeles.js?v=hoja-20261230','id="pisapapeles"','data-paper-view="dimensions"','id="dimensions"','>10 cm<','>2 cm<','Canto recto pulido','Esquina a 90°','Nombre Apellido Apellido','pisapapeles-verde-carrara.webp'))
 paper=(root/'pisapapeles.js').read_text(encoding='utf-8')
 assert all(x not in paper+samples for x in ('fetch(', 'XMLHttpRequest','sendBeacon','localStorage','sessionStorage','document.cookie','innerHTML'))
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
-assert 'catalogo-precios.js?v=precios-20261230' in htmls['mobiliario.html']
+assert 'catalogo-precios.js?v=hoja-20261230' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
 assert all((root/'catalogo-precios.js').read_text().count(item['path'])==(0 if item['path'].startswith('assets/catalogo/variantes/consola-esc__') else 1) for item in items)

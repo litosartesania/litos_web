@@ -9,7 +9,7 @@ const scene=$("#design"),ctx=scene.getContext("2d");
 const placeholder="Nombre Apellido Apellido";
 const texturesReady=new Map();
 let current="carrara",kind="name",paperView="examples",logo=null,fileToken=0;
-const {materials, selector, mark, texture, priceByIndex} = window.LitosPiedras;
+const {materials, selector, mark, texture, priceByIndex, publishedPrice} = window.LitosPiedras;
 // Una unidad con cantos pulidos y un nombre o un logotipo sencillo.
 const byStone = new Map(materials.map(([id,label,index]) => [
   id, {label, price:priceByIndex(45,index,{increment:1})}
@@ -22,7 +22,7 @@ function material(id){
   current=id;mark(paperSection,id);
   const {label,price}=byStone.get(id);
   $("#material").textContent=label;
-  $("#paper-price").textContent=price+' €';
+  $("#paper-price").textContent=publishedPrice('pisapapeles__'+id) || price+' €';
   if(!texturesReady.has(id)){
     const tex=new Image();
     tex.onload=()=>{if(current===id) drawPaper()};

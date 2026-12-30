@@ -53,9 +53,9 @@ FILES = {
         'action="https://formsubmit.co/litos.artesania@gmail.com"',
     ),
     "mobiliario.html": (
-        "muestras.js?v=precios-20261230",
+        "muestras.js?v=hoja-20261230",
         "styles.css?v=limpieza-20261230",
-        "catalogo-precios.js?v=precios-20261230",
+        "catalogo-precios.js?v=hoja-20261230",
         "Colección conceptual · 25 productos · 9 piedras · 21 planos",
         'class="catalog-workspace"',
         'action="https://formsubmit.co/litos.artesania@gmail.com"',
@@ -63,7 +63,7 @@ FILES = {
     "grabados.html": (
         "Inscripciones en piedra",
         "Pisapapeles de piedra", "Nombre Apellido Apellido", 'data-paper-view="dimensions"', "Canto recto pulido", "Esquina a 90°",
-        "muestras.js?v=precios-20261230", "pisapapeles.js?v=precios-20261230",
+        "muestras.js?v=hoja-20261230", "pisapapeles.js?v=hoja-20261230",
         "pisapapeles-verde-carrara.webp",
         'id="paper-price"', "Precio orientativo por unidad",
         "Mural «Si…»",
@@ -122,7 +122,7 @@ FORBIDDEN = {
     "funerario.html": ('href="mailto:', "public-preview-note",
         'catalog-grid', 'catalog-card', 'catalog-price'),
     "grabados.html": ('mailto:', 'href="tel:', "public-preview-note", "data-litos-contact-preview",
-        'Placas limpias, rectangulares', 'Diseños lineales y figurativos', 'class="facts"', 'El texto y el logotipo se quedan en tu dispositivo.'),
+        'Simulación digital orientativa', 'Placas limpias, rectangulares', 'Diseños lineales y figurativos', 'class="facts"', 'El texto y el logotipo se quedan en tu dispositivo.'),
     "teselas.html": ('mailto:', 'href="tel:', "public-preview-note", "data-litos-contact-preview",
         'tessera-features', 'tessera-process', 'Imágenes conceptuales de referencia', 'Sin precio publicado'),
     "mobiliario.html": ("material-picker", "material-planner", "public-preview-note", "simulación digital de tonalidad", 'href="mailto:', "Imagen conceptual · Línea en estudio, no portfolio ejecutado.", "Explora 21 conceptos en una galería", "Imágenes conceptuales, no portfolio ejecutado",
@@ -164,7 +164,9 @@ def check(attempt):
                 if content.count(item["path"]) != expected_count:
                     raise AssertionError(f"{file}: missing/duplicated PNG map: {item['path']}")
     for name in ("index.html", "funerario.html", "mobiliario.html", "grabados.html", "teselas.html", "aviso-legal.html", "privacidad.html", "styles.css", "script.js", "catalogo-precios.js", "muestras.js", "pisapapeles.js", "funerario-recursos.js", "funerario-compositor.js", "funerario-exportar.js", "funerario-personalizador.js"):
-        expected = (ROOT / name).read_bytes()
+        # The production build includes the current validated prices and cache keys.
+        directory = ROOT / '_site' if name in ('muestras.js', 'mobiliario.html', 'grabados.html') else ROOT
+        expected = (directory / name).read_bytes()
         actual = read_live(name, attempt)
         assert hashlib.sha256(actual).digest() == hashlib.sha256(expected).digest(), ("release file mismatch", name)
     for name,size,digest in (
