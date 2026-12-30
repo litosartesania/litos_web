@@ -4,7 +4,7 @@
  La mesa auxiliar de piedra y metal tiene una orientación base propia; no usa esa fórmula.
 */
 (()=>{'use strict';const root=document.querySelector('.catalog-mobiliario');if(!root)return;
-const {materials, selector, mark, priceByIndex} = window.LitosPiedras;
+const {materials, selector, mark, priceByIndex, publishedPrice} = window.LitosPiedras;
 const PARCHIS_ID='mesa-parchis-taracea-piedra';
 const CROSS_BASE_ID='mesa-auxiliar-base-cruzada';
 const STONE_METAL_ID='mesa-auxiliar-piedra-metal';
@@ -292,6 +292,9 @@ function makeCard(p) {
 
 function catalogPrice(p,m) {
   const [id,,,base] = p;
+  const key = id===STONE_METAL_ID || id===PARCHIS_ID ? id : id+'__'+selections.get(id);
+  const published = publishedPrice(key);
+  if(published) return (id===STONE_METAL_ID?'Desde ':'')+published+(id==='panel'?' / m²':'');
   if(id===STONE_METAL_ID) return stoneMetalPrice;
   if(id===PARCHIS_ID) return formatter.format(base);
   if(base===null) return 'Sin precio publicado';

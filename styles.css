@@ -1228,7 +1228,6 @@ html { scroll-padding-top: 94px; }
 .engraving-card{min-width:0;display:flex;flex-direction:column;border:1px solid #4e4841;background:#1c1b19}
 .engraving-picture{margin:0;padding:1rem 1rem 0}
 .engraving-picture img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#807968;filter:none}
-.engraving-picture figcaption{margin:.7rem 0 .1rem;color:#a79e91;line-height:1.45;font-size:.73rem}
 .engraving-card-content{padding:1.35rem 1.3rem 1.8rem;flex:1;display:flex;flex-direction:column}
 .engraving-index{margin:0 0 .7rem;color:#bb9b73;font-size:.7rem;letter-spacing:.14em}
 .engraving-card h3{margin:0 0 .8rem;font:400 clamp(1.65rem,2.8vw,2.85rem)/1.08 var(--serif)}

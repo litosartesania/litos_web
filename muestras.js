@@ -1,6 +1,16 @@
 /* Muestrario de la colección. Cada radiogrupo pertenece a una única pieza. */
 window.LitosPiedras = (() => {
   'use strict';
+  // Pages inserts only validated integer cents here. Offline previews use the original estimates.
+  const priceCents = Object.freeze({});
+  const whole = new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+  const decimal = new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+  function publishedPrice(key) {
+    const cents = priceCents[key];
+    if (!Number.isSafeInteger(cents) || cents < 1) return '';
+    return (cents % 100 ? decimal : whole).format(cents / 100);
+  }
+
   // Identificador, nombre, índice de referencia por m², color de respaldo y fuente.
   const materials = [
     ["travertino","Travertino beige",70,"#cdb69a","https://preciom2.com/guias/revestimientos/piedra-natural/"],
@@ -70,5 +80,5 @@ window.LitosPiedras = (() => {
     }
   }
 
-  return Object.freeze({materials, texture, selector, mark, priceByIndex});
+  return Object.freeze({materials, texture, selector, mark, priceByIndex, publishedPrice});
 })();
