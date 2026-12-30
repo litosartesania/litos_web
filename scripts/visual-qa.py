@@ -36,12 +36,22 @@ with sync_playwright() as app:
    assert marked==([selected] if selected else []),(file,'current page',marked)
    assert header.evaluate('(e)=>getComputedStyle(e).position')=='sticky',(file,'sticky header')
    assert header.evaluate('(e)=>getComputedStyle(e).backgroundColor')!='rgba(0, 0, 0, 0)'
+   sections={'mobiliario.html':7,'grabados.html':3,'teselas.html':5,'funerario.html':8}
+   submenu=page.locator('.section-nav')
+   assert submenu.count()==int(file in sections)
+   if file in sections:
+    assert submenu.locator('.section-links :is(button,a)').count()==sections[file]
+    assert submenu.is_visible() and submenu.bounding_box()['height']<=52
+    assert submenu.evaluate('(el)=>getComputedStyle(el).position')=='sticky'
    page.evaluate('window.scrollTo(0,720)')
    page.wait_for_timeout(90)
    assert abs(header.bounding_box()['y'])<=2,(file,width,'floating header',header.bounding_box())
+   if file in sections:
+    assert abs(header.bounding_box()['height']-submenu.bounding_box()['y'])<2,(file,width,'section navigation')
    page.evaluate('window.scrollTo(0,0)')
    if width<=1080:
     page.locator('.menu-button').click()
+    if file in sections:assert submenu.evaluate('(el)=>el.inert')
     assert page.locator('.mobile-menu').is_visible()
     assert page.locator('.mobile-menu a[href="index.html"]').is_visible()
     assert page.locator('.mobile-menu a[href="mobiliario.html"]').is_visible()
@@ -49,6 +59,7 @@ with sync_playwright() as app:
     assert page.locator('.mobile-menu a[href="teselas.html"]').is_visible()
     page.keyboard.press('Escape')
     assert not page.locator('.mobile-menu').is_visible()
+    if file in sections:assert not submenu.evaluate('(el)=>el.inert')
    if file=='index.html':
     assert page.locator('#hero-title').inner_text()=='Productos en piedra natural'
     assert page.locator('.landing-heading').count()==0
@@ -73,6 +84,11 @@ with sync_playwright() as app:
      assert page.locator('#memorial-stone option').count()==7
      assert page.locator('#memorial-type option').count()==10
      page.wait_for_selector('#memorial-workbench[data-ready="true"]',state='attached')
+     submenu.locator('[data-family="columbario"]').click()
+     assert page.locator('#memorial-filter-type').input_value()=='columbario'
+     assert page.locator('.memorial-case-card').count()==1
+     submenu.locator('#memorial-explore').click()
+     assert page.locator('.memorial-case-card').count()==18
      page.locator('#memorial-create').click()
      page.locator('.memorial-controls details').evaluate_all('(els)=>els.forEach(e=>e.open=true)')
      page.locator('#memorial-model').select_option('columbario')
@@ -376,7 +392,8 @@ with sync_playwright() as app:
     assert page.locator('form').count()==0
    elif file=='grabados.html':
     assert page.locator('.engraving-hero').count()==0
-    assert page.locator('h1#inscripciones-title + .engraving-shortcuts').count()==1
+    assert page.locator('.engraving-shortcuts').count()==0
+    assert submenu.locator('a').evaluate_all('(links)=>links.map(a=>a.hash)')==['#inscripciones','#pisapapeles','#dibujos']
     assert page.locator('#dibujos-title:last-child').count()==1
     assert page.locator('.engraving-picture img').evaluate_all('(xs)=>xs.every(x=>x.currentSrc.endsWith(".webp")&&x.naturalWidth>=1000)')
     assert page.locator('.engraving-card').count()==4
@@ -386,8 +403,9 @@ with sync_playwright() as app:
     assert page.locator('#inscripciones .engraving-card').count()==2
     assert page.locator('#dibujos .engraving-card').count()==2
     assert page.locator('.engraving-card details').count()==4
-    page.locator('.engraving-shortcuts a[href="#pisapapeles"]').click()
+    submenu.locator('a[href="#pisapapeles"]').click()
     paper=page.locator('#pisapapeles')
+    assert paper.bounding_box()['y']>=submenu.bounding_box()['y']+submenu.bounding_box()['height']-1
     assert paper.locator('.facts, #personal-name .micro').count()==0
     assert paper.locator('#examples').is_visible() and paper.locator('#examples').get_attribute('src').endswith('pisapapeles-verde-carrara.webp')
     assert paper.locator('#inscription').input_value()=='Nombre Apellido Apellido'

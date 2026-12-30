@@ -56,18 +56,33 @@
     }
     return next;
   }
+  const sectionNav=$('explore').closest('nav');
+  const families=sectionNav.querySelectorAll('[data-family]');
+  function showFamily(path){
+    for(const button of families){
+      button.setAttribute('aria-pressed',String(path==='explore' && button.dataset.family===$('filter-type').value));
+    }
+  }
   function mode(path){
-    if(path==='create'||path==='customize')$('create').querySelector('strong').textContent='Continuar mi diseño';
+    if(path==='create'||path==='customize')$('create').textContent='Continuar mi diseño';
     root.closest('.memorial-studio').dataset.path=path;
-    $('explore').setAttribute('aria-pressed',String(path==='explore'));
+    showFamily(path);
     $('browse-accessories').setAttribute('aria-pressed',String(path==='accessories'));
     $('create').setAttribute('aria-pressed',String(path==='create'||path==='customize'));
   }
-  $('explore').addEventListener('click',()=>{mode('explore');document.querySelector('.memorial-inspiration').scrollIntoView({block:'start'});});
+  for(const button of families)button.addEventListener('click',()=>{
+    if(!button.dataset.family) document.querySelectorAll('.memorial-filters select').forEach(el=>el.value='');
+    $('filter-type').value=button.dataset.family;
+    mode('explore');
+    caseDetail.hidden=true;
+    renderCaseGallery();
+    document.querySelector('.memorial-inspiration').scrollIntoView({block:'start'});
+  });
   $('create').addEventListener('click',()=>{mode('create');root.scrollIntoView({block:'start'});controls.querySelector('details')?.setAttribute('open','');});
   $('back-catalog').addEventListener('click',()=>{mode('explore');document.querySelector('.memorial-inspiration').scrollIntoView({block:'start'});});
   $('browse-accessories').addEventListener('click',()=>{mode('accessories');$('accessory-shop').scrollIntoView({block:'start'});});
   mode('explore');
+  sectionNav.hidden=false;
   const steps=[...controls.querySelectorAll(':scope > details')];
   for(const [index,step] of steps.entries()){
     const next=steps[index+1];
@@ -116,6 +131,7 @@
   }
   function renderCaseGallery(){
     if(!caseHost||!ready)return;
+    showFamily(root.closest('.memorial-studio').dataset.path);
     const fragment=document.createDocumentFragment();
     const filters={type:$('filter-type').value,stoneFamily:$('filter-stone').value,style:$('filter-style').value,technique:$('filter-technique').value,ornamentation:$('filter-ornament').value,accessoryCategory:$('filter-accessory').value};
     const visible=casePresets.filter(p=>Object.entries(filters).every(([key,value])=>!value||p[key]===value));

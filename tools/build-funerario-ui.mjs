@@ -17,8 +17,6 @@ const fields=c.fields.map(f=>`<div class="memorial-text-field"><div class="memor
 const ui=`<section class="memorial-studio" id="personalizar" aria-labelledby="memorial-title">
  <h2 id="memorial-title" class="visually-hidden">Explorar modelos o crear tu composición</h2>
  <noscript><p>Activa JavaScript para utilizar el configurador local. No se envían inscripciones.</p></noscript>
- <div class="memorial-paths" role="group" aria-label="Cómo empezar"><button type="button" id="memorial-explore" class="memorial-path" aria-pressed="true"><strong>Explorar modelos</strong><span>Encuentra una composición y adáptala.</span></button><button type="button" id="memorial-create" class="memorial-path" aria-pressed="false"><strong>Crear desde cero</strong><span>Elige piedra, forma y cada detalle.</span></button></div>
- <button type="button" id="memorial-browse-accessories" class="memorial-browse-accessories" aria-pressed="false">Ver floreros y complementos</button>
  <section id="memorial-accessory-shop" class="memorial-accessory-shop" aria-labelledby="memorial-accessory-shop-title"><h4 id="memorial-accessory-shop-title">Floreros y complementos</h4><p>Elige una pieza para verla sobre tu lápida. Puedes ajustar su tamaño y colocación.</p><div id="memorial-accessory-shop-grid" class="memorial-accessory-shop-grid"></div><p class="memorial-note">Representaciones orientativas. Medidas, material y disponibilidad a confirmar con el taller.</p></section>
  <section class="memorial-inspiration" aria-labelledby="memorial-inspiration-title">
   <div class="memorial-inspiration-heading"><div><h4 id="memorial-inspiration-title">Modelos para empezar</h4></div><p>Recreaciones orientativas: familias inspiradas en el taller y propuestas de diseño. Cada ficha indica su procedencia.</p></div>
@@ -74,6 +72,6 @@ let html=readFileSync('funerario.html','utf8');
 html=html.replace(/<section class="memorial-studio"[\s\S]*?<\/section>(?=\s*<!-- \/memorial-studio -->)/,ui);
 html=html.replace(/<script src="funerario-(?:recursos|compositor|exportar|personalizador)\.js(?:\?[^"]+)?"><\/script>/g,'');
 html=html.replace(/styles\.css\?v=funerario-[^"]+/,'styles.css?v=ceramica-local-20261021');
-html=html.replace('</body>', ['recursos','compositor','exportar','personalizador'].map(n=>`<script src="funerario-${n}.js?v=ceramica-local-20261021"></script>`).join('')+'</body>');
+html=html.replace('</body>', ['recursos','compositor','exportar','personalizador'].map(n=>`<script src="funerario-${n}.js?v=ceramica-local-20261021${n==='personalizador'?'-menu':''}"></script>`).join('')+'</body>');
 writeFileSync('funerario.html',html);
 console.log('Updated existing studio; no other page replaced.');

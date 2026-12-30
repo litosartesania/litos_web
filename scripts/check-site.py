@@ -415,7 +415,10 @@ assert 'src="assets/hero-workshop.webp"' in htmls['index.html']
 assert 'class="hero-actions"' not in htmls['index.html'], 'duplicate hero buttons must remain removed'
 assert re.findall(r'<a class="path path-[^"]+" href="([^"]+)">',htmls['index.html'])==['mobiliario.html','grabados.html','teselas.html','funerario.html'], 'four home categories must end with funeral art'
 for page in ('mobiliario.html','grabados.html','teselas.html','funerario.html'):
- assert 'styles.css?v=limpieza-20261230' in htmls[page],page
+ assert 'styles.css?v=limpieza-20261230-menu' in htmls[page],page
+ assert 'script.js?v=contacto-google-20261230-menu' in htmls[page],page
+ assert htmls[page].count('<nav class="section-nav"')==1 and htmls[page].index('class="section-nav"')<htmls[page].index('<main '),page
+assert 'engraving-shortcuts' not in htmls['grabados.html']
 funerary=parsers['funerario.html']
 assert funerary.cards==funerary.prices==0 and 'class="catalog-grid"' not in htmls['funerario.html']
 assert len(funerary.forms)==1 and 'id="precios"' not in htmls['funerario.html'] and 'id="contacto"' in htmls['funerario.html']
@@ -464,7 +467,7 @@ assert all(x in htmls['grabados.html'] for x in ('pisapapeles.js?v=hoja-20261230
 paper=(root/'pisapapeles.js').read_text(encoding='utf-8')
 assert all(x not in paper+samples for x in ('fetch(', 'XMLHttpRequest','sendBeacon','localStorage','sessionStorage','document.cookie','innerHTML'))
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
-assert 'catalogo-precios.js?v=hoja-20261230-fichas' in htmls['mobiliario.html']
+assert 'catalogo-precios.js?v=hoja-20261230-fichas-menu' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
 assert all((root/'catalogo-precios.js').read_text().count(item['path'])==(0 if item['path'].startswith('assets/catalogo/variantes/consola-esc__') else 1) for item in items)

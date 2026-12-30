@@ -875,3 +875,10 @@ Rama `work/funerario-fase2-20261018` desde el `main` con PR #55 fusionada. La au
 - El aviso de «Mobiliario y objetos» se muestra una sola vez. Las 25 fichas y las seis tarjetas sin JavaScript conservan los importes y prescinden de comparaciones, enlaces y explicaciones del precio. Las muestras solo contienen identificador, nombre y color. El catálogo y el pisapapeles leen importes finales.
 - Se retiraron los datos de trabajo de la documentación actual. Mantener las fuentes fuera del repositorio y de la salida pública. El historial anterior permanece intacto.
 - Pasaron la compilación, ambas comprobaciones del paquete, la sintaxis de JavaScript y la revisión visual. Se probaron las 25 fichas en Chromium y WebKit, las tres variantes de ajedrez, la vista sin JavaScript y los 212 importes tras la instalación. No se modificaron las tarifas.
+
+## 30/12/2026 — Submenús de las cuatro colecciones
+
+- Bajo la navegación principal se mantiene visible una segunda fila propia de cada colección. Mobiliario conserva los recuentos por familia y el aviso general bajo el título. Grabados permite saltar entre inscripciones, pisapapeles y dibujos. Murales enlaza los cinco motivos. Arte funerario sincroniza las familias con el filtro del catálogo y da acceso a los complementos y al diseño.
+- En pantallas estrechas se puede deslizar la fila o avanzar con las flechas. Cada parada agrupa opciones completas. El menú principal móvil desactiva la segunda fila mientras está abierto. Al saltar de sección queda espacio para ambas filas.
+- Se aprobaron las comprobaciones del paquete local y de producción, la sintaxis de JavaScript, la vista portátil, las siete páginas y el configurador. Se probaron las 23 opciones, el teclado y el cambio de orientación en Chromium y WebKit, con revisión visual de 320 a 1852 px. Se verificaron las 25 fichas y los 212 importes. No se enviaron consultas.
+- El propietario autorizó la publicación tras las pruebas. El flujo de Pages comprobará las cuatro cabeceras públicas.
