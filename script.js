@@ -53,20 +53,20 @@ if (hero && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
   }, { passive: true });
 }
 
-// Contacto: POST asíncrono con confirmación; nunca sacamos al cliente de LITOS a una página 521.
-// Si el proveedor no responde, se conserva el texto y se ofrecen métodos de envío alternativos.
-// Los enlaces de correo solo se abren cuando el visitante los pulsa (ningún envío se simula).
+// El navegador envía el formulario directamente. Solo Google confirma el registro
+// en la pestaña de destino. El original y el correo alternativo siguen en LITOS.
 const litosContactRecipient = 'litos.artesania@gmail.com';
 for (const form of document.querySelectorAll('form[data-litos-contact]')) {
   const button = form.querySelector('button[type="submit"]');
   const feedback = form.querySelector('.contact-feedback');
   if (!button || !feedback) continue;
 
+  const initialNotice = feedback.textContent;
   const fallback = document.createElement('div');
   fallback.className = 'contact-fallback';
   fallback.hidden = true;
   const explanation = document.createElement('p');
-  explanation.textContent = 'El envío automático no está disponible. Conservamos tu consulta para que puedas enviarla desde tu correo.';
+  explanation.textContent = 'Si Google no confirma el envío, puedes enviarnos la consulta por correo.';
   const gmail = document.createElement('a');
   gmail.textContent = 'Continuar en Gmail';
   gmail.target = '_blank';
@@ -79,22 +79,27 @@ for (const form of document.querySelectorAll('form[data-litos-contact]')) {
   fallback.append(explanation, links);
   feedback.after(fallback);
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!form.reportValidity() || button.disabled) return;
+  form.addEventListener('input', () => {
+    fallback.hidden = true;
+    feedback.textContent = initialNotice;
+    gmail.removeAttribute('href');
+    emailApp.removeAttribute('href');
+  });
 
-    const fields = Object.fromEntries(new FormData(form).entries());
-    if (fields._honey) return;
-    const topic = String(fields.asunto || 'Consulta general');
+  form.addEventListener('submit', (event) => {
+    if (button.disabled || form.querySelector('.contact-honey').value || !form.reportValidity()) {
+      event.preventDefault();
+      return;
+    }
+    const topic = form.querySelector('#contact-topic').value;
     const subject = 'Consulta LITOS · ' + topic;
     const body = [
-      'Nombre: ' + String(fields.nombre || ''),
-      'Correo de respuesta: ' + String(fields.email || ''),
+      'Nombre: ' + form.querySelector('#contact-name').value,
+      'Correo de respuesta: ' + form.querySelector('#contact-email').value,
       'Asunto: ' + topic,
       '',
-      String(fields.mensaje || '')
+      form.querySelector('#contact-message').value
     ].join('\n');
-    const message = { ...fields, _subject: subject };
     const composer = new URL('https://mail.google.com/mail/');
     composer.search = new URLSearchParams({
       view: 'cm', fs: '1', to: litosContactRecipient,
@@ -105,36 +110,7 @@ for (const form of document.querySelectorAll('form[data-litos-contact]')) {
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(body);
 
-    button.disabled = true;
-    button.setAttribute('aria-busy', 'true');
-    fallback.hidden = true;
-    feedback.textContent = 'Enviando la consulta…';
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(litosContactRecipient), {
-        method: 'POST',
-        mode: 'cors',
-        credentials: 'omit',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(message),
-        signal: controller.signal
-      });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const result = await response.json();
-      if (String(result?.success).toLowerCase() !== 'true') {
-        throw new Error('Proveedor sin confirmación');
-      }
-      feedback.textContent = 'El servicio de recepción ha aceptado tu consulta. Gracias por contactar.';
-      form.reset();
-    } catch (_error) {
-      // Ni descartamos el contenido ni afirmamos que se haya enviado.
-      feedback.textContent = 'No hemos podido confirmar el envío automático de tu consulta.';
-      fallback.hidden = false;
-    } finally {
-      clearTimeout(timeout);
-      button.disabled = false;
-      button.removeAttribute('aria-busy');
-    }
+    feedback.textContent = 'Comprueba en la pestaña de Google si se ha registrado tu consulta.';
+    fallback.hidden = false;
   });
 }

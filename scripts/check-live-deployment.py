@@ -38,10 +38,11 @@ for item in CROSS_BASE['images']:
 # Read the release URLs from the actual HTML; do not keep a second, stale version string.
 MEMORIAL_URLS = re.findall(r'(?:href|src)="((?:styles\.css|funerario-[a-z]+\.js)\?v=[^"]+)"', (ROOT/'funerario.html').read_text())
 assert len(MEMORIAL_URLS) == 5
+CONTACT_ACTION = 'action="https://docs.google.com/forms/d/e/1FAIpQLSfzOECml2XR6rWViL2FMk-73OZIZPLdsUB4AukcFFuloiEPDQ/formResponse" method="POST" target="_blank"'
 FILES = {
     "index.html": (
         'data-litos-public-preview="true"',
-        'action="https://formsubmit.co/litos.artesania@gmail.com"',
+        CONTACT_ACTION,
         '<main id="contenido"><section class="hero"',
         '<h1 id="hero-title">Productos en piedra natural</h1>',
         'class="landing-choices" id="rutas" aria-label="Categorías del catálogo"',
@@ -50,7 +51,7 @@ FILES = {
         'id="memorial-workbench"',
         *MEMORIAL_URLS,
         "Recreación digital orientativa",
-        'action="https://formsubmit.co/litos.artesania@gmail.com"',
+        CONTACT_ACTION,
     ),
     "mobiliario.html": (
         "muestras.js?v=hoja-20261230",
@@ -58,7 +59,7 @@ FILES = {
         "catalogo-precios.js?v=hoja-20261230",
         "Colección conceptual · 25 productos · 9 piedras · 21 planos",
         'class="catalog-workspace"',
-        'action="https://formsubmit.co/litos.artesania@gmail.com"',
+        CONTACT_ACTION,
     ),
     "grabados.html": (
         "Inscripciones en piedra",
@@ -82,8 +83,8 @@ FILES = {
         'data-litos-public-preview="true"',
     ),
     "aviso-legal.html": ("actualmente no vende piezas ni acepta encargos", "formulario permite enviar mensajes"),
-    "privacidad.html": ("FormSubmit", "GitHub Pages"),
-    "script.js": ("const menuButton =", "formsubmit.co/ajax/", "contact-fallback"),
+    "privacidad.html": ("Google Forms", "GitHub Pages"),
+    "script.js": ("const menuButton =", "const litosContactRecipient =", "Comprueba en la pestaña de Google", "contact-fallback"),
     "styles.css": (
         ".memorial-studio",
         ".material-preview",
