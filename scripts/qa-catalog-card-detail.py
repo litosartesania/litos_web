@@ -71,7 +71,7 @@ with sync_playwright() as pw:
         assert img.get_attribute('src')=='assets/catalogo/variantes/mesa-centro-mon__marquina.png'
         img.evaluate('(im)=>im.decode()')
         assert page.locator('#detail-price').inner_text()!=prev_price
-        assert page.locator('#detail-source').get_attribute('rel')=='noopener noreferrer'
+        assert page.locator('.detail-copy a').count()==0
         # A drawing is one per product. The grid keeps the selected stone.
         last_price=page.locator('#detail-price').inner_text()
         choose('plano-tecnico')
@@ -243,8 +243,8 @@ with sync_playwright() as pw:
             assert dialog.is_visible()
             assert page.locator('#detail-product-title').inner_text()=='Mesa auxiliar de piedra y metal'
             assert page.locator('.detail-material-row').is_visible()
-            assert page.locator('#detail-source').is_hidden() and page.locator('#detail-source').get_attribute('href') is None
-            assert 'Orientación inicial' in page.locator('#detail-comparable').inner_text()
+            assert page.locator('.detail-copy a').count()==0
+            assert page.locator('#detail-index').inner_text()=='Mesas'
             for stone in ('travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
                 choose(stone)
                 expected=stone_metal_photos[stone]
@@ -264,7 +264,7 @@ with sync_playwright() as pw:
                     assert image.evaluate('(im)=>getComputedStyle(im).filter')=='none'
                 assert ' '.join(page.locator('#detail-price').inner_text().split())=='Desde 395 €'
                 assert ' '.join(card.locator('.piece-amount').inner_text().split())=='Desde 395 €'
-                assert page.locator('#detail-source').is_hidden() and page.locator('#detail-source').get_attribute('href') is None
+                assert page.locator('.detail-copy a').count()==0
             choose('plano-tecnico')
             assert page.locator('.detail-stage .technical-placeholder').count()==1
             assert page.locator('.piece-grid .technical-placeholder').count()==0

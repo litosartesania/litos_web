@@ -1,22 +1,14 @@
-/* Catálogo experimental. Solo lectura: sin red, formularios, pedidos ni datos personales.
- Estimación por material con el índice de la colección. Sensibilidad del 30 % supuesta.
- Los índices son €/m² de placas/revestimientos, no de bloque tallado.
- La mesa auxiliar de piedra y metal tiene una orientación base propia; no usa esa fórmula.
-*/
 (()=>{'use strict';const root=document.querySelector('.catalog-mobiliario');if(!root)return;
-const {materials, selector, mark, priceByIndex, publishedPrice} = window.LitosPiedras;
+const {materials, selector, mark, publishedPrice} = window.LitosPiedras;
 const PARCHIS_ID='mesa-parchis-taracea-piedra';
 const CROSS_BASE_ID='mesa-auxiliar-base-cruzada';
 const STONE_METAL_ID='mesa-auxiliar-piedra-metal';
-const STONE_METAL_PRICE_NOTE='Orientación inicial para la versión base; precio según piedra, medidas y acabado pendiente de validar. No es una oferta comercial.';
-const products=[["mesa-comedor-oval","Mesa de comedor ovalada","Mesas",4600,"mesa-comedor","west","Mesa de gran formato con apoyos escultóricos",1],["mesa-comedor-red","Mesa de comedor redonda","Mesas",1600,"","west","Tablero circular y pedestal cilíndrico central; concepto visual",1],["mesa-comedor-rect","Mesa de comedor rectangular","Mesas",2700,"","west","Sobre rectangular de cantos redondeados y dos soportes cilíndricos de igual diámetro; concepto visual",1],["mesa-centro-mon","Mesa de centro monolítica","Mesas",2200,"mesa-centro","west","Centro de salón con presencia mineral",1],["mesa-centro-red","Mesa de centro circular","Mesas",2000,"","west","Centro de salón en formato circular",1],["mesa-aux-ped","Mesa auxiliar pedestal","Mesas",1200,"mesa-auxiliar","west","Sobre y apoyo mineral de pequeño formato",1],["mesa-aux-bal","Mesa auxiliar con baldas","Mesas",1050,"","west","Mesa de apoyo con dos superficies",1],["consola-esc","Consola escultórica","Consolas",3500,"consola","nat","Consola de volumen arquitectónico",1],["consola-rect","Consola recta","Consolas",2440,"","one","Consola de sobre rectangular",1],["banco-esc","Banco escultórico","Bancos",1900,"banco","bench","Banco de piedra con cantos orgánicos",1],["banco-rect","Banco lineal","Bancos",1900,"","bench","Asiento rectilíneo mineral, viabilidad pendiente",0],["lavabo-ped","Lavabo pedestal","Baño",2500,"lavabo","basin","Pieza de baño con taza y pie",1],["lavabo-sobre","Lavabo de sobreponer","Baño",310,"","san","Lavabo circular de travertino Ø40 cm",1],["encimera-bano","Encimera de baño","Baño",650,"","slab","Encimera suspendida con lavabo integrado; concepto visual",0],["encimera-cocina","Encimera de cocina","Arquitectura",1600,"","slab","Superficie de cocina; montaje no incluido",0],["balda","Balda / repisa de piedra","Arquitectura",250,"","bald","Pieza de balda con canto trabajado",0],["panel","Panel de revestimiento (m²)","Arquitectura",140,"","slab","Importe por m², no por objeto",0],["bandeja","Bandeja de piedra","Objetos",180,"","tray","Bandeja de travertino; comparable directo",1],["peana","Peana escultórica","Objetos",750,"","pedestal","Referente indirecto, precio modelado",0],["cuenco","Cuenco decorativo","Objetos",95,"","small","Pieza tallada pequeña, analogía de accesorio",0],["macetero","Macetero mineral","Objetos",360,"","slab","Macetero de piedra con olivo decorativo; concepto visual",0],["mesa-auxiliar-base-cruzada","Mesa auxiliar de piedra con base cruzada","Mesas",1100,"","","Tablero rectangular de piedra natural sobre dos apoyos verticales cruzados",0],["mesa-parchis-taracea-piedra","Mesa de parchís en piedra natural","Mesas",4500,"","","Mesa con tablero de taracea de piedra multicolor y estructura de madera oscura",0],["ajedrez-marmol","Juego de ajedrez de mármol","Objetos",345,"","chess","Tablero de mármol con piezas geométricas a juego",1],["mesa-auxiliar-piedra-metal","Mesa auxiliar de piedra y metal","Mesas",395,"","","Tapa y balda inferior de piedra natural sobre un bastidor metálico abierto de acabado bronce envejecido. Medidas de diseño orientativas: 60 × 45 × 61 cm (ancho × fondo × alto)",0]];
-const links={"chess":"https://www.banounico.com/otros-unicos/121-ajedrez-de-marmol.html","west":"https://www.westwing.es/muebles/~travertino/","one":"https://www.1stdibs.com/es/muebles/mesas/mesas-de-consola/mesa-consola-contempor%C3%A1nea-de-travertino/id-f_40367552/","nat":"https://www.naturshome.es/producto/consola-de-travertino/","san":"https://www.sanitino.es/sapho-blok-lavabo-de-piedra-de-400-mm-de-diametro-travertino-beige-pulido-2401-01","tray":"https://t-domecq.com/producto/bandeja-rectangular-con-bordes-de-travertino/","slab":"https://preciom2.com/guias/revestimientos/piedra-natural/","pedestal":"https://www.1stdibs.com/es/muebles/mesas/pedestales/pedestal-de-m%C3%A1rmol-travertino-redondo-facetado-italiano-de-mediados-del-siglo-xx-mina/id-f_34574532/","basin":"https://www.leroymerlin.es/productos/banos/lavabos/lavabo-sobreponer/lavabos-de-travertino-p.html","bench":"https://artemest.com/es-es/products/banco-de-exterior-de-piedra-travertino-gris-tempore","bald":"https://memorialspain.com/products/marmol-blanco-macael-pulido-lapida-columbario","small":"https://www2.hm.com/es_es/productpage.1216320002.html"};
+// Identificador, nombre, categoría, imágenes iniciales y descripción.
+const products=[["mesa-comedor-oval","Mesa de comedor ovalada","Mesas","mesa-comedor","Mesa de gran formato con apoyos escultóricos"],["mesa-comedor-red","Mesa de comedor redonda","Mesas","","Tablero circular y pedestal cilíndrico central"],["mesa-comedor-rect","Mesa de comedor rectangular","Mesas","","Sobre rectangular de cantos redondeados y dos soportes cilíndricos de igual diámetro"],["mesa-centro-mon","Mesa de centro monolítica","Mesas","mesa-centro","Centro de salón con presencia mineral"],["mesa-centro-red","Mesa de centro circular","Mesas","","Centro de salón en formato circular"],["mesa-aux-ped","Mesa auxiliar pedestal","Mesas","mesa-auxiliar","Sobre y apoyo mineral de pequeño formato"],["mesa-aux-bal","Mesa auxiliar con baldas","Mesas","","Mesa de apoyo con dos superficies"],["consola-esc","Consola escultórica","Consolas","consola","Consola de volumen arquitectónico"],["consola-rect","Consola recta","Consolas","","Consola de sobre rectangular"],["banco-esc","Banco escultórico","Bancos","banco","Banco de piedra con cantos orgánicos"],["banco-rect","Banco lineal","Bancos","","Asiento rectilíneo mineral, viabilidad pendiente"],["lavabo-ped","Lavabo pedestal","Baño","lavabo","Pieza de baño con taza y pie"],["lavabo-sobre","Lavabo de sobreponer","Baño","","Lavabo circular de piedra de 40 cm de diámetro"],["encimera-bano","Encimera de baño","Baño","","Encimera suspendida con lavabo integrado"],["encimera-cocina","Encimera de cocina","Arquitectura","","Superficie de cocina. Montaje no incluido"],["balda","Balda / repisa de piedra","Arquitectura","","Pieza de balda con canto trabajado"],["panel","Panel de revestimiento (m²)","Arquitectura","","Panel de piedra natural para revestir paredes"],["bandeja","Bandeja de piedra","Objetos","","Bandeja rectangular de piedra con el borde elevado"],["peana","Peana escultórica","Objetos","","Peana de piedra natural para esculturas y objetos decorativos"],["cuenco","Cuenco decorativo","Objetos","","Cuenco de piedra tallada de pequeño formato"],["macetero","Macetero mineral","Objetos","","Macetero de piedra con olivo decorativo"],["mesa-auxiliar-base-cruzada","Mesa auxiliar de piedra con base cruzada","Mesas","","Tablero rectangular de piedra natural sobre dos apoyos verticales cruzados"],["mesa-parchis-taracea-piedra","Mesa de parchís en piedra natural","Mesas","","Mesa con tablero de taracea de piedra multicolor y estructura de madera oscura. El trazado del tablero está pendiente de validación para el juego"],["ajedrez-marmol","Juego de ajedrez de mármol","Objetos","","Tablero de mármol con piezas geométricas a juego"],["mesa-auxiliar-piedra-metal","Mesa auxiliar de piedra y metal","Mesas","","Tapa y balda inferior de piedra natural sobre un bastidor metálico abierto de acabado bronce envejecido. Medidas del diseño de 60 × 45 × 61 cm (ancho × fondo × alto)"]];
 const grid=root.querySelector('.piece-grid');
 const sourcePhotos=[...grid.querySelectorAll('.piece-photos')];
 const imageSources=Object.fromEntries(['mesa-comedor','mesa-centro','consola','banco','lavabo','mesa-auxiliar'].map((name,i)=>[name,sourcePhotos[i]?.outerHTML]));
 const filters=[...root.querySelectorAll('[data-category-filter]')];
-const formatter=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
-const stoneMetalPrice='Desde '+formatter.format(395);
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 // Only files that passed source-image and material-specific visual QA belong here.
 // Only manifest-verified image paths are approved; never substitute a procedural tint.
@@ -38,7 +30,7 @@ const stoneMetalVariants=Object.freeze({
 const approvedTechnicalDrawings=Object.freeze({"mesa-comedor-oval":"assets/catalogo/revisiones/20261013/planos/mesa-comedor-oval.png","mesa-comedor-red":"assets/catalogo/planos/mesa-comedor-red.png","mesa-comedor-rect":"assets/catalogo/planos/mesa-comedor-rect.png","mesa-centro-mon":"assets/catalogo/planos/mesa-centro-mon.png","mesa-centro-red":"assets/catalogo/planos/mesa-centro-red.png","consola-esc":"assets/catalogo/revisiones/20261013/planos/consola-esc.png","banco-esc":"assets/catalogo/planos/banco-esc.png","mesa-aux-ped":"assets/catalogo/planos/mesa-aux-ped.png","lavabo-ped":"assets/catalogo/planos/lavabo-ped.png","mesa-aux-bal":"assets/catalogo/revisiones/20261013/planos-12-seleccion/mesa-aux-bal.png","consola-rect":"assets/catalogo/revisiones/20261013/planos-12-seleccion/consola-rect.png","banco-rect":"assets/catalogo/revisiones/20261013/planos-12-seleccion/banco-rect.png","lavabo-sobre":"assets/catalogo/revisiones/20261013/planos-12-seleccion/lavabo-sobre.png","encimera-bano":"assets/catalogo/revisiones/20261013/planos-12-seleccion/encimera-bano.png","encimera-cocina":"assets/catalogo/revisiones/20261013/planos-12-seleccion/encimera-cocina.png","balda":"assets/catalogo/revisiones/20261013/planos-12-seleccion/balda.png","panel":"assets/catalogo/revisiones/20261013/planos-12-seleccion/panel.png","bandeja":"assets/catalogo/revisiones/20261013/planos-12-seleccion/bandeja.png","peana":"assets/catalogo/revisiones/20261013/planos-12-seleccion/peana.png","cuenco":"assets/catalogo/revisiones/20261013/planos-12-seleccion/cuenco.png","macetero":"assets/catalogo/revisiones/20261013/planos-12-seleccion/macetero.png"});
 const TECHNICAL_VIEW='plano-tecnico';
 const referenceImage=(p)=>{
- const slug=p[4];
+ const slug=p[3];
  if(slug&&imageSources[slug])return imageSources[slug];
  if(!slug)return '';
  return '<div class="piece-photos">'+[1,2].map(n=>'<figure class="piece-figure"><img src="assets/catalogo/litos-'+slug+'-0'+n+'.webp" loading="lazy" decoding="async" width="720" height="900" alt="Imagen conceptual original '+safe(p[1])+' variante '+n+'"><figcaption>Referencia visual original · piedra sin identificar</figcaption></figure>').join('')+'</div>';
@@ -197,14 +189,6 @@ const initial = new Map([
 ]);
 const selections = new Map(products.map(([id]) => [id,initial.get(id) || materials[0][0]]));
 const materialById = new Map(materials.map(m => [m[0],m]));
-// Para estimar el conjunto se ponderan ambos mármoles a partes iguales.
-// El rojo se aproxima con Rojo Alicante (116 €/m²), solo para el ajedrez.
-const whiteIndex = materialById.get('macael')[2];
-const chessIndices = Object.freeze({
-  'blanco-negro': (whiteIndex + materialById.get('marquina')[2]) / 2,
-  'blanco-verde': (whiteIndex + materialById.get('verde-alpi')[2]) / 2,
-  'blanco-rojo': (whiteIndex + 116) / 2
-});
 const productById = new Map(products.map(p => [p[0],p]));
 const cards = new Map();
 const hasStones = id => id !== CHESS_ID && !specialConcepts[id];
@@ -240,14 +224,9 @@ dialog.innerHTML = `
         <div class="detail-material-row">
           <p>Piedra <strong id="detail-stone" aria-live="polite"></strong></p>
         </div>
-        <div class="detail-benchmark">
-          <span id="detail-benchmark-label"></span>
+        <div class="detail-amount">
+          <span id="detail-variant" hidden></span>
           <strong id="detail-price" aria-live="polite"></strong>
-        </div>
-        <p id="detail-comparable"></p>
-        <div class="detail-sources">
-          <a id="detail-source" target="_blank" rel="noopener noreferrer">Referencia de mercado ↗</a>
-          <a id="material-source" target="_blank" rel="noopener noreferrer"></a>
         </div>
       </div>
     </div>
@@ -262,13 +241,12 @@ let opener = null;
 controls.append(selector('Piedra de la ficha', stone => selectStone(activeId,stone)));
 
 function makeCard(p) {
-  const [id,name,family,base] = p;
+  const [id,name,family] = p;
   const card = document.createElement('article');
   card.className = 'piece-card product-model';
   card.id = id;
   card.dataset.product = id;
   card.dataset.category = family;
-  const estimated = base !== null && id !== STONE_METAL_ID && id !== PARCHIS_ID;
   card.innerHTML = `
     <div class="material-preview"></div>
     <div class="model-text">
@@ -276,7 +254,7 @@ function makeCard(p) {
       <p class="card-material" aria-live="polite"></p>
     </div>
     <div class="model-base">
-      <div><strong aria-live="polite" class="piece-amount${base===null?' no-price':''}"></strong>${estimated?' <span>aprox.</span>':''}</div>
+      <div><strong aria-live="polite" class="piece-amount"></strong></div>
       <button type="button" class="product-open" aria-haspopup="dialog" aria-label="Ver ficha de ${safe(name)}">Ver ficha
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M6 5h13v13"/></svg>
       </button>
@@ -290,28 +268,19 @@ function makeCard(p) {
   return card;
 }
 
-function catalogPrice(p,m) {
-  const [id,,,base] = p;
+function catalogPrice(id) {
   const key = id===STONE_METAL_ID || id===PARCHIS_ID ? id : id+'__'+selections.get(id);
-  const published = publishedPrice(key);
-  if(published) return (id===STONE_METAL_ID?'Desde ':'')+published+(id==='panel'?' / m²':'');
-  if(id===STONE_METAL_ID) return stoneMetalPrice;
-  if(id===PARCHIS_ID) return formatter.format(base);
-  if(base===null) return 'Sin precio publicado';
-  if(id===CHESS_ID) {
-    const index = chessIndices[selections.get(id)];
-    return formatter.format(priceByIndex(base, index, {reference:chessIndices['blanco-negro']}));
-  }
-  return formatter.format(priceByIndex(base,m[2])) + (id==='panel'?' / m²':'');
+  const price = publishedPrice(key);
+  if(!price) return 'Consultar precio';
+  return (id===STONE_METAL_ID?'Desde ':'')+price+(id==='panel'?' / m²':'');
 }
 
 function drawCard(id) {
-  const p = productById.get(id);
   const card = cards.get(id);
   const value = selections.get(id);
   const m = materialById.get(value);
   showMaterial(card,m);
-  card.querySelector('.piece-amount').textContent = catalogPrice(p,m);
+  card.querySelector('.piece-amount').textContent = catalogPrice(id);
   card.querySelector('.card-material').textContent = id===CHESS_ID
     ? chessVariants.find(v=>v.id===value).name : specialConcepts[id] ? 'Taracea multicolor' : m[1];
   mark(card,value);
@@ -326,7 +295,6 @@ function selectStone(id,stone) {
 
 function drawDetail(view='material') {
   const id = activeId;
-  const p = productById.get(id);
   const m = materialById.get(selections.get(id));
   const technical = view===TECHNICAL_VIEW;
   if(technical) showTechnical(stage);
@@ -336,21 +304,12 @@ function drawDetail(view='material') {
     button.setAttribute('aria-pressed',String(button.dataset.pieceView===view));
   }
   controls.hidden = !hasStones(id);
-  detail('material-source').hidden = technical || !hasStones(id);
-  if(hasStones(id)){
-    mark(controls,m[0]);
-    detail('detail-stone').textContent = m[1];
-    detail('material-source').href = m[4];
-    detail('material-source').textContent = 'Índice de piedra · '+m[2]+' €/m² ↗';
-  } else {
-    detail('material-source').removeAttribute('href');
-    detail('detail-stone').textContent = '';
-  }
-  if(id===CHESS_ID){
-    const variant = chessVariants.find(v=>v.id===selections.get(id));
-    detail('detail-benchmark-label').textContent = 'Precio orientativo · '+variant.name;
-  }
-  detail('detail-price').textContent = catalogPrice(p,m);
+  if(hasStones(id)) mark(controls,m[0]);
+  detail('detail-stone').textContent = m ? m[1] : '';
+  const variant = detail('detail-variant');
+  variant.hidden = id!==CHESS_ID;
+  variant.textContent = id===CHESS_ID ? chessVariants.find(v=>v.id===selections.get(id)).name : '';
+  detail('detail-price').textContent = catalogPrice(id);
 }
 
 function openDetail(card) {
@@ -359,27 +318,9 @@ function openDetail(card) {
   opener = card.querySelector('.product-open');
   stage.dataset.product = activeId;
   stage.querySelector('.detail-image-alt-title').textContent = p[1];
-  const baseOnly = activeId===STONE_METAL_ID;
-  const fixed = activeId===PARCHIS_ID;
-  const concept = p[3]===null;
-  detail('detail-index').textContent = p[2]+' · '+(baseOnly||fixed||concept?'Concepto':p[7]?'Referencia comparable':'Estimación de categoría');
+  detail('detail-index').textContent = p[2];
   detail('detail-product-title').textContent = p[1];
-  detail('detail-summary').textContent = p[6]+'.';
-  detail('detail-benchmark-label').textContent = fixed ? 'Precio de catálogo'
-    : baseOnly ? 'Orientación para la versión base'
-    : activeId===CROSS_BASE_ID ? 'Precio orientativo'
-    : concept ? 'Diseño conceptual' : 'Referencia estimada';
-  detail('detail-price').classList.toggle('no-price',concept);
-  detail('detail-comparable').textContent = baseOnly ? STONE_METAL_PRICE_NOTE
-    : fixed ? 'Precio de la mesa completa. El trazado del tablero está pendiente de validación para el juego.'
-    : activeId===CROSS_BASE_ID ? 'Estimación basada en las mesas auxiliares de la colección. El precio final dependerá de las medidas y el acabado.'
-    : activeId===CHESS_ID ? 'Estimación para el tablero y las piezas según la combinación de mármoles. Medidas y acabado por definir.'
-    : concept ? 'Diseño conceptual sin precio ni dimensiones confirmadas.'
-    : (p[7]?'Estimación basada en un artículo o una familia comparable.':'Estimación a partir de otras piezas de la misma categoría.')+' El precio real está sin confirmar.';
-  const source = detail('detail-source');
-  source.hidden = concept || !links[p[5]];
-  if(source.hidden) source.removeAttribute('href');
-  else source.href = links[p[5]];
+  detail('detail-summary').textContent = p[4]+'.';
   drawDetail();
   if(!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
@@ -445,5 +386,5 @@ function openLinkedProduct() {
 if(location.hash==='#'+STONE_METAL_ID) selectStone(STONE_METAL_ID,'macael');
 window.addEventListener('hashchange',openLinkedProduct);
 openLinkedProduct();
-window.LITOS_CATALOG_INFO=Object.freeze({materials:materials.length,products:products.length,modelSensitivity:0.3,tonalMockup:false,approvedVariantImages:Object.keys(approvedVariants).length+Object.keys(stoneMetalVariants).length,technicalDrawings:Object.keys(approvedTechnicalDrawings).length,technicalView:TECHNICAL_VIEW});
+window.LITOS_CATALOG_INFO=Object.freeze({materials:materials.length,products:products.length,tonalMockup:false,approvedVariantImages:Object.keys(approvedVariants).length+Object.keys(stoneMetalVariants).length,technicalDrawings:Object.keys(approvedTechnicalDrawings).length,technicalView:TECHNICAL_VIEW});
 })();

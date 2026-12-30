@@ -448,30 +448,38 @@ assert 'material-picker' not in htmls['mobiliario.html']+js
 assert 'material-planner' not in htmls['mobiliario.html']
 assert 'id="catalog-count"' in htmls['mobiliario.html']
 for page in ('mobiliario.html','grabados.html'):
- assert 'muestras.js?v=hoja-20261230' in htmls[page]
+ assert 'muestras.js?v=hoja-20261230-fichas' in htmls[page]
 samples=(root/'muestras.js').read_text(encoding='utf-8')
 stones=json.loads(re.search(r'const materials = (\[.*?\n  \]);',samples,re.S).group(1))
 assert len(stones)==9 and {s[0] for s in stones}==stone_metal_ids
 assert 'radiogroup' in samples and 'aria-checked' in samples
-assert 'function priceByIndex(' in samples and 'function publishedPrice(' in samples
+assert 'function publishedPrice(' in samples
 price_rows=json.loads(re.search(r'const products=(.*);',js).group(1))
-bases={row[0]:row[3] for row in price_rows}
-assert len(bases)==25 and all(value>0 for value in bases.values())
-assert bases['mesa-parchis-taracea-piedra']==4500 and bases['mesa-auxiliar-base-cruzada']==1100 and bases['ajedrez-marmol']==345
+assert len({row[0] for row in price_rows})==25
+assert all(len(row)==5 and all(isinstance(item,str) for item in row) for row in price_rows)
+assert all(len(row)==3 and re.fullmatch(r'#[a-fA-F0-9]{6}', row[2]) for row in stones)
 assert all(x in htmls['grabados.html'] for x in ('id="paper-price"','Precio orientativo por unidad','Incluye un nombre o un logotipo sencillo.'))
 assert 'const selections = new Map(' in js and 'drawCard(id)' in js
-assert all(x in htmls['grabados.html'] for x in ('pisapapeles.js?v=hoja-20261230','id="pisapapeles"','data-paper-view="dimensions"','id="dimensions"','>10 cm<','>2 cm<','Canto recto pulido','Esquina a 90°','Nombre Apellido Apellido','pisapapeles-verde-carrara.webp'))
+assert all(x in htmls['grabados.html'] for x in ('pisapapeles.js?v=hoja-20261230-fichas','id="pisapapeles"','data-paper-view="dimensions"','id="dimensions"','>10 cm<','>2 cm<','Canto recto pulido','Esquina a 90°','Nombre Apellido Apellido','pisapapeles-verde-carrara.webp'))
 paper=(root/'pisapapeles.js').read_text(encoding='utf-8')
 assert all(x not in paper+samples for x in ('fetch(', 'XMLHttpRequest','sendBeacon','localStorage','sessionStorage','document.cookie','innerHTML'))
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
-assert 'catalogo-precios.js?v=hoja-20261230' in htmls['mobiliario.html']
+assert 'catalogo-precios.js?v=hoja-20261230-fichas' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
 assert all((root/'catalogo-precios.js').read_text().count(item['path'])==(0 if item['path'].startswith('assets/catalogo/variantes/consola-esc__') else 1) for item in items)
 assert 'img.width=1122;img.height=1402' in (root/'catalogo-precios.js').read_text()
 assert 'material-formula' not in htmls['mobiliario.html']
 assert '--stone-photo-filter' not in (root/'styles.css').read_text() and '--stone-preview-tint' not in (root/'styles.css').read_text()
-assert 'https://colourofstone.com/es/shop/piedra-natural/azulejos/verde-alpi/' in samples
+# Check downloaded assets as well as the static catalog shown without JavaScript.
+forbidden=('priceByIndex','chessIndices','modelSensitivity','detail-source','material-source',
+           'Referencia de mercado','Índice de piedra','Referencia estimada','Estimación de categoría',
+           'comparable','precio modelado','Estimación a partir','Valor de referencia','aprox.')
+for token in forbidden:
+ assert token.casefold() not in (js+paper+samples+htmls['mobiliario.html']).casefold(),token
+assert not re.search(r'https?://',js+paper+samples)
+assert not re.search(r'<a [^>]*href="(?:https?:)?//',htmls['mobiliario.html'])
+
 assert htmls['mobiliario.html'].count('class="piece-card"')==6
 assert htmls['mobiliario.html'].count('class="piece-amount"')==6
 assert all(htmls['mobiliario.html'].count('src="assets/catalogo/litos-'+x+'.webp"')==1 for x in ["banco-01","banco-02","consola-01","consola-02","lavabo-01","lavabo-02","mesa-auxiliar-01","mesa-auxiliar-02","mesa-centro-01","mesa-centro-02","mesa-comedor-01","mesa-comedor-02"])

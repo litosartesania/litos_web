@@ -4,8 +4,8 @@ Presentación de LITOS Artesanía: por ahora no se aceptan encargos, ventas ni s
 
 ## Arquitectura expositiva (separación obligatoria)
 - `index.html`: portada neutral. El visitante elige una especialidad; **no hay catálogos ni precios en esta página**.
-- `funerario.html`: vista independiente de arte funerario, con sus tres familias de trabajo, referencias de precios funerarios sin formularios de captación comercial.
-- `mobiliario.html`: vista independiente de mobiliario y objetos, cuatro familias con precios de mercado de mobiliario sin formularios de captación comercial.
+- `funerario.html`: vista independiente de arte funerario, con sus tres familias de trabajo.
+- `mobiliario.html`: vista independiente de mobiliario y objetos, con selección de materiales y precios por variante.
 - Ninguna subpágina mezcla el contenido o la navegación con la otra. El visitante puede volver al inicio y elegir.
 - `scripts/build-site.sh` genera tres páginas de presentación, dos documentos legales provisionales y los recursos permitidos. Un único JS y CSS compartidos.
 - El PR #1 es la entrega aprobada por el usuario para revisión de producción; la fusión solo debe realizarse cuando la auditoría estática, de privacidad y de navegador sea satisfactoria.
@@ -44,12 +44,10 @@ Consultar [`AGENTS.md`](AGENTS.md) y [`docs/HANDOFF.md`](docs/HANDOFF.md). La pu
 La web no necesita servidor privado ni servicios de pago. No hay formularios comerciales, pedidos ni presupuesto: las dos áreas son escaparates conceptuales. No se publica un buzón para recibir consultas o pedidos. La información publicada es únicamente para el supuesto de web sin actividad económica; revisar obligaciones si cambia el uso.
 
 ## Precio orientativo y pruebas de liberación
-Los rangos publicados son **comparables externos, no precios ni presupuestos de LITOS**. Investigación y fuentes: `docs/MARKET_STUDY_2026-10.md`. Para validar el contenido público ejecutar `sh scripts/build-site.sh && python3 scripts/check-site.py _site` y `python3 scripts/visual-qa.py`.
+Los precios son orientativos. Para validar el contenido público ejecutar `sh scripts/build-site.sh && python3 scripts/check-site.py _site` y `python3 scripts/visual-qa.py`.
 
 **Límite de la versión pública:** escaparate personal sin monetización ni encargos. Si se promociona un negocio con actividad económica (aunque no permita contratar en línea), puede exigirse identificar al prestador conforme al art. 10 LSSI. No reutilizar estas páginas legales para ventas sin esa revisión.
 
-## Comparador de materiales (9/10/2026)
-La sección de mobiliario presenta 21 ideas y 8 piedras seleccionables. Su precio orientativo reacciona al cambio sin contactar servidores. La fórmula usa una sensibilidad hipotética de 30 % a índices de piedra €/m² de placa; **no es presupuesto ni PVP de LITOS** y no confirma viabilidad de tallas escultóricas. No se generaron imágenes nuevas.
+## Precios por variante
 
-## Visualización de piedras (9/10/2026)
-El comparador incluye **9 materiales**. Se recolorean en el navegador las imágenes conceptuales originales (sin crear archivos nuevos), como **simulación tonal no realista de la veta**; también cambia el precio hipotético. Se incorpora Mármol Verde Alpi con índice **262 €/m² de baldosa natural**, fuente Colour of Stone (ver enlace desde la web). El entorno fotográfico puede recolorearse igualmente. No son presupuestos ni trabajos ejecutados.
+La web muestra importes finales para 25 modelos de mobiliario y objetos y para los pisapapeles. La salida pública contiene solo códigos y céntimos. La publicación sustituye todos los importes de vista previa por los validados en la hoja. Las fuentes y cálculos se mantienen fuera del repositorio.

@@ -45,7 +45,14 @@ with sync_playwright() as pw:
             result[key] = card.locator('.piece-amount').inner_text()
             amount(result[key], key)
         card.locator('.product-open').first.evaluate('el => el.click()')
+        assert page.locator('.detail-copy a').count()==0
+        assert page.locator('#detail-index').inner_text()==card.get_attribute('data-category')
         amount(page.locator('#detail-price').inner_text(), key)
+        if product=='ajedrez-marmol':
+            for option in ('negro','verde','rojo'):
+                variant='blanco-'+option
+                page.locator(f'.detail-stage [data-chess-variant="{variant}"]').evaluate('el => el.click()')
+                amount(page.locator('#detail-price').inner_text(),product+'__'+variant)
         page.locator('.detail-close').evaluate('el => el.click()')
     page.goto((site / 'grabados.html').as_uri(), wait_until='domcontentloaded')
     assert not page.locator('.engraving-picture figcaption').count()

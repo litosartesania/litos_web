@@ -312,10 +312,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .piece-details h3{margin:.7rem 0 1rem;font:400 clamp(1.85rem,3vw,2.65rem)/1.1 var(--serif);letter-spacing:-.02em}
 .piece-details>p{max-width:58ch;margin:0 0 1rem;font-size:.92rem;line-height:1.65;color:rgba(240,233,226,.78)}
 .piece-benchmark{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.4rem 0 .8rem;padding:1.1rem 0 .7rem;border-top:1px solid var(--line-dark)}
-.piece-benchmark span{font-size:.72rem;color:rgba(240,233,226,.72)}
 .piece-amount{font:400 clamp(2rem,3.7vw,3rem)/1.05 var(--serif);white-space:nowrap;letter-spacing:-.035em}
-.piece-comparison{font-size:.72rem!important;color:rgba(240,233,226,.65)!important;line-height:1.7!important}
-.piece-comparison a{display:inline-block;color:var(--limestone-light);text-underline-offset:3px}
 @media(max-width:790px){.piece-grid{grid-template-columns:1fr}.piece-details{padding:1.25rem}.piece-photos{gap:.4rem;padding:.4rem}.piece-figure figcaption{font-size:.63rem}.piece-details h3{font-size:2rem}}
 
 
@@ -329,7 +326,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .material-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;min-height:clamp(12rem,23vw,20rem);padding:2rem;background:#292723;color:var(--limestone-light);text-align:center;font-size:.9rem}
 .material-placeholder-symbol{width:4rem;height:4rem;border:1px solid currentColor;border-radius:50%;opacity:.7}
 .product-model .piece-amount{font-size:clamp(2rem,3.1vw,2.8rem)}
-.product-model .piece-comparison a{color:var(--limestone-light);text-underline-offset:.25rem}
 
 
 /* Real-stone variant slots. Concept references are independent of the material selector. */
@@ -390,7 +386,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .model-base,.product-open{display:flex;align-items:center;gap:7px}
 .model-base{justify-content:space-between;min-height:56px;margin:auto 8px 0;border-top:1px solid var(--line-dark)}
 .model-base .piece-amount{font:400 clamp(21px,7.5cqw,28px)/1.2 var(--serif);letter-spacing:-.025em}
-.model-base span{font-size:11px;color:#c0b7ad;margin-left:3px}
 .product-model .model-base .piece-amount.no-price{font:400 12px/1.3 var(--sans);white-space:normal;color:#c0b7ad}
 .product-open{min-height:44px;font-size:13px;white-space:nowrap;flex-shrink:0;color:inherit;cursor:pointer;background:none;padding:0;border:0}
 .product-open:hover{color:#ddbd92}
@@ -410,7 +405,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 @container(max-width:278px){
  .model-base .piece-amount{font-size:19px}
- .model-base span{font-size:10px}
  .model-base .product-open{font-size:12px;gap:3px}
 }
 
@@ -442,14 +436,9 @@ html:has(.product-dialog[open]){overflow:hidden}
 .product-dialog .detail-copy{min-width:0;padding:1rem .35rem}
 .product-dialog .detail-copy h2{font:400 clamp(2rem,3vw,3.4rem)/1.06 var(--serif);letter-spacing:-.035em;margin:.55rem 0 1.1rem}
 .product-dialog .detail-copy>p:not(.piece-index){font-size:.9rem;line-height:1.7;color:rgba(240,233,226,.82)}
-.product-dialog .detail-benchmark{display:flex;flex-direction:column;gap:3px;margin:14px 0}
-.detail-benchmark span{font-size:13px;color:#c0b7ad}
-.detail-benchmark strong{font:400 43px/1.2 var(--serif);letter-spacing:-.03em}
-.detail-benchmark strong.no-price{font-size:28px}
-.product-dialog .detail-copy #detail-comparable{font-size:13px;color:#c0b7ad;line-height:1.5}
-.detail-sources{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
-.detail-sources a{font-size:12px;text-underline-offset:4px;padding-block:4px}
-.detail-sources a:hover{color:#ddbd92}
+.product-dialog .detail-amount{display:flex;flex-direction:column;gap:3px;margin:14px 0}
+.detail-amount span{font-size:13px;color:#c0b7ad}
+.detail-amount strong{font:400 43px/1.2 var(--serif);letter-spacing:-.03em}
 .product-dialog .detail-stage .material-preview figure img{display:block;max-height:none;height:clamp(320px,calc(92dvh - 219px),605px);width:100%;object-fit:contain}
 @media(max-width:740px){
  .product-dialog{width:100%;max-height:100dvh;border-inline:0}
@@ -460,10 +449,10 @@ html:has(.product-dialog[open]){overflow:hidden}
  .product-dialog .detail-copy h2{font-size:29px;margin:0 0 8px}
  .product-dialog .detail-material-row{margin:6px 0 10px;padding:10px 0 8px}
  .detail-material-row p{font-size:13px;margin-bottom:5px}
- .product-dialog .detail-benchmark{flex-direction:row;align-items:center;justify-content:space-between;margin:0 0 12px}
- .product-dialog .detail-benchmark strong{font-size:24px;text-align:right}
+ .product-dialog .detail-amount{flex-direction:row;align-items:center;justify-content:space-between;margin:0 0 12px}
+ .product-dialog .detail-amount strong{font-size:24px;text-align:right}
  .piece-views{margin-top:3px}
- #detail-summary,#detail-comparable,.detail-sources{order:1}
+ #detail-summary{order:1}
  .product-dialog .detail-stage .material-preview figure img{height:min(40svh,410px)}
 }
 

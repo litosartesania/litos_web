@@ -5,9 +5,9 @@ from urllib.parse import parse_qs
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 site=root/'_site'
-cross_prices={'travertino':1100,'caliza':1010,'macael':1230,'carrara':1340,'marquina':1360,'granito':1080,'cuarcita':1030,'calacatta':1810,'verde-alpi':2010}
+cross_prices={'calacatta': 990, 'caliza': 550, 'carrara': 730, 'cuarcita': 560, 'granito': 590, 'macael': 670, 'marquina': 740, 'travertino': 600, 'verde-alpi': 1090}
 paper_prices={'travertino':45,'caliza':41,'macael':50,'carrara':55,'marquina':56,'granito':44,'cuarcita':42,'calacatta':74,'verde-alpi':82}
-chess_prices={'blanco-negro':350,'blanco-verde':410,'blanco-rojo':340}
+chess_prices={'blanco-negro': 990, 'blanco-rojo': 980, 'blanco-verde': 1050}
 def check_amount(locator,euros):
  amount=' '.join(locator.inner_text().split()).replace('.','')
  assert amount==f'{euros} €',(amount,euros)
@@ -116,12 +116,12 @@ with sync_playwright() as app:
      assert page.locator('.product-dialog').is_visible()
      assert page.locator('.detail-material-row').is_hidden()
      check_amount(page.locator('#detail-price'),chess_prices['blanco-negro'])
-     assert page.locator('#detail-source').get_attribute('href').endswith('/121-ajedrez-de-marmol.html')
+     assert page.locator('.detail-copy a').count()==0
      for name in ('blanco-rojo','blanco-verde'):
       page.locator(f'.detail-stage [data-chess-variant="{name}"]').click()
       check_amount(page.locator('#detail-price'),chess_prices[name])
       check_amount(chess.locator('.piece-amount'),chess_prices[name])
-      assert chess.locator('.card-material').inner_text() in page.locator('#detail-benchmark-label').inner_text()
+      assert chess.locator('.card-material').inner_text() in page.locator('#detail-variant').inner_text()
      assert page.locator('.detail-stage .chess-figure img').get_attribute('src').endswith('ajedrez-blanco-verde.webp')
      assert chess.locator('[data-chess-variant="blanco-verde"]').get_attribute('aria-pressed')=='true'
      page.locator('.detail-close').click()
@@ -150,8 +150,8 @@ with sync_playwright() as app:
       assert 'aprox.' not in parchis.locator('.model-base').inner_text()
       parchis.locator('.product-open').click()
       check_amount(page.locator('#detail-price'),4500)
-      assert page.locator('#detail-benchmark-label').inner_text()=='Precio de catálogo'
-      assert page.locator('#detail-source').is_hidden()
+      assert page.locator('#detail-variant').is_hidden()
+      assert page.locator('.detail-copy a').count()==0
       page.locator('.detail-close').click()
       assert page.locator(f'[data-product="{model}"] .piece-comparison a').count()==0
      # Product 22: image must change for every stone; no tinting or stale travertine.
@@ -301,13 +301,14 @@ with sync_playwright() as app:
       model=card.get_attribute('data-product')
       photo=card.locator('img').first.get_attribute('src')
       card.locator('.product-open').click()
-      if model=='mesa-comedor-oval':
-       assert 'colourofstone.com' in dialog.locator('#material-source').get_attribute('href')
+      assert dialog.locator('.detail-copy a').count()==0
+      assert dialog.locator('#detail-index').inner_text()==card.get_attribute('data-category')
+      assert 'aprox.' not in card.inner_text()
       price=dialog.locator('#detail-price').inner_text()
       assert price==card.locator('.piece-amount').inner_text()
       assert 'Sin precio' not in price
       dialog.locator('[data-piece-view="plano-tecnico"]').click()
-      assert dialog.locator('#material-source').is_hidden()
+      assert dialog.locator('.detail-copy a').count()==0
       assert dialog.locator('#detail-price').inner_text()==price
       assert card.locator('img').first.get_attribute('src')==photo
       image=dialog.locator('.technical-drawing-figure img')
@@ -321,7 +322,7 @@ with sync_playwright() as app:
       dialog.locator('[data-piece-view="material"]').click()
       assert dialog.locator('.technical-placeholder, .technical-drawing-figure').count()==0
       assert dialog.locator('.detail-stage img').first.get_attribute('src')==photo
-      if card.locator('.stone-sample').count():assert dialog.locator('#material-source').is_visible()
+      assert dialog.locator('.detail-copy a').count()==0
       dialog.locator('.detail-close').click()
      assert len(drawings)==21 and missing=={'mesa-auxiliar-piedra-metal','ajedrez-marmol','mesa-parchis-taracea-piedra','mesa-auxiliar-base-cruzada'}
      for model in ('mesa-aux-bal','consola-rect','banco-rect','lavabo-sobre','encimera-bano','encimera-cocina','balda','panel','bandeja','peana','cuenco','macetero'):
