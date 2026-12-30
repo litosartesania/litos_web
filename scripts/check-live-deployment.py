@@ -55,8 +55,8 @@ FILES = {
     ),
     "mobiliario.html": (
         "muestras.js?v=hoja-20261230-fichas",
-        "styles.css?v=limpieza-20261230",
-        "catalogo-precios.js?v=hoja-20261230-fichas",
+        "styles.css?v=limpieza-20261230-menu",
+        "catalogo-precios.js?v=hoja-20261230-fichas-menu",
         "Colección conceptual · 25 productos · 9 piedras · 21 planos",
         'class="catalog-workspace"',
         CONTACT_ACTION,
@@ -156,6 +156,8 @@ def read_live(file, attempt):
 def check(attempt):
     for file, expected in FILES.items():
         content = read_live(file, attempt).decode("utf-8")
+        if file in ('mobiliario.html','grabados.html','teselas.html','funerario.html'):
+            assert '<nav class="section-nav"' in content and 'script.js?v=contacto-google-20261230-menu' in content,file
         for needle in expected:
             if needle not in content:
                 raise AssertionError(f"{file}: missing release marker: {needle}")

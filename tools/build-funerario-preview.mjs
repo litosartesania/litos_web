@@ -4,6 +4,8 @@ const html=readFileSync('funerario.html','utf8');
 // The end marker keeps the nested sections in the offline studio, independently of adjacent content.
 const section=html.match(/<section class="memorial-studio"[\s\S]*?<\/section>(?=\s*<!-- \/memorial-studio -->)/)?.[0];
 if(!section)throw Error('Existing studio not found');
+const sectionNav=html.match(/<nav class="section-nav"[\s\S]*?<\/nav>/)?.[0];
+if(!sectionNav)throw Error('Missing model navigation');
 const css=readFileSync('styles.css','utf8');
 const catalog=JSON.parse(readFileSync('assets/funerario/configuracion/catalogo.json','utf8'));
 const offlineArt=Object.fromEntries(catalog.ornaments.filter(x=>x.publicSelectable!==false&&x.format==='image/webp').flatMap(x=>[x.path,x.thumbnailPath].map(path=>[path,'data:image/webp;base64,'+readFileSync(path).toString('base64')])));
@@ -24,7 +26,7 @@ for(const item of catalog.ornaments){
 if(select.options.length<11)throw Error('Review options missing');
 })();</script>`;
 const reviewScripts=scriptFor('recursos')+reviewBootstrap+['compositor','exportar','personalizador'].map(scriptFor).join('');
-const out='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>LITOS · Estudio de composición</title><style>'+css+'</style><style>body{background:#eeeae2}.review-head{max-width:1360px;margin:auto;padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c7bdad}.review-head strong{font:400 1.6rem Georgia,serif;letter-spacing:.14em}.review-head span{font:11px Arial,sans-serif;color:#776650;letter-spacing:.1em}.memorial-studio{border-top:0;margin-bottom:0}.memorial-display{top:10px}@media(max-width:900px){.review-head{padding:1rem}.memorial-display{top:0}}@media(max-width:600px){.memorial-studio{margin-left:0;margin-right:0}}</style></head><body><header class="review-head"><strong>LITOS</strong><span>VISTA PREVIA · SIN ENCARGOS</span></header><main>'+section+'</main>'+scripts+'</body></html>';
+const out='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>LITOS · Estudio de composición</title><style>'+css+'</style><style>body{background:#eeeae2}.review-head{max-width:1360px;margin:auto;padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c7bdad}.review-head strong{font:400 1.6rem Georgia,serif;letter-spacing:.14em}.review-head span{font:11px Arial,sans-serif;color:#776650;letter-spacing:.1em}.memorial-studio{border-top:0;margin-bottom:0}.memorial-display{top:10px}@media(max-width:900px){.review-head{padding:1rem}.memorial-display{top:0}}@media(max-width:600px){.memorial-studio{margin-left:0;margin-right:0}}</style></head><body><header class="review-head"><strong>LITOS</strong><span>VISTA PREVIA · SIN ENCARGOS</span></header>'+sectionNav+'<main>'+section+'</main>'+scripts+'</body></html>';
 mkdirSync('preview',{recursive:true});
 writeFileSync('preview/LITOS_CONFIGURADOR_FUNERARIO.html',out);
 const review=out.replace('<title>LITOS · Estudio de composición</title>',

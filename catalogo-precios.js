@@ -8,7 +8,8 @@ const products=[["mesa-comedor-oval","Mesa de comedor ovalada","Mesas","mesa-com
 const grid=root.querySelector('.piece-grid');
 const sourcePhotos=[...grid.querySelectorAll('.piece-photos')];
 const imageSources=Object.fromEntries(['mesa-comedor','mesa-centro','consola','banco','lavabo','mesa-auxiliar'].map((name,i)=>[name,sourcePhotos[i]?.outerHTML]));
-const filters=[...root.querySelectorAll('[data-category-filter]')];
+const familyNav=document.querySelector('.section-nav');
+const filters=[...familyNav.querySelectorAll('[data-category-filter]')];
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 // Only files that passed source-image and material-specific visual QA belong here.
 // Only manifest-verified image paths are approved; never substitute a procedural tint.
@@ -372,10 +373,15 @@ filters.forEach(btn=>{
   const counter = document.createElement('span');
   counter.textContent = ' '+amount;
   btn.replaceChildren(family,counter);
-  btn.addEventListener('click',()=>filterCategory(family));
+  btn.addEventListener('click',()=>{
+    const belowIntro = root.getBoundingClientRect().top < familyNav.getBoundingClientRect().bottom-1;
+    filterCategory(family);
+    if(belowIntro) root.scrollIntoView({block:'start',behavior:'instant'});
+  });
 });
 grid.replaceChildren(...products.map(makeCard));
 filterCategory('Todos');
+familyNav.hidden=false;
 function openLinkedProduct() {
   const id = location.hash.slice(1);
   if(!cards.has(id)) return;
