@@ -15,6 +15,13 @@ window.LitosPiedras = (() => {
   ];
   const texture = id => 'assets/catalogo/muestras/' + id + '.webp';
 
+  // El índice de la piedra pondera un 30 % de la estimación de catálogo.
+  // El redondeo se aplica una sola vez, después de calcular el importe.
+  function priceByIndex(base, index, {reference=70, increment=10}={}) {
+    const amount = base * (.7 + .3 * index / reference);
+    return Math.round(amount / increment) * increment;
+  }
+
   function selector(label, onSelect) {
     const group = document.createElement('div');
     group.className = 'stone-samples';
@@ -63,5 +70,5 @@ window.LitosPiedras = (() => {
     }
   }
 
-  return Object.freeze({materials, texture, selector, mark});
+  return Object.freeze({materials, texture, selector, mark, priceByIndex});
 })();

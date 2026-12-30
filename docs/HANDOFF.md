@@ -843,3 +843,25 @@ Rama `work/funerario-fase2-20261018` desde el `main` con PR #55 fusionada. La au
 - El paquete público incorpora dos scripts, nueve muestras WebP y una imagen WebP. Se publican solo los 444 archivos permitidos de `_site`. La prueba de publicación compara la imagen, las nueve muestras y el código servido con los de la versión preparada.
 - Han pasado en local la compilación, ambas comprobaciones de `check-site.py`, la revisión de Funerario, las comprobaciones de sintaxis de JavaScript, la vista portátil, la verificación HTTP del paquete y la revisión visual en Chromium y WebKit. Se probaron las fichas y la navegación con teclado entre 390 y 1920 px, los filtros, el cambio de precio, los planos y la carga local de un logotipo de prueba. No se enviaron datos de contacto.
 - La auditoría de la rama y el despliegue de Pages se verifican en sus respectivos flujos de GitHub Actions. Las capturas y las otras propuestas de imagen quedan fuera del repositorio.
+
+## 30/12/2026 — Precios de pisapapeles, base cruzada, parchís y ajedrez
+
+- El pisapapeles muestra un precio orientativo por unidad que incluye un nombre o un logotipo sencillo. Cambiar de grabado o de vista conserva el importe. La piedra determina el precio aprobado, con 45 € de referencia para el travertino y redondeo al euro.
+- La mesa auxiliar de base cruzada parte de 1.100 € en travertino, entre las otras dos mesas auxiliares de piedra de la colección. Se aplica el mismo ajuste del 30 % por el índice de la piedra y el mismo redondeo a decenas que al resto del mobiliario estimado.
+- El parchís tiene un precio de catálogo de 4.500 € para la mesa completa. No se aplica ningún factor por piedra. Se mantiene la indicación de que el trazado de juego está por validar.
+- El juego de ajedrez completo se estima en 350 € en blanco y negro, 410 € en blanco y verde y 340 € en blanco y rojo. Se usa una referencia de 345 € para la combinación de blanco y negro antes del redondeo. [Juego de mármol comparable](https://www.banounico.com/otros-unicos/121-ajedrez-de-marmol.html)
+- Para calcular la variación se da el mismo peso al blanco y al segundo color, y se compara con el índice de blanco y negro. Como aproximación se usan los índices de Macael, Marquina y Verde Alpi de la colección. Para el rojo se usa el punto medio de 104 a 128 €/m², solo en este cálculo. [Referencia de Rojo Alicante de Pulycort](https://pulycort.com/precio-marmol-medida-metro-cuadrado/)
+- Los índices son orientativos. La elección de mármoles para el cálculo no especifica la procedencia de las piedras del juego. La colección sigue siendo conceptual y sin contratación.
+- Validación local superada con compilación, comprobaciones estáticas y de producción, sintaxis JS, pruebas HTTP del paquete, vista portátil, revisión de las siete páginas y pruebas de catálogo y fichas. Se han verificado las 9 tarifas del pisapapeles, 9 de base cruzada, 3 de ajedrez y el importe fijo de parchís en Chromium y WebKit. Las capturas de prueba quedan fuera de la publicación. La verificación de la versión desplegada corresponde al flujo de Pages.
+
+| Piedra | Pisapapeles por unidad | Mesa de base cruzada |
+|---|---:|---:|
+| Travertino beige | 45 € | 1.100 € |
+| Caliza Campaspero | 41 € | 1.010 € |
+| Mármol Blanco Macael | 50 € | 1.230 € |
+| Mármol Carrara | 55 € | 1.340 € |
+| Mármol Negro Marquina | 56 € | 1.360 € |
+| Granito gris | 44 € | 1.080 € |
+| Cuarcita común | 42 € | 1.030 € |
+| Mármol Calacatta Gold | 74 € | 1.810 € |
+| Mármol Verde Alpi | 82 € | 2.010 € |

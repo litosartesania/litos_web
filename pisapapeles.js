@@ -9,15 +9,20 @@ const scene=$("#design"),ctx=scene.getContext("2d");
 const placeholder="Nombre Apellido Apellido";
 const texturesReady=new Map();
 let current="carrara",kind="name",paperView="examples",logo=null,fileToken=0;
-const {materials, selector, mark, texture} = window.LitosPiedras;
-const byStone = new Map(materials.map(([id,label]) => [id,label]));
+const {materials, selector, mark, texture, priceByIndex} = window.LitosPiedras;
+// Una unidad con cantos pulidos y un nombre o un logotipo sencillo.
+const byStone = new Map(materials.map(([id,label,index]) => [
+  id, {label, price:priceByIndex(45,index,{increment:1})}
+]));
 $("#paper-stones").append(selector("Piedra del pisapapeles", id=>{
   material(id);
   updateDesign();
 }));
 function material(id){
   current=id;mark(paperSection,id);
-  $("#material").textContent=byStone.get(id);
+  const {label,price}=byStone.get(id);
+  $("#material").textContent=label;
+  $("#paper-price").textContent=price+' €';
   if(!texturesReady.has(id)){
     const tex=new Image();
     tex.onload=()=>{if(current===id) drawPaper()};
@@ -38,7 +43,7 @@ function show(id){
   $$(".landscape > *").forEach(el=>{el.toggleAttribute("hidden",el.id!==id)});
   $("#paper-caption").textContent=({
     examples:"Imagen conceptual de dos grabados en Verde Alpi y Carrara.",
-    design:byStone.get(current)+" · Simulación del grabado y la veta.",
+    design:byStone.get(current).label+" · Simulación del grabado y la veta.",
     dimensions:"Medidas en centímetros. Cantos planos y esquinas a 90°."
   })[id];
   if(id==="design")drawPaper();
@@ -176,7 +181,7 @@ function markStone(){
   const fill=c.createLinearGradient(0,260,250,560);
   [dark?"#b17f42":"#241508",dark?"#fff0bf":"#503421",dark?"#d7ad72":"#311d0d"].forEach((col,i)=>fill.addColorStop(i/2,col));
   layer(fill,0,0);ctx.restore();
-  scene.setAttribute("aria-label","Pisapapeles de "+byStone.get(current)+", 10 × 10 × 2 cm, "+(kind==="logo"?"con logotipo":text?"con el texto "+text:"sin texto"));
+  scene.setAttribute("aria-label","Pisapapeles de "+byStone.get(current).label+", 10 × 10 × 2 cm, "+(kind==="logo"?"con logotipo":text?"con el texto "+text:"sin texto"));
 }
 function drawPaper(){
   const tex=texturesReady.get(current);
