@@ -63,8 +63,8 @@ with sync_playwright() as app:
     assert page.locator('form').count()==1
    elif file in ('funerario.html','mobiliario.html'):
     if file=='funerario.html':
-     assert page.locator('.catalog-card').count()==3
-     assert page.locator('.catalog-price').count()==3
+     assert page.locator('.catalog-grid, .catalog-card, .catalog-price').count()==0
+     assert page.locator('.catalog-funerary + #contacto').count()==1
      assert page.locator('#memorial-workbench').count()==1
      assert page.locator('.memorial-motif-section').count()==6
      assert page.locator('#memorial-gallery-category').count()==0
@@ -90,6 +90,7 @@ with sync_playwright() as app:
      assert page.locator('#memorial-rendered img').count()==0
      assert page.locator('form').count()==1
     else:
+     assert page.locator('.catalog-guide, .catalog-note').count()==0
      def pick(model,stone):
       card=page.locator(f'.piece-grid [data-product="{model}"]')
       sample=card.locator(f'.stone-sample[data-stone="{stone}"]')
@@ -346,7 +347,8 @@ with sync_playwright() as app:
     assert page.locator('.tessera-hero').count()==1
     assert page.locator('.tessera-hero-link').count()==0,(width,'tessera hero CTA must not return')
     assert page.locator('.tessera-hero-image').evaluate('(x)=>[x.naturalWidth,x.naturalHeight]')==[841,437]
-    assert page.locator('.tessera-feature').count()==4
+    assert page.locator('.tessera-hero + .tessera-gallery:last-child').count()==1
+    assert page.locator('.tessera-features, .tessera-process').count()==0
     assert page.locator('.tessera-card').count()==5
     assert page.locator('.tessera-visual img').count()==5
     aquatic=page.locator('.tessera-card[data-tessera-model="piscina-peces"]')
@@ -355,7 +357,7 @@ with sync_playwright() as app:
     assert aquatic.locator('img').evaluate('(x)=>[x.naturalWidth,x.naturalHeight]')==[1448,1086]
     assert aquatic.locator('a.tessera-visual').get_attribute('href')=='assets/teselas/mosaico-piscina-peces-circular.webp'
     assert 'Simulación' in aquatic.locator('img').get_attribute('alt')
-    assert page.locator('.tessera-process-grid>div').count()==4
+    assert page.locator('.tessera-grid + .tessera-collection-note').inner_text()=='Precio por presupuesto'
     for model,photo,wh in (
      ('geometrico','motivos-geometricos',(682,472)),
      ('paisaje','paisajes',(686,472)),
@@ -367,14 +369,13 @@ with sync_playwright() as app:
      assert im.get_attribute('src')==f'assets/teselas/{photo}.webp'
     if width==1440:
      assert page.locator('.tessera-grid').evaluate('(x)=>getComputedStyle(x).gridTemplateColumns.split(" ").length')==4
-     assert page.locator('.tessera-features').evaluate('(x)=>getComputedStyle(x).gridTemplateColumns.split(" ").length')==4
     if width==390:
      assert page.locator('.tessera-grid').evaluate('(x)=>getComputedStyle(x).gridTemplateColumns.split(" ").length')==1
-     assert page.locator('.tessera-features').evaluate('(x)=>getComputedStyle(x).gridTemplateColumns.split(" ").length')==2
     assert page.locator('form').count()==0
    elif file=='grabados.html':
     assert page.locator('.engraving-hero').count()==0
-    assert page.locator('h1#inscripciones-title').count()==1
+    assert page.locator('h1#inscripciones-title + .engraving-shortcuts').count()==1
+    assert page.locator('#dibujos-title:last-child').count()==1
     assert page.locator('.engraving-picture img').evaluate_all('(xs)=>xs.every(x=>x.currentSrc.endsWith(".webp")&&x.naturalWidth>=1000)')
     assert page.locator('.engraving-card').count()==4
     assert page.locator('.engraving-picture img').count()==4
@@ -383,6 +384,7 @@ with sync_playwright() as app:
     assert page.locator('.engraving-card details').count()==4
     page.locator('.engraving-shortcuts a[href="#pisapapeles"]').click()
     paper=page.locator('#pisapapeles')
+    assert paper.locator('.facts, #personal-name .micro').count()==0
     assert paper.locator('#examples').is_visible() and paper.locator('#examples').get_attribute('src').endswith('pisapapeles-verde-carrara.webp')
     assert paper.locator('#inscription').input_value()=='Nombre Apellido Apellido'
     assert paper.locator('.stone-sample').count()==9

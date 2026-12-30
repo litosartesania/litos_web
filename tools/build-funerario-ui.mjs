@@ -71,7 +71,7 @@ const ui=`<section class="memorial-studio" id="personalizar" aria-labelledby="me
  <p class="memorial-caption-detail">Recreación digital orientativa, no catálogo de acabados certificados ni plano de fabricación. Las proporciones no son estándares de tamaño. Cada familia tiene geometría propia; cualquier medida, espesor, anclaje o técnica requiere documentación y validación de taller.</p>
 </section>`;
 let html=readFileSync('funerario.html','utf8');
-html=html.replace(/<section class="memorial-studio"[\s\S]*?<\/section>(?=<div class="catalog-grid">)/,ui);
+html=html.replace(/<section class="memorial-studio"[\s\S]*?<\/section>(?=\s*<!-- \/memorial-studio -->)/,ui);
 html=html.replace(/<script src="funerario-(?:recursos|compositor|exportar|personalizador)\.js(?:\?[^"]+)?"><\/script>/g,'');
 html=html.replace(/styles\.css\?v=funerario-[^"]+/,'styles.css?v=ceramica-local-20261021');
 html=html.replace('</body>', ['recursos','compositor','exportar','personalizador'].map(n=>`<script src="funerario-${n}.js?v=ceramica-local-20261021"></script>`).join('')+'</body>');

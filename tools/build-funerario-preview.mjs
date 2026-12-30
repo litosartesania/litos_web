@@ -1,8 +1,8 @@
 // One complete review file, usable offline. No hosting, user text or saved browser state.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 const html=readFileSync('funerario.html','utf8');
-// The memorial studio contains a nested inspiration section; take the whole studio.
-const section=html.match(/<section class="memorial-studio"[\s\S]*?<\/section>(?=<div class="catalog-grid">)/)?.[0];
+// The end marker keeps the nested sections in the offline studio, independently of adjacent content.
+const section=html.match(/<section class="memorial-studio"[\s\S]*?<\/section>(?=\s*<!-- \/memorial-studio -->)/)?.[0];
 if(!section)throw Error('Existing studio not found');
 const css=readFileSync('styles.css','utf8');
 const catalog=JSON.parse(readFileSync('assets/funerario/configuracion/catalogo.json','utf8'));
