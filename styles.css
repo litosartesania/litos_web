@@ -1404,6 +1404,9 @@ html { scroll-padding-top: 94px; }
 .paper .field-label strong{font-weight:400;color:var(--gold);text-align:right}
 #paper-stones .stone-samples{--tile-size:39px;margin:12px 0 19px}
 #paper-stones .stone-sample{min-height:50px}
+.paper-estimate{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;margin-bottom:20px;border-block:1px solid var(--line);font-size:14px}
+.paper .paper-estimate .micro{margin-top:3px}
+#paper-price{font:400 clamp(29px,2.6vw,43px)/1.1 var(--serif);color:var(--ink);white-space:nowrap;letter-spacing:-.03em}
 .paper .types{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}
 .paper .types button{display:flex;justify-content:center;align-items:center;gap:10px;min-height:47px;font-size:14px;border:1px solid #665c50}
 .paper .types button:hover{border-color:var(--ink)}
@@ -1435,6 +1438,8 @@ html { scroll-padding-top: 94px; }
   .paper .facts dt{font-size:12px}
   .field-label{font-size:13px}
   #paper-stones .stone-samples{margin:4px auto 10px;--tile-size:34px}
+  .paper-estimate{padding:10px 0;margin-bottom:13px;font-size:13px}
+  .paper-estimate .micro{font-size:11px}
   .paper .types button{min-height:43px}
 }
 @media(max-width:379px){.paper .facts{gap:10px}.paper .facts dd{font-size:15px}.paper .views{gap:12px}}

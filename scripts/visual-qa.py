@@ -4,6 +4,12 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 site=root/'_site'
+cross_prices={'travertino':1100,'caliza':1010,'macael':1230,'carrara':1340,'marquina':1360,'granito':1080,'cuarcita':1030,'calacatta':1810,'verde-alpi':2010}
+paper_prices={'travertino':45,'caliza':41,'macael':50,'carrara':55,'marquina':56,'granito':44,'cuarcita':42,'calacatta':74,'verde-alpi':82}
+chess_prices={'blanco-negro':350,'blanco-verde':410,'blanco-rojo':340}
+def check_amount(locator,euros):
+ amount=' '.join(locator.inner_text().split()).replace('.','')
+ assert amount==f'{euros} €',(amount,euros)
 with sync_playwright() as app:
  browser=app.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files'])
  for width,height in [(390,844),(820,1180),(1440,900)]:
@@ -95,8 +101,9 @@ with sync_playwright() as app:
      # Product 24: user-approved chess images and three synchronized variants.
      chess=page.locator('.piece-grid [data-product="ajedrez-marmol"]')
      assert chess.count()==1 and chess.locator('.chess-variant').count()==3
-     for name in ('blanco-negro','blanco-verde','blanco-rojo'):
+     for name,price in chess_prices.items():
       chess.locator(f'[data-chess-variant="{name}"]').click()
+      check_amount(chess.locator('.piece-amount'),price)
       im=chess.locator('.chess-figure img')
       im.evaluate('(el)=>el.decode()')
       assert im.get_attribute('src')==f'assets/catalogo/conceptos/20261108/ajedrez-{name}.webp'
@@ -106,7 +113,13 @@ with sync_playwright() as app:
      chess.locator('.product-open').click()
      assert page.locator('.product-dialog').is_visible()
      assert page.locator('.detail-material-row').is_hidden()
-     page.locator('.detail-stage [data-chess-variant="blanco-verde"]').click()
+     check_amount(page.locator('#detail-price'),chess_prices['blanco-negro'])
+     assert page.locator('#detail-source').get_attribute('href').endswith('/121-ajedrez-de-marmol.html')
+     for name in ('blanco-rojo','blanco-verde'):
+      page.locator(f'.detail-stage [data-chess-variant="{name}"]').click()
+      check_amount(page.locator('#detail-price'),chess_prices[name])
+      check_amount(chess.locator('.piece-amount'),chess_prices[name])
+      assert chess.locator('.card-material').inner_text() in page.locator('#detail-benchmark-label').inner_text()
      assert page.locator('.detail-stage .chess-figure img').get_attribute('src').endswith('ajedrez-blanco-verde.webp')
      assert chess.locator('[data-chess-variant="blanco-verde"]').get_attribute('aria-pressed')=='true'
      page.locator('.detail-close').click()
@@ -130,15 +143,26 @@ with sync_playwright() as app:
       image.evaluate('(im)=>im.decode()')
       assert image.evaluate('(im)=>[im.naturalWidth,im.naturalHeight]')==list(wh)
       assert image.evaluate('(im)=>getComputedStyle(im).objectFit')=='contain'
-      assert page.locator(f'[data-product="{model}"] .piece-amount').inner_text()=='Sin precio publicado'
+      parchis=page.locator('#mesa-parchis-taracea-piedra')
+      check_amount(parchis.locator('.piece-amount'),4500)
+      assert 'aprox.' not in parchis.locator('.model-base').inner_text()
+      parchis.locator('.product-open').click()
+      check_amount(page.locator('#detail-price'),4500)
+      assert page.locator('#detail-benchmark-label').inner_text()=='Precio de catálogo'
+      assert page.locator('#detail-source').is_hidden()
+      page.locator('.detail-close').click()
       assert page.locator(f'[data-product="{model}"] .piece-comparison a').count()==0
      # Product 22: image must change for every stone; no tinting or stale travertine.
      cross=page.locator('.piece-grid [data-product="mesa-auxiliar-base-cruzada"]')
      assert cross.count()==1
+     check_amount(cross.locator('.piece-amount'),cross_prices['travertino'])
      card_img=cross.locator('.cross-base-figure img')
      assert card_img.get_attribute('src')=='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__travertino.webp'
      for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
       pick('mesa-auxiliar-base-cruzada',stone)
+      check_amount(cross.locator('.piece-amount'),cross_prices[stone])
+      check_amount(parchis.locator('.piece-amount'),4500)
+      check_amount(chess.locator('.piece-amount'),chess_prices['blanco-verde'])
       image=cross.locator('.cross-base-figure img')
       expected='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.webp'
       assert image.get_attribute('src')==expected,(width,stone,image.get_attribute('src'))
@@ -278,6 +302,8 @@ with sync_playwright() as app:
       if model=='mesa-comedor-oval':
        assert 'colourofstone.com' in dialog.locator('#material-source').get_attribute('href')
       price=dialog.locator('#detail-price').inner_text()
+      assert price==card.locator('.piece-amount').inner_text()
+      assert 'Sin precio' not in price
       dialog.locator('[data-piece-view="plano-tecnico"]').click()
       assert dialog.locator('#material-source').is_hidden()
       assert dialog.locator('#detail-price').inner_text()==price
@@ -360,11 +386,15 @@ with sync_playwright() as app:
     assert paper.locator('#examples').is_visible() and paper.locator('#examples').get_attribute('src').endswith('pisapapeles-verde-carrara.webp')
     assert paper.locator('#inscription').input_value()=='Nombre Apellido Apellido'
     assert paper.locator('.stone-sample').count()==9
+    check_amount(paper.locator('#paper-price'),paper_prices['carrara'])
     for sample in paper.locator('.stone-sample').all():
      sample.click()
+     check_amount(paper.locator('#paper-price'),paper_prices[sample.get_attribute('data-stone')])
      assert sample.get_attribute('aria-checked')=='true' and paper.locator('#design').is_visible()
      page.wait_for_function("label=>document.querySelector('#design').getAttribute('aria-label').includes(label)",arg=sample.get_attribute('aria-label'))
+    last_price=paper.locator('#paper-price').inner_text()
     paper.locator('[data-kind="logo"]').click()
+    assert paper.locator('#paper-price').inner_text()==last_price
     assert 'logotipo' in paper.locator('#design').get_attribute('aria-label')
     paper.locator('[data-kind="name"]').click()
     paper.locator('#inscription').fill('Nombre de prueba')
@@ -373,6 +403,7 @@ with sync_playwright() as app:
     assert paper.locator('#dimensions').is_visible()
     paper.locator('[data-paper-view="examples"]').click()
     assert paper.locator('#examples').is_visible() and paper.locator('#design').is_hidden()
+    assert paper.locator('#paper-price').inner_text()==last_price
     if width==390:
      first=page.locator('.engraving-card details').first
      first.locator('summary').click()
