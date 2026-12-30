@@ -376,6 +376,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .catalog-mobiliario .catalog-heading,.catalog-workspace{max-width:1680px;margin:0 auto}
 .catalog-mobiliario .catalog-heading{display:block;margin-bottom:20px}
 .catalog-mobiliario .catalog-heading h2{font-size:clamp(46px,4.8vw,85px);letter-spacing:-.043em;line-height:1.04;margin-top:8px}
+.catalog-mobiliario .catalog-intro{max-width:none;margin-top:10px;font-size:clamp(.875rem,1.1vw,1rem);line-height:1.5;text-wrap:balance}
 .catalog-mobiliario .catalog-eyebrow{font-size:11px;letter-spacing:.15em;margin:0}
 .catalog-workspace>.piece-grid{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px clamp(13px,1.3vw,26px)}
 .product-model{display:flex;flex-direction:column;cursor:pointer;padding:7px 7px 0;container-type:inline-size}
