@@ -130,9 +130,14 @@ if (sectionNav) {
   const links = items.filter(item => item.hash);
   if (links.length) {
     const targets = links.map(a => document.getElementById(a.hash.slice(1)));
+    const contact = document.getElementById('contacto');
     function markSection() {
       const top = sectionNav.getBoundingClientRect().bottom;
       const line = top + Math.max(0, innerHeight - top) * .28;
+      if (contact && contact.getBoundingClientRect().top <= line) {
+        current()?.removeAttribute('aria-current');
+        return;
+      }
       const positions = targets.map(el => el.getBoundingClientRect().top);
       const last = document.documentElement.scrollHeight - scrollY - innerHeight < 2;
       const row = last ? positions.at(-1) : positions.filter(y => y <= line).at(-1);

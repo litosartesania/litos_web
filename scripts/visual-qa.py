@@ -433,11 +433,18 @@ with sync_playwright() as app:
      first.locator('summary').click()
      assert first.evaluate('(el)=>el.open')
      assert page.locator('.engraving-grid').first.evaluate('(el)=>getComputedStyle(el).gridTemplateColumns.split(" ").length')==1
-    assert page.locator('form').count()==0
+    assert page.locator('#dibujos + #contacto #contact-form').count()==1
+    assert page.locator('#contact-topic').input_value()=='Grabados e inscripciones'
+    assert page.locator('#contact-message').input_value()==''
+    assert page.locator('#inscription, #file-logo').evaluate_all('(xs)=>xs.length===2 && xs.every(x=>!x.form)')
+    page.locator('.site-footer a[href="#contacto"]').click()
+    submenu.locator('[aria-current]').wait_for(state='detached')
+    assert page.locator('#contacto').bounding_box()['y']>=submenu.bounding_box()['y']+submenu.bounding_box()['height']-1
+    assert page.locator('#contact-title').bounding_box()['y']<height
    else:
     assert page.locator('.legal-content h2').count()>3
     assert page.locator('form').count()==0
-   if file in ('index.html','funerario.html','mobiliario.html'):
+   if file in ('index.html','funerario.html','mobiliario.html','grabados.html'):
     form=page.locator('#contact-form')
     assert form.count()==1 and form.locator('#contact-privacy[required]').count()==1
     assert form.locator('button[type="submit"]').is_enabled()
@@ -455,8 +462,10 @@ with sync_playwright() as app:
      page.context.route('**/*',capture)
      form.locator('#contact-name').fill('Prueba QA LITOS')
      form.locator('#contact-email').fill('prueba@example.com')
-     form.locator('#contact-topic').select_option('Mobiliario y objetos')
-     form.locator('#contact-message').fill('Consulta de prueba sobre una mesa de piedra')
+     topic='Grabados e inscripciones' if file=='grabados.html' else 'Mobiliario y objetos'
+     if file!='grabados.html':form.locator('#contact-topic').select_option(topic)
+     message='Consulta de prueba sobre '+topic
+     form.locator('#contact-message').fill(message)
      submit=form.locator('button[type="submit"]')
      submit.click()
      assert not form.locator('#contact-privacy').evaluate('el => el.validity.valid')
@@ -473,14 +482,14 @@ with sync_playwright() as app:
      assert request.method=='POST' and request.url==form.get_attribute('action')
      assert parse_qs(request.post_data)=={
       'entry.279852228':['Prueba QA LITOS'], 'entry.845205969':['prueba@example.com'],
-      'entry.1039029663':['Mobiliario y objetos'], 'entry.293461064':['Consulta de prueba sobre una mesa de piedra']}
+      'entry.1039029663':[topic], 'entry.293461064':[message]}
      popup.value.close()
      alternative=page.locator('.contact-fallback')
      alternative.wait_for(state='visible',timeout=20000)
      assert page.locator('.contact-feedback').inner_text().startswith('Comprueba en la pestaña de Google')
      assert 'mail.google.com/mail/' in alternative.locator('a').first.get_attribute('href')
      assert alternative.locator('a').last.get_attribute('href').startswith('mailto:litos.artesania@gmail.com')
-     assert form.locator('#contact-message').input_value()=='Consulta de prueba sobre una mesa de piedra'
+     assert form.locator('#contact-message').input_value()==message
      assert page.url.startswith('file:'),(page.url,'unexpected navigation outside LITOS')
     if width in (390,1440):
      out=root/'contact-screenshots';out.mkdir(parents=True,exist_ok=True)

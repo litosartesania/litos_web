@@ -39,12 +39,11 @@ assert 'name="robots" content="noindex,nofollow"' in html
 # The catalog's inline JavaScript contains literal image-path templates, not loaded resources.
 # Inspector above validates actual img/script tags and refuses any remote or relative src.
 assert 'window.LITOS_CATALOG_INFO' in html, 'interactive catalog code must be embedded'
-for page in ('index.html','funerario.html','mobiliario.html'):
- assert (root/page).is_file(),page
-assert (root/'index.html').read_text().count('data-litos-contact ')==1
-for page in ('funerario.html','mobiliario.html'):
+for page in ('index.html','funerario.html','mobiliario.html','grabados.html'):
  content=(root/page).read_text()
- assert content.count('data-litos-contact ')==1 and 'type="submit" disabled' in content
+ local=Inspector();local.feed(content)
+ assert len(local.forms)==1 and not local.forms[0].get('action') and 'inert' in local.forms[0],page
+ assert 'data-litos-contact-preview' in local.forms[0] and 'type="submit" disabled' in content,page
 gallery=root/'LITOS_BIBLIOTECA_FUNERARIA_FASE2.html'
 assert gallery.is_file(), 'phase 2 gallery missing'
 gp=Inspector();gp.feed(gallery.read_text(encoding='utf-8'))
