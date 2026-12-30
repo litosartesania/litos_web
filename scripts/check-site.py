@@ -8,6 +8,7 @@ import ast
 root=Path(sys.argv[1] if len(sys.argv)>1 else '_site').resolve()
 ast.parse((root.parent/'scripts/check-live-deployment.py').read_text(encoding='utf-8'), filename='scripts/check-live-deployment.py')
 pages=['index.html','funerario.html','mobiliario.html','grabados.html','teselas.html','aviso-legal.html','privacidad.html']
+contact_pages=('index.html','funerario.html','mobiliario.html','grabados.html')
 class Inspect(HTMLParser):
  def __init__(self):
   super().__init__(); self.ids=set();self.hrefs=[];self.assets=[];self.forms=[];self.cards=0;self.prices=0
@@ -405,7 +406,7 @@ for page,html in htmls.items():
     target=Inspect();target.feed(htmls.get(name,(root/name).read_text()))
     assert unquote(u.fragment) in target.ids
   elif u.fragment:assert unquote(u.fragment) in p.ids,(page,uri)
- assert len(p.forms)==(1 if page in ('index.html','funerario.html','mobiliario.html') else 0),(page,'unexpected form count')
+ assert len(p.forms)==(1 if page in contact_pages else 0),(page,'unexpected form count')
 assert len(parsers['index.html'].forms)==1 and parsers['index.html'].cards==0 and 'id="precios"' not in htmls['index.html']
 assert '<h1 id="hero-title">Productos en piedra natural</h1>' in htmls['index.html']
 assert '<section class="landing-choices" id="rutas" aria-label="Categorías del catálogo"><div class="paths">' in htmls['index.html']
@@ -429,8 +430,8 @@ assert htmls['grabados.html'].count('class="engraving-card"')==4,'four independe
 assert 'engraving-hero' not in htmls['grabados.html'],'removed promotional block must not reappear'
 assert '<h1 id="inscripciones-title">Inscripciones en piedra</h1>' in htmls['grabados.html']
 assert all(token in htmls['grabados.html'] for token in ('Mural «Si…»','Placa «Si…»','Paisaje grabado en piedra','Velero grabado en piedra','data-litos-public-preview="true"'))
-assert 'id="contact-form"' not in htmls['grabados.html'] and 'mailto:' not in htmls['grabados.html']
-assert len(parsers['grabados.html'].forms)==0
+assert 'mailto:' not in htmls['grabados.html'] and 'href="#contacto"' in htmls['grabados.html']
+assert htmls['grabados.html'].index('id="dibujos"') < htmls['grabados.html'].index('id="contacto"') < htmls['grabados.html'].index('</main>')
 assert htmls['teselas.html'].count('class="tessera-card"')==5,'five mosaic models required'
 assert '<h1 id="tessera-title">Murales de teselas</h1>' in htmls['teselas.html']
 assert all(('data-tessera-model="'+name+'"') in htmls['teselas.html'] for name in ('geometrico','paisaje','olivo','clasico','piscina-peces'))
@@ -501,7 +502,7 @@ assert 'id="material-picker"' not in htmls['funerario.html']
 assert 'class="memorial-studio"' not in htmls['mobiliario.html']
 assert 'id="memorial-workbench"' not in htmls['mobiliario.html']
 assert 'arte funerario' in htmls['index.html'].lower() and 'mobiliario' in htmls['index.html'].lower()
-for page in ('index.html','funerario.html','mobiliario.html'):
+for page in contact_pages:
  assert len(parsers[page].forms)==1,(page,'one contact form expected')
  form=parsers[page].forms[0]
  assert form.get('id')=='contact-form' and 'data-litos-contact' in form,(page,'contact form expected')
@@ -530,7 +531,7 @@ if '--production' in sys.argv:
   assert all('data-litos-public-preview="true"' in htmls[page] for page in pages), 'release blocked: legal identity missing and noncommercial preview not declared'
   assert 'actualmente no vende piezas ni acepta encargos' in htmls['aviso-legal.html'], 'release blocked: current noncommercial scope missing'
   assert 'ni genera ingresos directos o indirectos' in htmls['aviso-legal.html'], 'release blocked: economic activity claim unclear'
-  assert all(f'action="{contact_url}"' in htmls[page] for page in ('index.html','funerario.html','mobiliario.html')), 'release blocked: contact endpoint missing'
+  assert all(f'action="{contact_url}"' in htmls[page] for page in contact_pages), 'release blocked: contact endpoint missing'
   assert 'window.location.assign' not in js, 'release blocked: unreviewed mail handler'
  assert 'no procesa pagos' in htmls['aviso-legal.html'], 'release blocked: legal payment scope missing'
  assert 'publicidad remunerada' in htmls['aviso-legal.html'].lower(), 'release blocked: economic purpose unclear'

@@ -882,3 +882,9 @@ Rama `work/funerario-fase2-20261018` desde el `main` con PR #55 fusionada. La au
 - En pantallas estrechas se puede deslizar la fila o avanzar con las flechas. Cada parada agrupa opciones completas. El menú principal móvil desactiva la segunda fila mientras está abierto. Al saltar de sección queda espacio para ambas filas.
 - Se aprobaron las comprobaciones del paquete local y de producción, la sintaxis de JavaScript, la vista portátil, las siete páginas y el configurador. Se probaron las 23 opciones, el teclado y el cambio de orientación en Chromium y WebKit, con revisión visual de 320 a 1852 px. Se verificaron las 25 fichas y los 212 importes. No se enviaron consultas.
 - El propietario autorizó la publicación tras las pruebas. El flujo de Pages comprobará las cuatro cabeceras públicas.
+
+## 30/12/2026 — Contacto en Grabados e inscripciones
+
+- El bloque «Hablemos de tu idea» se sitúa después de los dibujos grabados. El enlace «Contacto» del pie lleva al formulario. Al llegar al bloque se quita el resaltado del último producto en el submenú.
+- Se mantienen los cuatro campos, el destino de las consultas y el consentimiento obligatorio de las demás páginas. La categoría «Grabados e inscripciones» aparece seleccionada y se puede cambiar. El texto y el logotipo del personalizador permanecen fuera del formulario.
+- Se actualizaron las comprobaciones del paquete, de la vista sin envío y de la web publicada. Pasaron la compilación, ambas comprobaciones del paquete, la sintaxis de JavaScript, las siete páginas y los 212 importes. Se revisó el bloque en Chromium y WebKit entre 320 y 1440 px, también con JavaScript desactivado. El envío se simuló en local con datos ficticios. La publicación requiere la aprobación del propietario y la revisión de Pages.

@@ -71,6 +71,8 @@ FILES = {
         "Placa «Si…»",
         "Paisaje grabado en piedra",
         "Velero grabado en piedra",
+        'id="contacto"', 'Hablemos<br>de tu idea.', 'href="#contacto"',
+        CONTACT_ACTION,
         'data-litos-public-preview="true"',
     ),
     "teselas.html": (
