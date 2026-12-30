@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline browser QA for LITOS public pages. Requires local Playwright and Chromium."""
 from pathlib import Path
+from urllib.parse import parse_qs
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 site=root/'_site'
@@ -419,23 +420,45 @@ with sync_playwright() as app:
     assert page.locator('form').count()==0
    if file in ('index.html','funerario.html','mobiliario.html'):
     form=page.locator('#contact-form')
-    assert form.count()==1 and form.locator('[name="privacidad"]').count()==1
+    assert form.count()==1 and form.locator('#contact-privacy[required]').count()==1
     assert form.locator('button[type="submit"]').is_enabled()
     assert form.get_attribute('inert') is None
     assert page.locator('.public-preview-note').count()==0
-    # Nunca enviar datos reales durante la QA: simular fallo 521 del proveedor y
-    # comprobar que el formulario conserva los datos y ofrece correo alternativo.
-    if file=='index.html' and width==390:
-     page.route('https://formsubmit.co/ajax/**',lambda route:route.fulfill(status=521,body='Web server is down'))
+    # Interceptar también la primera navegación en la pestaña nueva. Nunca enviar pruebas a la red.
+    if width==390:
+     # Una dirección reservada evita cualquier envío real incluso si el navegador omite la interceptación.
+     assert form.get_attribute('action').startswith('https://docs.google.com/forms/d/e/')
+     form.evaluate("el => el.action = 'https://contacto.invalid/formResponse'")
+     submissions=[]
+     def capture(route):
+      submissions.append(route.request)
+      route.fulfill(status=200,content_type='text/html',body='<p>Prueba local</p>')
+     page.context.route('**/*',capture)
      form.locator('#contact-name').fill('Prueba QA LITOS')
      form.locator('#contact-email').fill('prueba@example.com')
      form.locator('#contact-topic').select_option('Mobiliario y objetos')
      form.locator('#contact-message').fill('Consulta de prueba sobre una mesa de piedra')
+     submit=form.locator('button[type="submit"]')
+     submit.click()
+     assert not form.locator('#contact-privacy').evaluate('el => el.validity.valid')
      form.locator('#contact-privacy').check()
-     form.locator('button[type="submit"]').click()
+     form.locator('.contact-honey').fill('spam')
+     submit.click()
+     assert not submissions and page.locator('.contact-fallback').is_hidden()
+     form.locator('.contact-honey').fill('')
+     with page.context.expect_page(timeout=5000) as popup:
+      submit.click()
+     popup.value.wait_for_load_state('domcontentloaded')
+     assert len(submissions)==1
+     request=submissions[0]
+     assert request.method=='POST' and request.url==form.get_attribute('action')
+     assert parse_qs(request.post_data)=={
+      'entry.279852228':['Prueba QA LITOS'], 'entry.845205969':['prueba@example.com'],
+      'entry.1039029663':['Mobiliario y objetos'], 'entry.293461064':['Consulta de prueba sobre una mesa de piedra']}
+     popup.value.close()
      alternative=page.locator('.contact-fallback')
      alternative.wait_for(state='visible',timeout=20000)
-     assert page.locator('.contact-feedback').inner_text().startswith('No hemos podido confirmar')
+     assert page.locator('.contact-feedback').inner_text().startswith('Comprueba en la pestaña de Google')
      assert 'mail.google.com/mail/' in alternative.locator('a').first.get_attribute('href')
      assert alternative.locator('a').last.get_attribute('href').startswith('mailto:litos.artesania@gmail.com')
      assert form.locator('#contact-message').input_value()=='Consulta de prueba sobre una mesa de piedra'

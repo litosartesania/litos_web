@@ -37,7 +37,7 @@ with sync_playwright() as pw:
             assert chosen()==stone and card.locator('[aria-checked="true"]').get_attribute('data-stone')==stone
             assert card.locator('.piece-amount').inner_text()==dialog.locator('#detail-price').inner_text()
         assert page.locator('.product-open').count()==25
-        assert page.locator('form[data-litos-contact][action="https://formsubmit.co/litos.artesania@gmail.com"]').count()==1
+        assert page.locator('form[data-litos-contact][action="https://docs.google.com/forms/d/e/1FAIpQLSfzOECml2XR6rWViL2FMk-73OZIZPLdsUB4AukcFFuloiEPDQ/formResponse"]').count()==1
         assert page.locator('form button[type="submit"]').is_enabled()
         boxes=[cards.nth(i).bounding_box() for i in range(6)]
         assert all(box and box['width']>165 for box in boxes),(width,boxes)

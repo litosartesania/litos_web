@@ -885,3 +885,9 @@ Rama `work/funerario-fase2-20261018` desde el `main` con PR #55 fusionada. La au
 
 - Bajo el título y antes de los filtros se aclara que los precios son orientativos y pueden variar según la disponibilidad de la piedra y el coste del transporte. El aviso se lee también sin JavaScript. Se mantienen los importes y la sincronización con la hoja.
 - En la rama de revisión pasaron la compilación, las dos comprobaciones del paquete y la revisión de sintaxis de JavaScript. En Chromium y WebKit se comprobó la posición del texto, la ausencia de desbordamiento, las 25 fichas y los filtros de Mesas y Objetos a 320, 390, 820 y 1440 px. La publicación queda pendiente de aprobación.
+
+## 30/12/2026 — Recepción de consultas en Gmail
+
+- La web enviaba a FormSubmit, que falló durante la comprobación. Inicio, Mobiliario y Arte funerario pasan a enviar el nombre, el correo, la categoría y el mensaje por POST al formulario de Google de LITOS. Se requiere aceptar la política de privacidad. Tanto la política como el aviso legal identifican el servicio.
+- La confirmación de Google se abre en una pestaña aparte. El visitante conserva el texto y puede recurrir al correo si el envío falla. La web no afirma que la consulta haya llegado. El aviso por correo de Google Forms permite abrir la respuesta con la cuenta autorizada.
+- La prueba funcional desde la versión local confirmó la entrada de los cuatro campos ficticios y la recepción del aviso. La validación automática emplea un dominio reservado, y la vista portátil desactiva el envío. Se comprobó el paquete local, las siete páginas, las fichas y los precios, y se revisó el envío en Chromium y WebKit con y sin JavaScript. Al modificar las preguntas o el formulario de destino, comprobar los identificadores de los campos, el acceso a las respuestas y la recepción de un aviso de prueba.

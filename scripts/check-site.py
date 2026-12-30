@@ -386,11 +386,13 @@ for page in pages:
   assert all('href="'+expected_current+'"' in tag for tag in current),(page,'active links')
 assert len(set(menu_blocks))==1,'LITOS navigation differs between site pages'
 assert all('Ver modelos' not in htmls[page] and 'nav-contact' not in htmls[page] for page in pages),'obsolete Ver modelos link in public HTML'
+contact_url='https://docs.google.com/forms/d/e/1FAIpQLSfzOECml2XR6rWViL2FMk-73OZIZPLdsUB4AukcFFuloiEPDQ/formResponse'
 parsers={}
 for page,html in htmls.items():
  p=Inspect();p.feed(html);parsers[page]=p
  assert 'extremadura' not in html.lower()
- assert 'docs.google.com/forms' not in html and 'fonts.googleapis.com' not in html
+ assert 'docs.google.com/forms' not in html.replace(f'action="{contact_url}"','')
+ assert 'formsubmit.co' not in html and 'fonts.googleapis.com' not in html
  assert not any(x.startswith(('https:','http:','//')) for x in p.assets)
  for uri in p.hrefs+p.assets:
   if uri.startswith(('mailto:','tel:','https:','http:','//','data:')):continue
@@ -492,18 +494,22 @@ for page in ('index.html','funerario.html','mobiliario.html'):
  assert len(parsers[page].forms)==1,(page,'one contact form expected')
  form=parsers[page].forms[0]
  assert form.get('id')=='contact-form' and 'data-litos-contact' in form,(page,'contact form expected')
- assert form.get('action')=='https://formsubmit.co/litos.artesania@gmail.com' and form.get('method')=='POST',(page,'real email endpoint missing')
+ assert form.get('action')==contact_url and form.get('method')=='POST',(page,'contact endpoint missing')
  assert 'type="submit" disabled' not in htmls[page] and 'inert' not in form,(page,'contact form remains disabled')
- assert 'id="contact-privacy"' in htmls[page],(page,'consent missing')
+ assert form.get('target')=='_blank' and form.get('rel')=='noopener noreferrer'
+ assert 'id="contact-privacy" type="checkbox" required' in htmls[page],(page,'consent missing')
+ for control,key in [('name','279852228'),('email','845205969'),('topic','1039029663'),('message','293461064')]:
+  assert f'id="contact-{control}" name="entry.{key}"' in htmls[page],(page,control)
+ assert 'script.js?v=contacto-google-20261230' in htmls[page]
  assert 'data-litos-public-preview="true"' in htmls[page]
  assert 'public-preview-note' not in htmls[page]
  assert 'solicitar presupuesto' not in htmls[page].lower(),(page,'outdated CTA')
  assert 'class="project-status"' not in htmls[page] and 'class="made-to-measure"' not in htmls[page],(page,'obsolete blocks')
-assert 'FormSubmit' in htmls['privacidad.html'] and 'litos.artesania@gmail.com' in htmls['privacidad.html']
+assert 'Google Forms' in htmls['privacidad.html'] and 'Google Forms' in htmls['aviso-legal.html'] and 'litos.artesania@gmail.com' in htmls['privacidad.html']
 assert 'no procesa pagos' in htmls['aviso-legal.html']
 css=(root/'styles.css').read_text();js=(root/'script.js').read_text()
-assert 'formResponse' not in js and 'fetch(' not in (root/'catalogo-precios.js').read_text() and 'fonts.googleapis.com' not in css and 'new FormData(form)' in js
-assert 'submit.disabled = true' not in js and 'window.location.assign' not in js and 'formsubmit.co/ajax/' in js and 'contact-fallback' in js
+assert 'formResponse' not in js and 'fetch(' not in (root/'catalogo-precios.js').read_text() and 'fonts.googleapis.com' not in css and 'formsubmit.co' not in js
+assert 'submit.disabled = true' not in js and 'window.location.assign' not in js and 'fetch(' not in js and 'form.reset()' not in js and 'contact-fallback' in js
 for link in re.findall(r'url\([\'" ]?([^\)\'" ]+)',css):
  if not link.startswith(('data:','#','https:','http:')):assert (root/link).is_file(),link
 if '--production' in sys.argv:
@@ -513,7 +519,7 @@ if '--production' in sys.argv:
   assert all('data-litos-public-preview="true"' in htmls[page] for page in pages), 'release blocked: legal identity missing and noncommercial preview not declared'
   assert 'actualmente no vende piezas ni acepta encargos' in htmls['aviso-legal.html'], 'release blocked: current noncommercial scope missing'
   assert 'ni genera ingresos directos o indirectos' in htmls['aviso-legal.html'], 'release blocked: economic activity claim unclear'
-  assert all('action="https://formsubmit.co/litos.artesania@gmail.com"' in htmls[page] for page in ('index.html','funerario.html','mobiliario.html')), 'release blocked: contact endpoint missing'
+  assert all(f'action="{contact_url}"' in htmls[page] for page in ('index.html','funerario.html','mobiliario.html')), 'release blocked: contact endpoint missing'
   assert 'window.location.assign' not in js, 'release blocked: unreviewed mail handler'
  assert 'no procesa pagos' in htmls['aviso-legal.html'], 'release blocked: legal payment scope missing'
  assert 'publicidad remunerada' in htmls['aviso-legal.html'].lower(), 'release blocked: economic purpose unclear'
