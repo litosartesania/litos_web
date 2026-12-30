@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 FEED = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQvxUGh6URzZtLXiNBmcTo7DM_ZNonEAY-U6ea7xjlpx6oN0XETiHWIcgWOB4vtbB9D_syTt4bM5l4O/pub?gid=915040405&single=true&output=csv'
 LIVE = 'https://litosartesania.github.io/litos_web/muestras.js'
-SLOT = 'const priceCents = Object.freeze({});'
+PREVIEW = re.compile(r'const priceCents = Object\.freeze\(/\* preview \*/(\{[^\n]*?\})\);')
 LIMIT = 32768
 
 
@@ -69,7 +69,7 @@ def read_url(url):
 
 
 def code(data):
-    return SLOT.replace('{}', data)
+    return 'const priceCents = Object.freeze(' + data + ');'
 
 
 def collect():
@@ -94,13 +94,13 @@ def install(site, prices):
     data = validated(prices)
     script = site / 'muestras.js'
     original = script.read_text(encoding='utf-8')
-    if original.count(SLOT) != 1:
+    if len(PREVIEW.findall(original)) != 1:
         raise ValueError('Build a clean site before applying prices')
     version = hashlib.sha256(data.encode()).hexdigest()[:16]
     for name in ('mobiliario.html', 'grabados.html'):
         path = site / name
         html = path.read_text(encoding='utf-8')
-        marker = 'muestras.js?v=hoja-20261230'
+        marker = 'muestras.js?v=hoja-20261230-fichas'
         if html.count(marker) != 1:
             raise ValueError('Missing price cache key')
         html = html.replace(marker, marker + '-' + version)
@@ -114,7 +114,7 @@ def install(site, prices):
             if count != len(fallback):
                 raise ValueError('Check the static furniture cards')
         path.write_text(html, encoding='utf-8')
-    script.write_text(original.replace(SLOT, code(data)), encoding='utf-8')
+    script.write_text(PREVIEW.sub(code(data), original), encoding='utf-8')
     print('Installed 212 verified prices. Version', version)
 
 

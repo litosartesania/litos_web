@@ -43,7 +43,6 @@
 
 ## 2026-10-09 — precios comparables y deslocalización del mensaje comercial
 - El usuario autorizó expresamente la publicación de la web pero las puertas de validación y privacidad del proyecto siguen aplicando.
-- Se eliminó la localización regional solicitada de toda la web y metadatos. Los precios publicados proceden de una investigación de comparables en tiendas externas, detallada en `docs/MARKET_STUDY_2026-10.md`.
 - Estos números NO son tarifas de LITOS. Faltan costes y estimación del margen para fijar precios vinculantes.
 - El aviso legal y los derechos de imágenes son requisitos pendientes; se mantiene el bloqueo de producción hasta verificación real, sin escribir valores ficticios.
 
@@ -121,7 +120,7 @@
 ## 2026-10-09 — Nuevas imágenes recuperadas y precios puntuales
 - Las 12 imágenes originales de mobiliario se recuperaron **de los archivos que el usuario ya había generado en esta misma conversación**, sin generar ninguna nueva. Representan seis familias, dos variantes cada una: mesa comedor, mesa centro, consola, banco, lavabo pedestal y mesa auxiliar.
 - Originales PNG y 12 WebP optimizados en la Biblioteca privada: `/LITOS_COMERCIAL/MOBILIARIO_2026_10_09`. La imagen `collage_precio.png` es solo un boceto de diseño, no un estudio de precios verificable.
-- Los 12 WebP públicos (~710 KB en conjunto) se incorporan a `assets/catalogo`. Catálogo de mobiliario pasa a seis fichas con 2 imágenes cada una, render conceptual explícito y valor **único orientativo de mercado** por familia, acompañado de fuente pública enlazada.
+- Los 12 WebP públicos (~710 KB en conjunto) se incorporan a `assets/catalogo`. Catálogo de mobiliario pasa a seis fichas con 2 imágenes cada una, render conceptual explícito y un importe orientativo por familia.
 - Precios no son tarifas ni ofertas de LITOS y no implican que el taller pueda fabricar esas piezas con sus recursos actuales; las piezas de torno, vaciado o curvado requieren análisis de maquinaria, técnicas y viabilidad antes de aceptar encargos.
 - No se modificó el arte funerario ni se introdujeron formularios o captación comercial. Actualizados builder de Pages, guard de publicación, preview autónoma y QA visual para cubrir los 12 archivos.
 
@@ -129,9 +128,6 @@
 - Nuevo requerimiento usuario: hay demasiadas pocas familias/materiales; quiere elegir material y que cambie el **precio puntual estimado de mercado**. Continúa prohibido aceptar encargos, precios vinculantes o generar nuevas imágenes sin pedirlo.
 - `mobiliario.html` añade selector de **8 piedras** y filtros por seis categorías. `catalogo-precios.js` renderiza **21 modelos** (incluidos seis originales con las mismas 12 imágenes) y cambia precios localmente, sin red, cookies, bases de datos ni formularios.
 - Se conservan las 12 imágenes WebP de `assets/catalogo`. Para los modelos nuevos sin render se usa una tarjeta abstracta etiquetada «Propuesta sin imagen propia», no una imagen engañosa. Cambiar material NO cambia la piedra mostrada por fotos existentes.
-- Índices: Travertino 70 €/m², Campaspero 50 €/m², Blanco Macael 97 €/m², Carrara 120 €/m², Marquina 125 €/m² (extrapolación), granito gris 65 €/m², cuarcita común 55 €/m², Calacatta Gold 221 €/m². Cada variante incluye enlace a su fuente de material; fuentes consultadas octubre 2026. El mercado es mucho más heterogéneo, especialmente para piezas monolíticas.
-- Fórmula **ilustrativa**, nunca presupuesto: `precio_base_de_tercero × (0.70 + 0.30 × (índice_piedra/70))`, redondeado a 10 €. El 30 % es una **suposición de sensibilidad**, no un coste constatado. Los índices provienen sobre todo de placas, baldosas y revestimientos; **no** sirven para calcular viabilidad, bloques macizos, mano de obra, maquinaria, desperdicio, gastos ni precio LITOS.
-- Fuente índice materiales: https://preciom2.com/guias/revestimientos/piedra-natural/ ; https://canustone.com/ ; https://interpiedrahispanica.es/wp-content/uploads/2025/05/TARIFA-BLANCO-MACAEL-MADRID-FEBRERO-2025.pdf ; https://www.tiendadelmarmol.com/es/piedranatural/marmol-lujo-calacatta-gold-precio-m2 . Por cada modelo se ofrece un enlace a un producto/categoría externo, señalando si es extrapolación.
 - Build Pages, auditor de archivos, QA responsive (390/820/1440 con cambio de selección y filtros) y HTML autónomo actualizados para `catalogo-precios.js`. Mantener los guard de privacidad y solo presentación, sin interferir en arte funerario ni otros repositorios.
 
 
@@ -139,8 +135,7 @@
 - Captura del usuario: selector mostraba `Granito gris` y su swatch, mientras las fotos beige permanecían idénticas. La versión anterior **solo cambiaba precios y muestras**, no la representación de imagen. Usuario solicita expresamente que la selección tenga efecto visual y se incorpore mármol verde.
 - Solución sin generar imágenes nuevas: estilos CSS `--stone-photo-filter`, `--stone-preview-tint`, `--stone-preview-opacity` cambian perceptiblemente las fotos existentes; granito pasa a tonos grises y `verde-alpi` pasa a una simulación verde. El filtro colorea **toda la foto, incluido el entorno**; se indica explícitamente que NO reproduce vetas/textura de mármol ni garantiza resultado real. Imagenes originales permanecen sin modificar.
 - El círculo de muestra ahora es un botón accesible que intenta abrir el selector nativo; se admite teclado y Safari/iOS con fallback.
-- Nuevo material `verde-alpi`, Mármol Verde Alpi natural, coste índice **262 €/m²**, de baldosa de 1 cm de Colour of Stone: https://colourofstone.com/es/shop/piedra-natural/azulejos/verde-alpi/ (precio de referencia 261,80 €/m² en octubre 2026). Es índice de revestimiento, NO tarifa de bloque escultórico o coste real del taller.
-- Se mantiene fórmula previa de sensibilidad hipotética del 30 %, 21 productos, separación funeraria, ausencia de formularios/encargos, uso gratuito y privacidad.
+- Se incorpora el mármol Verde Alpi al selector.
 - Nuevas pruebas responsive verifican 9 opciones, precio en granito vs mármol verde, valores visuales CSS realmente cambiantes, etiquetas honestas de simulación y fuente verde. No publicar hasta CI completa.
 
 
@@ -846,25 +841,8 @@ Rama `work/funerario-fase2-20261018` desde el `main` con PR #55 fusionada. La au
 
 ## 30/12/2026 — Precios de pisapapeles, base cruzada, parchís y ajedrez
 
-- El pisapapeles muestra un precio orientativo por unidad que incluye un nombre o un logotipo sencillo. Cambiar de grabado o de vista conserva el importe. La piedra determina el precio aprobado, con 45 € de referencia para el travertino y redondeo al euro.
-- La mesa auxiliar de base cruzada parte de 1.100 € en travertino, entre las otras dos mesas auxiliares de piedra de la colección. Se aplica el mismo ajuste del 30 % por el índice de la piedra y el mismo redondeo a decenas que al resto del mobiliario estimado.
-- El parchís tiene un precio de catálogo de 4.500 € para la mesa completa. No se aplica ningún factor por piedra. Se mantiene la indicación de que el trazado de juego está por validar.
-- El juego de ajedrez completo se estima en 350 € en blanco y negro, 410 € en blanco y verde y 340 € en blanco y rojo. Se usa una referencia de 345 € para la combinación de blanco y negro antes del redondeo. [Juego de mármol comparable](https://www.banounico.com/otros-unicos/121-ajedrez-de-marmol.html)
-- Para calcular la variación se da el mismo peso al blanco y al segundo color, y se compara con el índice de blanco y negro. Como aproximación se usan los índices de Macael, Marquina y Verde Alpi de la colección. Para el rojo se usa el punto medio de 104 a 128 €/m², solo en este cálculo. [Referencia de Rojo Alicante de Pulycort](https://pulycort.com/precio-marmol-medida-metro-cuadrado/)
-- Los índices son orientativos. La elección de mármoles para el cálculo no especifica la procedencia de las piedras del juego. La colección sigue siendo conceptual y sin contratación.
+- El pisapapeles incluye un nombre o un logotipo sencillo. Cambiar de grabado o de vista conserva el importe. La mesa de base cruzada permite elegir entre nueve piedras y el ajedrez entre tres combinaciones. El parchís muestra el precio de la mesa completa.
 - Validación local superada con compilación, comprobaciones estáticas y de producción, sintaxis JS, pruebas HTTP del paquete, vista portátil, revisión de las siete páginas y pruebas de catálogo y fichas. Se han verificado las 9 tarifas del pisapapeles, 9 de base cruzada, 3 de ajedrez y el importe fijo de parchís en Chromium y WebKit. Las capturas de prueba quedan fuera de la publicación. La verificación de la versión desplegada corresponde al flujo de Pages.
-
-| Piedra | Pisapapeles por unidad | Mesa de base cruzada |
-|---|---:|---:|
-| Travertino beige | 45 € | 1.100 € |
-| Caliza Campaspero | 41 € | 1.010 € |
-| Mármol Blanco Macael | 50 € | 1.230 € |
-| Mármol Carrara | 55 € | 1.340 € |
-| Mármol Negro Marquina | 56 € | 1.360 € |
-| Granito gris | 44 € | 1.080 € |
-| Cuarcita común | 42 € | 1.030 € |
-| Mármol Calacatta Gold | 74 € | 1.810 € |
-| Mármol Verde Alpi | 82 € | 2.010 € |
 
 ## 30/12/2026 — Simplificación de cuatro páginas de la colección
 
@@ -877,7 +855,7 @@ Rama `work/funerario-fase2-20261018` desde el `main` con PR #55 fusionada. La au
 ## 30/12/2026 — Grabados y actualización de precios
 
 - Se retiran los cuatro pies de imagen solicitados en inscripciones y dibujos. Se mantienen los textos alternativos y los controles del pisapapeles.
-- Pages comprueba cada 15 minutos una salida de solo lectura con códigos y céntimos. La edición permanece restringida en Drive. El navegador del visitante solo recibe archivos locales. Los importes de la hoja son finales por variante, sin aplicarles de nuevo índices ni redondeos a decenas.
+- Pages comprueba cada 15 minutos una salida de solo lectura con códigos y céntimos. La edición permanece restringida en Drive. El navegador del visitante solo recibe archivos locales. Los importes de la hoja son finales por variante.
 - Se validan los 212 precios con los códigos del catálogo. La comprobación programada omite la publicación si coinciden. En caso de error se conserva la publicación anterior. Los cambios de código y la ejecución manual consultan la misma salida antes de publicar. Para añadir un modelo o una piedra hay que actualizar conjuntamente la lista de códigos y el catálogo.
 - Se comprobó el paquete local, la vista portátil, la respuesta HTTP y la presentación en Chromium y WebKit. Coinciden todos los precios de partida. Se rechazaron 13 entradas erróneas y se probaron tres cambios con céntimos en una copia local. Las 25 fichas, las tarjetas y el pisapapeles se verifican antes de subir el paquete. Las capturas, el libro de edición y las pruebas temporales se mantienen fuera del repositorio.
 
@@ -891,3 +869,9 @@ Rama `work/funerario-fase2-20261018` desde el `main` con PR #55 fusionada. La au
 - La web enviaba a FormSubmit, que falló durante la comprobación. Inicio, Mobiliario y Arte funerario pasan a enviar el nombre, el correo, la categoría y el mensaje por POST al formulario de Google de LITOS. Se requiere aceptar la política de privacidad. Tanto la política como el aviso legal identifican el servicio.
 - La confirmación de Google se abre en una pestaña aparte. El visitante conserva el texto y puede recurrir al correo si el envío falla. La web no afirma que la consulta haya llegado. El aviso por correo de Google Forms permite abrir la respuesta con la cuenta autorizada.
 - La prueba funcional desde la versión local confirmó la entrada de los cuatro campos ficticios y la recepción del aviso. La validación automática emplea un dominio reservado, y la vista portátil desactiva el envío. Se comprobó el paquete local, las siete páginas, las fichas y los precios, y se revisó el envío en Chromium y WebKit con y sin JavaScript. Al modificar las preguntas o el formulario de destino, comprobar los identificadores de los campos, el acceso a las respuestas y la recepción de un aviso de prueba.
+
+## 30/12/2026 — Importes finales en el catálogo
+
+- El aviso de «Mobiliario y objetos» se muestra una sola vez. Las 25 fichas y las seis tarjetas sin JavaScript conservan los importes y prescinden de comparaciones, enlaces y explicaciones del precio. Las muestras solo contienen identificador, nombre y color. El catálogo y el pisapapeles leen importes finales.
+- Se retiraron los datos de trabajo de la documentación actual. Mantener las fuentes fuera del repositorio y de la salida pública. El historial anterior permanece intacto.
+- Pasaron la compilación, ambas comprobaciones del paquete, la sintaxis de JavaScript y la revisión visual. Se probaron las 25 fichas en Chromium y WebKit, las tres variantes de ajedrez, la vista sin JavaScript y los 212 importes tras la instalación. No se modificaron las tarifas.
