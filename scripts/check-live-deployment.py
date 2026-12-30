@@ -53,15 +53,18 @@ FILES = {
         'action="https://formsubmit.co/litos.artesania@gmail.com"',
     ),
     "mobiliario.html": (
-        "id=\"material-picker\"",
-        "styles.css?v=contacto-fallback-20261208",
-        "catalogo-precios.js?v=base-cruzada-9-renders-v3-20261208",
+        "muestras.js?v=20261230",
+        "styles.css?v=muestras-20261230",
+        "catalogo-precios.js?v=muestras-20261230",
         "Colección conceptual · 25 productos · 9 piedras · 21 planos",
         'class="catalog-workspace"',
         'action="https://formsubmit.co/litos.artesania@gmail.com"',
     ),
     "grabados.html": (
         "Inscripciones en piedra",
+        "Pisapapeles de piedra", "Nombre Apellido Apellido", "10 × 10 × 2 cm",
+        "muestras.js?v=20261230", "pisapapeles.js?v=20261230",
+        "pisapapeles-verde-carrara.webp",
         "Mural «Si…»",
         "Placa «Si…»",
         "Paisaje grabado en piedra",
@@ -85,11 +88,13 @@ FILES = {
         ".material-preview",
         ".concept-availability",
         "object-fit:contain",
-        ".catalog-workspace>.material-planner",
-        "grid-template-columns:clamp(255px,23vw,310px)",
+        ".stone-samples", ".stone-tile", ".paper-layout",
         "filter:none",
     ),
+    "muestras.js": ("radiogroup", "aria-checked", "assets/catalogo/muestras/"),
+    "pisapapeles.js": ("Nombre Apellido Apellido", "markStone", "URL.revokeObjectURL"),
     "catalogo-precios.js": (
+        "const selections = new Map(",
         "const approvedVariants=Object.freeze(",
         "const stoneMetalVariants=Object.freeze(",
         "mesa-auxiliar-piedra-metal__macael.webp",
@@ -115,7 +120,7 @@ FORBIDDEN = {
     "funerario.html": ('href="mailto:', "public-preview-note"),
     "grabados.html": ('mailto:', 'href="tel:', "public-preview-note", "data-litos-contact-preview",),
     "teselas.html": ('mailto:', 'href="tel:', "public-preview-note", "data-litos-contact-preview",),
-    "mobiliario.html": ("public-preview-note", "simulación digital de tonalidad", 'href="mailto:', "Imagen conceptual · Línea en estudio, no portfolio ejecutado.", "Explora 21 conceptos en una galería", "Imágenes conceptuales, no portfolio ejecutado"),
+    "mobiliario.html": ("material-picker", "material-planner", "public-preview-note", "simulación digital de tonalidad", 'href="mailto:', "Imagen conceptual · Línea en estudio, no portfolio ejecutado.", "Explora 21 conceptos en una galería", "Imágenes conceptuales, no portfolio ejecutado"),
     "script.js": ("window.location.assign",),
     "styles.css": ("--stone-photo-filter", "--stone-preview-tint",
                    ".catalog-mobiliario .material-heading > p{visibility:hidden}"),
@@ -152,11 +157,12 @@ def check(attempt):
                 expected_count=0 if item["path"].startswith("assets/catalogo/variantes/consola-esc__") else 1
                 if content.count(item["path"]) != expected_count:
                     raise AssertionError(f"{file}: missing/duplicated PNG map: {item['path']}")
-    for name in ("index.html", "funerario.html", "mobiliario.html", "grabados.html", "teselas.html", "aviso-legal.html", "privacidad.html", "styles.css", "script.js", "catalogo-precios.js", "funerario-recursos.js", "funerario-compositor.js", "funerario-exportar.js", "funerario-personalizador.js"):
+    for name in ("index.html", "funerario.html", "mobiliario.html", "grabados.html", "teselas.html", "aviso-legal.html", "privacidad.html", "styles.css", "script.js", "catalogo-precios.js", "muestras.js", "pisapapeles.js", "funerario-recursos.js", "funerario-compositor.js", "funerario-exportar.js", "funerario-personalizador.js"):
         expected = (ROOT / name).read_bytes()
         actual = read_live(name, attempt)
         assert hashlib.sha256(actual).digest() == hashlib.sha256(expected).digest(), ("release file mismatch", name)
     for name,size,digest in (
+      ("pisapapeles-verde-carrara",299462,"eac0b9ea61f04e0acc6d741421eb5b509dd8aeb5c9617c1e648b3c71d64a98b9"),
       ("si-mural-jardin",460550,"87b5e291c68c5e035b53cdc78874709db7bbd358c2113f540ec1e67836c15d9a"),
       ("si-placa-a3",378416,"c0028d4d2a8dfbe911bf30f91bcb14932020378b836e80787f2a579ee3fca7a9"),
       ("paisaje-grabado",419776,"b2d9da7322f0ab8f766e2614c3f6d0f51c9605534d73c106cb7d3e929e0c24b9"),
@@ -165,6 +171,9 @@ def check(attempt):
         asset="assets/grabados/"+name+".webp"
         data=read_live(asset,attempt)
         assert len(data)==size and hashlib.sha256(data).hexdigest()==digest,(asset,"published photo mismatch")
+    for stone in sorted(STONE_METAL_IDS):
+        rel="assets/catalogo/muestras/"+stone+".webp"
+        assert read_live(rel,attempt)==(ROOT/rel).read_bytes(),("stone sample changed",stone)
     assert b'engraving-hero' not in read_live("grabados.html",attempt), "removed hero block reappeared"
     # Verify the five exact crops of the approved visual, without published staging files.
     for name,size,digest in (

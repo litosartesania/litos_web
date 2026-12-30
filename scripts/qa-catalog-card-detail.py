@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assert editorial five-column catalog and keyboard-accessible product modal, offline."""
+"""Assert individual material choices and keyboard-accessible product modal, offline."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json
@@ -21,58 +21,60 @@ with sync_playwright() as pw:
         cards=page.locator('.piece-card:visible')
         assert cards.count()==25,(width,cards.count())
         assert page.locator('.category-filter-bar button').count()==7
-        assert page.locator('#material-picker option').count()==10
-        assert page.locator('#detail-material-picker option').count()==10
+        assert page.locator('.piece-grid .material-preview + .stone-samples').count()==23
+        assert page.locator('.piece-grid .stone-sample').count()==23*9
+        dialog=page.locator('#product-dialog')
+        def chosen():
+            return dialog.locator('.stone-sample[aria-checked="true"]').get_attribute('data-stone')
+        def choose(stone):
+            if stone=='plano-tecnico':
+                dialog.locator('[data-piece-view="plano-tecnico"]').click()
+                assert dialog.locator('[data-piece-view="plano-tecnico"][aria-pressed="true"]').count()==1
+                return
+            dialog.locator(f'.stone-sample[data-stone="{stone}"]').click()
+            product=dialog.locator('.detail-stage').get_attribute('data-product')
+            card=page.locator(f'.piece-grid [data-product="{product}"]')
+            assert chosen()==stone and card.locator('[aria-checked="true"]').get_attribute('data-stone')==stone
+            assert card.locator('.piece-amount').inner_text()==dialog.locator('#detail-price').inner_text()
         assert page.locator('.product-open').count()==25
         assert page.locator('form[data-litos-contact][action="https://formsubmit.co/litos.artesania@gmail.com"]').count()==1
         assert page.locator('form button[type="submit"]').is_enabled()
         boxes=[cards.nth(i).bounding_box() for i in range(6)]
         assert all(box and box['width']>165 for box in boxes),(width,boxes)
         close=lambda a,b: abs(a-b)<4
-        if width>=1200:
-            assert all(close(boxes[0]['y'],boxes[i]['y']) for i in range(1,5)),(width,'not five across',boxes)
-            assert boxes[5]['y']>boxes[0]['y']+150,(width,'sixth must start second row',boxes)
-        elif width>=1100:
-            assert all(close(boxes[0]['y'],boxes[i]['y']) for i in range(1,3)),(width,'not three across',boxes)
-            assert boxes[3]['y']>boxes[0]['y']+150,(width,'fourth must start second row',boxes)
-        elif width>=700:
-            assert close(boxes[0]['y'],boxes[1]['y']) and boxes[2]['y']>boxes[0]['y']+150,(width,'not two across',boxes)
-        else:
-            assert boxes[1]['y']>boxes[0]['y']+150,(width,'not single-column on mobile',boxes)
-        sidebar=page.locator('.material-planner').bounding_box()
-        if width>=1100:
-            assert sidebar['x']+sidebar['width']+8<boxes[0]['x'],(width,'sidebar not at left',sidebar,boxes[0])
-        else:
-            assert sidebar['y']+sidebar['height']<=boxes[0]['y']+2,(width,'sidebar not above cards')
-
-        # Opening a product also opens the material selector ABOVE its enlarged image.
-        trigger=page.locator('[data-product="mesa-centro-mon"] .product-open')
+        columns=5 if width>=1640 else 4 if width>1230 else 3 if width>920 else 2 if width>620 else 1
+        assert all(close(boxes[0]['y'],boxes[i]['y']) for i in range(1,columns)),(width,boxes)
+        assert boxes[columns]['y']>boxes[0]['y']+150,(width,boxes)
+        # A change made with the keyboard applies only to the focused product.
+        card=page.locator('#mesa-centro-mon')
+        other=page.locator('#mesa-comedor-red')
+        before=other.inner_html()
+        card.locator('.stone-sample[aria-checked="true"]').press('Home')
+        assert card.locator('[data-stone="travertino"]').get_attribute('aria-checked')=='true'
+        assert other.inner_html()==before and not dialog.is_visible()
+        trigger=card.locator('.product-open')
         trigger.click()
-        dialog=page.locator('#product-dialog')
         assert dialog.is_visible(),width
         assert dialog.get_attribute('aria-labelledby')=='detail-product-title'
         assert page.locator('#detail-product-title').inner_text()=='Mesa de centro monolítica'
-        assert page.locator('#detail-material-picker').input_value()=='travertino'
-        sel=page.locator('#detail-material-picker').bounding_box()
+        assert chosen()=='travertino'
+        assert dialog.locator('.detail-material-row .stone-sample:visible').count()==9
         img=page.locator('.detail-stage .material-variant-figure img')
         assert img.count()==1
-        imagebox=img.bounding_box()
-        assert sel['y']<imagebox['y'],(width,'material picker must be above image',sel,imagebox)
         assert img.get_attribute('src')=='assets/catalogo/variantes/mesa-centro-mon__travertino.png'
         img.evaluate('(im)=>{im.loading="eager"}')
         img.evaluate('(im)=>im.decode()')
         assert img.evaluate('(im)=>im.naturalWidth===1122&&im.naturalHeight===1402')
         prev_price=page.locator('#detail-price').inner_text()
-        page.locator('#detail-material-picker').select_option('marquina')
-        assert page.locator('#material-picker').input_value()=='marquina',(width,'main selector not synced')
+        choose('marquina')
+        assert other.inner_html()==before
         assert img.get_attribute('src')=='assets/catalogo/variantes/mesa-centro-mon__marquina.png'
         img.evaluate('(im)=>im.decode()')
         assert page.locator('#detail-price').inner_text()!=prev_price
         assert page.locator('#detail-source').get_attribute('rel')=='noopener noreferrer'
-        # A drawing is one per product. Both selectors synchronize; no false dimensions.
+        # A drawing is one per product. The grid keeps the selected stone.
         last_price=page.locator('#detail-price').inner_text()
-        page.locator('#detail-material-picker').select_option('plano-tecnico')
-        assert page.locator('#material-picker').input_value()=='plano-tecnico'
+        choose('plano-tecnico')
         drawing=page.locator('.detail-stage .technical-drawing-figure img')
         assert drawing.count()==1
         assert drawing.get_attribute('src')=='assets/catalogo/planos/mesa-centro-mon.png'
@@ -80,13 +82,12 @@ with sync_playwright() as pw:
         drawing.evaluate('(im)=>im.decode()')
         assert drawing.evaluate('(im)=>im.naturalWidth===1600&&im.naturalHeight===1200')
         assert drawing.evaluate('(im)=>getComputedStyle(im).objectFit')=='contain'
-        assert page.locator('.piece-grid .technical-drawing-figure img').count()==21
-        assert page.locator('.piece-grid .technical-placeholder').count()==4
+        assert page.locator('.piece-grid .technical-drawing-figure img').count()==0
+        assert page.locator('.piece-grid .technical-placeholder').count()==0
         assert page.locator('#detail-price').inner_text()==last_price
         assert 'Negro Marquina' in page.locator('#detail-stone').inner_text()
         if width in (390,1440):page.screenshot(path=str(out/f'plano-mon-detalle-{width}.png'),animations='disabled')
-        page.locator('#detail-material-picker').select_option('marquina')
-        assert page.locator('#material-picker').input_value()=='marquina'
+        choose('marquina')
         assert img.get_attribute('src')=='assets/catalogo/variantes/mesa-centro-mon__marquina.png'
         assert page.locator('.detail-stage .technical-placeholder').count()==0
         if width in (390,1440):
@@ -99,31 +100,28 @@ with sync_playwright() as pw:
         page.locator('[data-product="mesa-aux-bal"] .product-open').click()
         assert dialog.is_visible()
         assert page.locator('#detail-product-title').inner_text()=='Mesa auxiliar con baldas'
-        assert page.locator('#detail-material-picker').input_value()=='marquina'
+        assert chosen()=='travertino'
         for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
-            page.locator('#detail-material-picker').select_option(stone)
-            assert page.locator('#material-picker').input_value()==stone
+            choose(stone)
             image=page.locator('.detail-stage .material-variant-figure img')
             assert image.count()==1
             assert image.get_attribute('src')=='assets/catalogo/revisiones/20261014/mesa-aux-bal-8-seleccion/mesa-aux-bal__'+stone+'.png'
             image.evaluate('(e)=>e.decode()')
             assert image.evaluate('(e)=>e.naturalWidth===1122&&e.naturalHeight===1402')
-        page.locator('#detail-material-picker').select_option('travertino')
-        assert page.locator('#material-picker').input_value()=='travertino'
+        choose('travertino')
         natural=page.locator('.detail-stage .material-variant-figure img')
         assert natural.get_attribute('src')=='assets/catalogo/revisiones/20261013/travertino-seleccion/mesa-aux-bal__travertino.png'
         natural.evaluate('(e)=>e.decode()')
-        page.locator('#detail-material-picker').select_option('plano-tecnico')
+        choose('plano-tecnico')
         assert page.locator('.detail-stage .technical-drawing-figure img').get_attribute('src')=='assets/catalogo/revisiones/20261013/planos-12-seleccion/mesa-aux-bal.png'
-        page.locator('#detail-material-picker').select_option('marquina')
+        choose('marquina')
         page.locator('.detail-close').click()
         assert not dialog.is_visible()
 
         # New batch: Consola recta mapped directly in the modal.
         page.locator('[data-product="consola-rect"] .product-open').click()
         assert dialog.is_visible()
-        page.locator('#detail-material-picker').select_option('marquina')
-        assert page.locator('#material-picker').input_value()=='marquina'
+        choose('marquina')
         rect=page.locator('.detail-stage .material-variant-figure img')
         assert rect.get_attribute('src')=='assets/catalogo/revisiones/20261015/lote-80-originales/consola-rect__marquina.png'
         rect.evaluate('(e)=>e.decode()')
@@ -134,35 +132,33 @@ with sync_playwright() as pw:
         page.locator('[data-product="bandeja"] .product-open').click()
         assert dialog.is_visible()
         for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
-            page.locator('#detail-material-picker').select_option(stone)
-            assert page.locator('#material-picker').input_value()==stone
+            choose(stone)
             im=page.locator('.detail-stage .material-variant-figure img')
             assert im.count()==1 and im.get_attribute('src')=='assets/catalogo/revisiones/20261015/bandeja-8-candidatas/bandeja__'+stone+'.png'
             im.evaluate('(e)=>e.decode()')
             dims=(1086,1448) if stone=='granito' else (1122,1402)
             assert im.evaluate('(e)=>[e.naturalWidth,e.naturalHeight]')==list(dims)
-        page.locator('#detail-material-picker').select_option('plano-tecnico')
+        choose('plano-tecnico')
         assert page.locator('.detail-stage .technical-drawing-figure img').count()==1
         page.locator('.detail-close').click()
 
         # Macetero mineral: selected travertine and eight original stone-specific images.
         page.locator('[data-product="macetero"] .product-open').click()
         assert dialog.is_visible()
-        page.locator('#detail-material-picker').select_option('travertino')
+        choose('travertino')
         image=page.locator('.detail-stage .material-variant-figure img')
         assert image.get_attribute('src')=='assets/catalogo/revisiones/20261013/travertino-extra-seleccion/macetero__travertino.png'
         image.evaluate('(el)=>{el.loading="eager"}')
         image.evaluate('(el)=>el.decode()')
         assert image.evaluate('(el)=>el.naturalWidth===1086&&el.naturalHeight===1448')
         for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
-            page.locator('#detail-material-picker').select_option(stone)
-            assert page.locator('#material-picker').input_value()==stone
+            choose(stone)
             image=page.locator('.detail-stage .material-variant-figure img')
             assert image.count()==1 and image.get_attribute('src')=='assets/catalogo/revisiones/20261015/macetero-8-candidatas/macetero__'+stone+'.png'
             assert image.get_attribute('width')=='1024' and image.get_attribute('height')=='1536'
             image.evaluate('(el)=>el.decode()')
             assert image.evaluate('(el)=>el.naturalWidth===1024&&el.naturalHeight===1536')
-        page.locator('#detail-material-picker').select_option('plano-tecnico')
+        choose('plano-tecnico')
         assert page.locator('.detail-stage .technical-drawing-figure img').get_attribute('src')=='assets/catalogo/revisiones/20261013/planos-12-seleccion/macetero.png'
         page.locator('.detail-close').click()
 
@@ -171,13 +167,12 @@ with sync_playwright() as pw:
         assert dialog.is_visible()
         assert page.locator('#detail-product-title').inner_text()=='Mesa auxiliar pedestal'
         for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
-            page.locator('#detail-material-picker').select_option(stone)
-            assert page.locator('#material-picker').input_value()==stone
+            choose(stone)
             im=page.locator('.detail-stage .material-variant-figure img')
             assert im.count()==1 and im.get_attribute('src')=='assets/catalogo/revisiones/20261013/mesa-aux-ped-8-seleccion/mesa-aux-ped__'+stone+'.png'
             im.evaluate('(e)=>e.decode()')
             assert im.evaluate('(e)=>e.naturalWidth===1122&&e.naturalHeight===1402')
-        page.locator('#detail-material-picker').select_option('plano-tecnico')
+        choose('plano-tecnico')
         assert page.locator('.detail-stage .technical-drawing-figure img').get_attribute('src')=='assets/catalogo/planos/mesa-aux-ped.png'
         page.locator('.detail-close').click()
         assert not dialog.is_visible()
@@ -186,16 +181,14 @@ with sync_playwright() as pw:
         page.locator('[data-product="consola-esc"] .product-open').click()
         assert dialog.is_visible()
         assert page.locator('#detail-product-title').inner_text()=='Consola escultórica'
-        page.locator('#detail-material-picker').select_option('caliza')
-        assert page.locator('#material-picker').input_value()=='caliza'
+        choose('caliza')
         revised_console=page.locator('.detail-stage .material-variant-figure img')
         assert revised_console.get_attribute('src')=='assets/catalogo/revisiones/20261013/variantes/consola-esc__caliza.png'
         revised_console.evaluate('(e)=>{e.loading="eager"}')
         revised_console.evaluate('(e)=>e.decode()')
         assert revised_console.evaluate('(e)=>e.naturalWidth===1122&&e.naturalHeight===1402')
         before_technical=page.locator('#detail-price').inner_text()
-        page.locator('#detail-material-picker').select_option('plano-tecnico')
-        assert page.locator('#material-picker').input_value()=='plano-tecnico'
+        choose('plano-tecnico')
         revised_plan=page.locator('.detail-stage .technical-drawing-figure img')
         assert revised_plan.get_attribute('src')=='assets/catalogo/revisiones/20261013/planos/consola-esc.png'
         revised_plan.evaluate('(e)=>{e.loading="eager"}')
@@ -207,7 +200,7 @@ with sync_playwright() as pw:
         # Additional new drawing: planter in synchronized product detail.
         page.locator('[data-product="macetero"] .product-open').click()
         assert dialog.is_visible()
-        page.locator('#detail-material-picker').select_option('plano-tecnico')
+        choose('plano-tecnico')
         sheet=page.locator('.detail-stage .technical-drawing-figure img')
         assert sheet.count()==1 and sheet.get_attribute('src')=='assets/catalogo/revisiones/20261013/planos-12-seleccion/macetero.png'
         sheet.evaluate('(im)=>{im.loading="eager"}')
@@ -221,15 +214,13 @@ with sync_playwright() as pw:
         assert page.locator('.piece-card:visible').count()==25
         # Product 22: nine material-specific concepts synchronized in grid and detail.
         if width in (390,1440):
-            page.locator('#material-picker').select_option('travertino')
             cross=page.locator('.piece-grid [data-product="mesa-auxiliar-base-cruzada"]')
             assert cross.count()==1
             cross.locator('.product-open').click()
             assert dialog.is_visible()
             assert page.locator('#detail-product-title').inner_text()=='Mesa auxiliar de piedra con base cruzada'
             for stone in ('travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
-                page.locator('#detail-material-picker').select_option(stone)
-                assert page.locator('#material-picker').input_value()==stone
+                choose(stone)
                 image_path='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.webp'
                 dimensions=[1254,1254]
                 for image in (cross.locator('.cross-base-figure img'),page.locator('.detail-stage .cross-base-figure img')):
@@ -238,11 +229,10 @@ with sync_playwright() as pw:
                     image.evaluate('(im)=>im.decode()')
                     assert image.evaluate('(im)=>[im.naturalWidth,im.naturalHeight]')==dimensions
                     assert image.evaluate('(im)=>getComputedStyle(im).filter')=='none'
-            page.locator('#detail-material-picker').select_option('plano-tecnico')
+            choose('plano-tecnico')
             assert page.locator('.detail-stage .technical-placeholder').count()==1
             page.locator('.detail-close').click()
             assert not dialog.is_visible()
-            page.locator('#material-picker').select_option('travertino')
         # New product: exercise all nine photos, honest pricing and keyboard behavior on mobile and desktop.
         if width in (390,1440):
             card=page.locator('.piece-grid [data-product="mesa-auxiliar-piedra-metal"]')
@@ -256,8 +246,7 @@ with sync_playwright() as pw:
             assert page.locator('#detail-source').is_hidden() and page.locator('#detail-source').get_attribute('href') is None
             assert 'Orientación inicial' in page.locator('#detail-comparable').inner_text()
             for stone in ('travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
-                page.locator('#detail-material-picker').select_option(stone)
-                assert page.locator('#material-picker').input_value()==stone
+                choose(stone)
                 expected=stone_metal_photos[stone]
                 images=[page.locator('.detail-stage .special-concept-figure img'),card.locator('.special-concept-figure img')]
                 page.wait_for_function(
@@ -276,12 +265,12 @@ with sync_playwright() as pw:
                 assert ' '.join(page.locator('#detail-price').inner_text().split())=='Desde 395 €'
                 assert ' '.join(card.locator('.piece-amount').inner_text().split())=='Desde 395 €'
                 assert page.locator('#detail-source').is_hidden() and page.locator('#detail-source').get_attribute('href') is None
-            page.locator('#detail-material-picker').select_option('plano-tecnico')
+            choose('plano-tecnico')
             assert page.locator('.detail-stage .technical-placeholder').count()==1
-            assert page.locator('.piece-grid .technical-placeholder').count()==4
-            assert page.locator('.piece-grid .technical-drawing-figure img').count()==21
+            assert page.locator('.piece-grid .technical-placeholder').count()==0
+            assert page.locator('.piece-grid .technical-drawing-figure img').count()==0
             assert ' '.join(page.locator('#detail-price').inner_text().split())=='Desde 395 €'
-            page.locator('#detail-material-picker').select_option('macael')
+            choose('macael')
             assert page.locator('.detail-stage .technical-placeholder').count()==0
             page.screenshot(path=str(out/f'mesa-piedra-metal-detalle-{width}.png'),animations='disabled')
             page.keyboard.press('Escape')
@@ -291,8 +280,8 @@ with sync_playwright() as pw:
             page.goto('about:blank')
             page.goto(url+'#mesa-auxiliar-piedra-metal',wait_until='domcontentloaded')
             assert dialog.is_visible() and page.locator('#detail-product-title').inner_text()=='Mesa auxiliar de piedra y metal'
-            assert page.locator('#detail-material-picker').input_value()=='macael'
-            assert page.locator('#material-picker').input_value()=='macael'
+            assert chosen()=='macael'
+            assert page.locator('#mesa-auxiliar-piedra-metal [data-stone="macael"]').get_attribute('aria-checked')=='true'
             assert ' '.join(page.locator('#detail-price').inner_text().split())=='Desde 395 €'
             page.locator('.detail-close').click()
             assert not dialog.is_visible()
@@ -301,7 +290,7 @@ with sync_playwright() as pw:
         if width in (390,820,1440,1600):
             page.locator('#catalogo').scroll_into_view_if_needed()
             page.screenshot(path=str(out/f'catalogo-grid-{width}.png'),animations='disabled')
-        print('PASS',width,'gallery columns, left filters, 25 cards, synced modal, ESC, image fallback, filters')
+        print('PASS',width,'gallery columns, independent materials, 25 cards, synced modal, ESC, image fallback, filters')
         page.close()
     browser.close()
 

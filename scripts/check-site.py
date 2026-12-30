@@ -23,7 +23,7 @@ class Inspect(HTMLParser):
   if tag=='form':self.forms.append(a)
   if tag=='article' and 'catalog-card' in a.get('class','').split():self.cards+=1
   if tag=='p' and 'catalog-price' in a.get('class','').split():self.prices+=1
-expected=set(pages+['styles.css','script.js','funerario-personalizador.js','catalogo-precios.js']+[f'assets/{x}' for x in ['favicon.svg','hero-workshop.webp','workshop-strip.webp','limestone-texture.webp','concept-mesa.webp','concept-lavabo.webp','concept-objetos.webp']])
+expected=set(pages+['styles.css','script.js','funerario-personalizador.js','catalogo-precios.js','muestras.js','pisapapeles.js']+[f'assets/{x}' for x in ['favicon.svg','hero-workshop.webp','workshop-strip.webp','limestone-texture.webp','concept-mesa.webp','concept-lavabo.webp','concept-objetos.webp']])
 expected.update('assets/catalogo/litos-'+x+'.webp' for x in ["banco-01","banco-02","consola-01","consola-02","lavabo-01","lavabo-02","mesa-auxiliar-01","mesa-auxiliar-02","mesa-centro-01","mesa-centro-02","mesa-comedor-01","mesa-comedor-02"])
 hq_images={'assets/catalogo/conceptos/20261108/'+name for name in ('mesa-auxiliar-base-cruzada.png','mesa-parchis-taracea-piedra.png','ajedrez-blanco-negro.webp','ajedrez-blanco-verde.webp','ajedrez-blanco-rojo.webp')}
 expected.update(hq_images)
@@ -82,8 +82,12 @@ for item in cross_base_images:
 cross_base_bytes=sum(i['size_bytes'] for i in cross_base_images)
 expected.update(cross_base_paths)
 
-engraving_paths={'assets/grabados/'+name+'.webp' for name in ('si-mural-jardin','si-placa-a3','paisaje-grabado','velero-grabado')}
+engraving_paths={'assets/grabados/'+name+'.webp' for name in ('si-mural-jardin','si-placa-a3','paisaje-grabado','velero-grabado','pisapapeles-verde-carrara')}
 expected.update(engraving_paths)
+sample_paths={'assets/catalogo/muestras/'+stone+'.webp' for stone in stone_metal_ids}
+expected.update(sample_paths)
+assert all(webp_dimensions((root/p).read_bytes())==(260,260) for p in sample_paths)
+assert sum((root/p).stat().st_size for p in sample_paths)<200_000
 tessera_paths={'assets/teselas/'+name+'.webp' for name in ('hero-velero','motivos-geometricos','paisajes','elementos-naturales','inspiracion-clasica','mosaico-piscina-peces-circular')}
 expected.update(tessera_paths)
 # Approved original generated-photo concepts; reject low-res thumbnails.
@@ -91,6 +95,7 @@ for filename,byte_count,sha256 in (
  ('si-mural-jardin.webp',460550,'87b5e291c68c5e035b53cdc78874709db7bbd358c2113f540ec1e67836c15d9a'),
  ('si-placa-a3.webp',378416,'c0028d4d2a8dfbe911bf30f91bcb14932020378b836e80787f2a579ee3fca7a9'),
  ('paisaje-grabado.webp',419776,'b2d9da7322f0ab8f766e2614c3f6d0f51c9605534d73c106cb7d3e929e0c24b9'),
+ ('pisapapeles-verde-carrara.webp',299462,'eac0b9ea61f04e0acc6d741421eb5b509dd8aeb5c9617c1e648b3c71d64a98b9'),
  ('velero-grabado.webp',333050,'f6984692c5c6a0ffe13aed8192ff323bd6b34e7d08225c57928189633e11c850'),
 ):
  blob=(root/'assets/grabados'/filename).read_bytes()
@@ -433,21 +438,31 @@ assert 'funerario-personalizador.js' in htmls['funerario.html']
 assert all('id="memorial-gallery-'+group+'"' in htmls['funerario.html'] for group in ('cruces','religiosas','flores','secondary','marcos','separadores')), 'motif galleries missing'
 assert 'id="memorial-gallery-category"' not in htmls['funerario.html'], 'obsolete duplicate tab/gallery remains'
 assert not any(token in (root/'funerario-personalizador.js').read_text(encoding='utf8') for token in ('fetch(', 'localStorage', 'sessionStorage', 'XMLHttpRequest', 'sendBeacon', 'innerHTML', 'document.cookie'))
-assert 'id="precios"' not in htmls['mobiliario.html'] and 'id="material-picker"' in htmls['mobiliario.html']
-picker=re.search(r'<select id="material-picker"[^>]*>(.*?)</select>',htmls['mobiliario.html'],re.S)
-assert picker and picker.group(1).count('<option value=')==10 and picker.group(1).count('value="plano-tecnico"')==1
-assert htmls['mobiliario.html'].count('class="catalog-workspace"')==1, 'sidebar layout missing'
-assert 'id="material-color"' in htmls['mobiliario.html'] and 'value="verde-alpi"' in htmls['mobiliario.html']
+assert 'id="precios"' not in htmls['mobiliario.html']
+assert htmls['mobiliario.html'].count('class="catalog-workspace"')==1
+assert 'material-picker' not in htmls['mobiliario.html']+js
+assert 'material-planner' not in htmls['mobiliario.html']
+assert 'id="catalog-count"' in htmls['mobiliario.html']
+for page in ('mobiliario.html','grabados.html'):
+ assert 'muestras.js?v=20261230' in htmls[page] and 'styles.css?v=muestras-20261230' in htmls[page]
+samples=(root/'muestras.js').read_text(encoding='utf-8')
+stones=json.loads(re.search(r'const materials = (\[.*?\n  \]);',samples,re.S).group(1))
+assert len(stones)==9 and {s[0] for s in stones}==stone_metal_ids
+assert 'radiogroup' in samples and 'aria-checked' in samples
+assert 'const selections = new Map(' in js and 'drawCard(id)' in js
+assert all(x in htmls['grabados.html'] for x in ('pisapapeles.js?v=20261230','id="pisapapeles"','10 × 10 × 2 cm','Rectos y pulidos a 90°','Nombre Apellido Apellido','pisapapeles-verde-carrara.webp'))
+paper=(root/'pisapapeles.js').read_text(encoding='utf-8')
+assert all(x not in paper+samples for x in ('fetch(', 'XMLHttpRequest','sendBeacon','localStorage','sessionStorage','document.cookie','innerHTML'))
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
-assert 'styles.css?v=contacto-fallback-20261208' in htmls['mobiliario.html']
-assert 'catalogo-precios.js?v=base-cruzada-9-renders-v3-20261208' in htmls['mobiliario.html']
+assert 'styles.css?v=muestras-20261230' in htmls['mobiliario.html']
+assert 'catalogo-precios.js?v=muestras-20261230' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
 assert all((root/'catalogo-precios.js').read_text().count(item['path'])==(0 if item['path'].startswith('assets/catalogo/variantes/consola-esc__') else 1) for item in items)
 assert 'img.width=1122;img.height=1402' in (root/'catalogo-precios.js').read_text()
-assert 'material-picker' in htmls['mobiliario.html'] and 'material-formula' not in htmls['mobiliario.html']
+assert 'material-formula' not in htmls['mobiliario.html']
 assert '--stone-photo-filter' not in (root/'styles.css').read_text() and '--stone-preview-tint' not in (root/'styles.css').read_text()
-assert 'https://colourofstone.com/es/shop/piedra-natural/azulejos/verde-alpi/' in (root/'catalogo-precios.js').read_text()
+assert 'https://colourofstone.com/es/shop/piedra-natural/azulejos/verde-alpi/' in samples
 assert htmls['mobiliario.html'].count('class="piece-card"')==6
 assert htmls['mobiliario.html'].count('class="piece-amount"')==6
 assert all(htmls['mobiliario.html'].count('src="assets/catalogo/litos-'+x+'.webp"')==1 for x in ["banco-01","banco-02","consola-01","consola-02","lavabo-01","lavabo-02","mesa-auxiliar-01","mesa-auxiliar-02","mesa-centro-01","mesa-centro-02","mesa-comedor-01","mesa-comedor-02"])
@@ -500,5 +515,5 @@ if '--production' in sys.argv:
  assert 'Explora 21 conceptos en una galería' not in htmls['mobiliario.html']
  assert 'Imagen conceptual · Línea en estudio' not in htmls['mobiliario.html']
  assert 'Imágenes conceptuales, no portfolio ejecutado' not in htmls['mobiliario.html']
-print(f'PASS: seven pages, five mosaic models, four engraving studies, nine material options, nine stone-and-metal WebP SHA-256, 12 source WebP, 63 historical PNG SHA-256 + 14 selected travertine original PNG SHA-256, no tint or collection; {len(actual)} allowlisted files')
+print(f'PASS: seven pages, five mosaic models, four engraving studies and one personalizable paperweight, nine material options, nine stone-and-metal WebP SHA-256, 12 source WebP, 63 historical PNG SHA-256 + 14 selected travertine original PNG SHA-256, no tint or collection; {len(actual)} allowlisted files')
 

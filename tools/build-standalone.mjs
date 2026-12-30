@@ -14,12 +14,17 @@ const replace=(original)=>{
   }
   return text;
 };
+// Incorporar solo las nueve muestras, no los originales de alta resolución.
+const textures = Object.fromEntries(['travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'].map(id=>[
+  id,'data:image/webp;base64,'+readFileSync('preview/assets/catalogo/muestras/'+id+'.webp').toString('base64')
+]));
+const swatches=readFileSync('preview/muestras.js','utf8').replace(/const texture = id => [^;]+;/,'const texture = id => ('+JSON.stringify(textures)+')[id];');
 const css=replace(readFileSync('preview/styles.css','utf8'));
 const bodies=files.map((file,i)=>{
   const src=readFileSync('preview/'+file,'utf8');
   const m=src.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
   if(!m)throw Error('Body missing: '+file);
-  const body=replace(m[1].replace(/<script\s+src="(?:script|catalogo-precios|funerario-recursos|funerario-compositor|funerario-exportar|funerario-personalizador)\.js(?:\?[^"]+)?"\s*><\/script>/g,''));
+  const body=replace(m[1].replace(/<script\s+src="(?:script|muestras|catalogo-precios|funerario-recursos|funerario-compositor|funerario-exportar|funerario-personalizador)\.js(?:\?[^"]+)?"\s*><\/script>/g,''));
   if(body.includes('src="assets/'))throw Error('Unresolved resource: '+file);
   return '<div data-view="'+names[i]+'"'+(i?' hidden':'')+'>'+body+'</div>';
 });
@@ -60,6 +65,6 @@ const script=String.raw`
  show(selected());
 })();`;
 const html='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>LITOS — Vista previa</title><style>'+css+'</style><style>[data-view][hidden]{display:none!important}.preview-label{position:fixed;bottom:0;right:0;z-index:2147483646;background:#261f19;color:#fff;padding:7px 11px;font:12px sans-serif;pointer-events:none}</style></head><body>'+bodies.join('')+'<div role="status" class="preview-label">LITOS · VISTA PREVIA · <span id="preview-view">inicio</span> · sin envío de mensajes</div><script>'+script+'</script></body></html>';
-writeFileSync('preview/LITOS_PREVISUALIZACION_AUTONOMA.html',html.replace('</body>','<script>'+['recursos','compositor','exportar','personalizador'].map(n=>readFileSync('preview/funerario-'+n+'.js','utf8')).join('\n')+'</script><script>'+readFileSync('preview/catalogo-precios.js','utf8').replace(/const approvedVariants=Object\.freeze\(\{[\s\S]*?\}\);/, 'const approvedVariants=Object.freeze({});').replace(/const approvedTechnicalDrawings=Object\.freeze\(\{[\s\S]*?\}\);/, 'const approvedTechnicalDrawings=Object.freeze({});')+'</script></body>'));
+writeFileSync('preview/LITOS_PREVISUALIZACION_AUTONOMA.html',html.replace('</body>','<script>'+['recursos','compositor','exportar','personalizador'].map(n=>readFileSync('preview/funerario-'+n+'.js','utf8')).join('\n')+'</script><script>'+swatches+'</script><script>'+readFileSync('preview/catalogo-precios.js','utf8').replace(/const approvedVariants=Object\.freeze\(\{[\s\S]*?\}\);/, 'const approvedVariants=Object.freeze({});').replace(/const approvedTechnicalDrawings=Object\.freeze\(\{[\s\S]*?\}\);/, 'const approvedTechnicalDrawings=Object.freeze({});')+'</script></body>'));
 console.log('Standalone offline preview built, embedded assets and five linked views');
 

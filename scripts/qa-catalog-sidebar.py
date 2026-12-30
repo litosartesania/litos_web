@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify selector at left of uncropped artwork on desktop, stacked on narrow screens."""
+"""Verify per-product stone swatches below uncropped artwork across devices."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
@@ -13,7 +13,9 @@ with sync_playwright() as pw:
   errors=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(uri,wait_until='domcontentloaded')
-  page.locator('#material-picker').select_option('calacatta')
+  page.locator('#consola-esc [data-stone="calacatta"]').click()
+  assert page.locator('#banco-esc [aria-checked="true"]').get_attribute('data-stone')=='travertino'
+  page.locator('#banco-esc [data-stone="calacatta"]').click()
   page.locator('[data-category-filter="Consolas"]').click()
   assert page.locator('.piece-card:visible').count()==2,(w,'filter')
   for product in ('consola-esc','banco-esc'):
@@ -27,18 +29,19 @@ with sync_playwright() as pw:
    assert img.evaluate('(el)=>getComputedStyle(el).filter')=='none'
   boxes=page.evaluate("""() => {
    const rect=s=>document.querySelector(s).getBoundingClientRect();
-   const a=rect('.catalog-workspace>.material-planner'),b=rect('[data-product="consola-esc"] .material-variant-figure img');
-   return {right:a.right,bottom:a.bottom,left:b.left,top:b.top,width:b.width,height:b.height,
+   const a=rect('#consola-esc .stone-samples'),b=rect('#consola-esc .material-variant-figure img');
+   const tiles=Array.from(document.querySelectorAll('#consola-esc .stone-tile'),e=>e.getBoundingClientRect());
+   return {count:tiles.length,square:tiles.every(t=>Math.abs(t.width-t.height)<1 && t.width>12),
+           right:a.right,bottom:b.bottom,left:a.left,top:a.top,width:b.width,height:b.height,
            client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth};
   }""")
-  assert boxes['scroll']<=boxes['client']+1,(w,boxes)
-  if w>=1100:assert boxes['right']+8<boxes['left'],(w,'menu must be left of image',boxes)
-  else:assert boxes['bottom']<=boxes['top']+1,(w,'menu should be above image',boxes)
-  assert boxes['width']>155 and boxes['height']>190,(w,boxes)  # Five-column cards preserve portrait artwork
+  assert boxes['scroll']<=boxes['client']+1 and boxes['right']<=boxes['client'] and boxes['left']>0,(w,boxes)
+  assert boxes['count']==9 and boxes['square'] and boxes['bottom']<=boxes['top']+1,(w,boxes)
+  assert boxes['width']>155 and boxes['height']>190,(w,boxes)
   page.evaluate("""() => {const el=document.querySelector('.catalog-workspace');window.scrollTo(0,el.getBoundingClientRect().top+scrollY-16)}""")
   page.wait_for_timeout(200)
   page.screenshot(path=str(out/f'consola-calacatta-{w}.png'),animations='disabled')
   assert not errors,(w,errors)
   page.close()
-  print('PASS:',w,'sidebar positioning, image entire and no filter, 18 source PNGs preserved')
+  print('PASS:',w,'nine squares, separate choices, uncropped artwork')
  browser.close()

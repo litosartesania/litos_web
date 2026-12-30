@@ -1,31 +1,9 @@
 #!/usr/bin/env python3
-"""Offline browser QA for three separate LITOS pages. Requires local Playwright and Chromium."""
+"""Offline browser QA for LITOS public pages. Requires local Playwright and Chromium."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import base64,re
 root=Path(__file__).resolve().parents[1]
 site=root/'_site'
-def inline(page):
- html=(site/page).read_text()
- if page=='mobiliario.html':
-  assert 'simulación digital de tonalidad' not in html
-  assert 'Explora las imágenes conceptuales originales' in html
-  assert 'href="styles.css?v=contacto-fallback-20261208"' in html
-  assert 'src="catalogo-precios.js?v=base-cruzada-9-renders-v3-20261208"' in html
- css=(site/'styles.css').read_text()
- js=(site/'script.js').read_text()
- assets=['hero-workshop.webp','workshop-strip.webp','concept-mesa.webp','concept-lavabo.webp','concept-objetos.webp','limestone-texture.webp']+['catalogo/litos-'+x+'.webp' for x in ["banco-01","banco-02","consola-01","consola-02","lavabo-01","lavabo-02","mesa-auxiliar-01","mesa-auxiliar-02","mesa-centro-01","mesa-centro-02","mesa-comedor-01","mesa-comedor-02"]]
- for asset in assets:
-  uri='data:image/webp;base64,'+base64.b64encode((site/'assets'/asset).read_bytes()).decode()
-  css=css.replace('url("assets/'+asset+'")','url("'+uri+'")')
-  html=html.replace('src="assets/'+asset+'"','src="'+uri+'"')
- html=html.replace('<link rel="stylesheet" href="styles.css">','<style>'+css+'</style>')
- html=html.replace('<link rel="stylesheet" href="styles.css?v=contacto-fallback-20261208">','<style>'+css+'</style>')
- html=html.replace('<script src="script.js?v=contacto-fallback-20261208"></script>','<script>'+js+'</script>')
- if page=='mobiliario.html':
-  catalog=(site/'catalogo-precios.js').read_text()
-  html=html.replace('<script src="catalogo-precios.js?v=base-cruzada-9-renders-v3-20261208"></script>','<script>'+catalog+'</script>')
- return re.sub(r'<link rel="icon"[^>]+>','',html)
 with sync_playwright() as app:
  browser=app.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files'])
  for width,height in [(390,844),(820,1180),(1440,900)]:
@@ -106,6 +84,11 @@ with sync_playwright() as app:
      assert page.locator('#memorial-rendered img').count()==0
      assert page.locator('form').count()==1
     else:
+     def pick(model,stone):
+      card=page.locator(f'.piece-grid [data-product="{model}"]')
+      sample=card.locator(f'.stone-sample[data-stone="{stone}"]')
+      sample.click()
+      assert sample.get_attribute('aria-checked')=='true' and not page.locator('#product-dialog').is_visible()
      assert page.locator('.piece-card').count()==25
      assert page.locator('.piece-photos img').count()==0
      assert page.locator('.piece-amount').count()==25
@@ -155,7 +138,7 @@ with sync_playwright() as app:
      card_img=cross.locator('.cross-base-figure img')
      assert card_img.get_attribute('src')=='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__travertino.webp'
      for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
-      page.locator('#material-picker').select_option(stone)
+      pick('mesa-auxiliar-base-cruzada',stone)
       image=cross.locator('.cross-base-figure img')
       expected='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__'+stone+'.webp'
       assert image.get_attribute('src')==expected,(width,stone,image.get_attribute('src'))
@@ -163,18 +146,19 @@ with sync_playwright() as app:
       image.evaluate('(im)=>im.decode()')
       assert image.evaluate('(im)=>[im.naturalWidth,im.naturalHeight]')==[1254,1254],(width,stone,'cross-base dimensions')
       assert image.evaluate('(im)=>getComputedStyle(im).filter')=='none'
-     page.locator('#material-picker').select_option('travertino')
+     pick('mesa-auxiliar-base-cruzada','travertino')
      assert card_img.get_attribute('src')=='assets/catalogo/conceptos/20261208/mesa-auxiliar-base-cruzada__travertino.webp'
-     assert page.locator('#material-picker option').count()==10
+     assert cross.locator('.stone-sample').count()==9
      assert page.evaluate('window.LITOS_CATALOG_INFO.materials')==9
-     assert page.locator('#material-color').get_attribute('title')=='Abrir selector de piedras'
+     assert cross.locator('[aria-checked="true"]').get_attribute('data-stone')=='travertino'
      before=page.locator('[data-product="mesa-comedor-oval"] .piece-amount').inner_text()
-     page.locator('#material-picker').select_option('calacatta')
+     pick('mesa-comedor-oval','calacatta')
      after=page.locator('[data-product="mesa-comedor-oval"] .piece-amount').inner_text()
      assert before!=after,(width,before,after)
-     assert 'Calacatta' in page.locator('#catalog-count').inner_text()
-     page.locator('#material-picker').select_option('granito')
-     assert page.locator('#catalog-count').inner_text().endswith('Granito gris')
+     assert 'Calacatta' in page.locator('#mesa-comedor-oval .card-material').inner_text()
+     pick('mesa-comedor-oval','granito')
+     pick('mesa-aux-ped','granito')
+     assert page.locator('#mesa-comedor-oval .card-material').inner_text().endswith('Granito gris')
      assert page.locator('.material-preview .material-placeholder').count()==0,(width,'granito must have no placeholders',page.locator('.material-preview .material-placeholder').count())
      assert page.locator('[data-product="mesa-aux-ped"] .material-variant-figure img').get_attribute('src')=='assets/catalogo/revisiones/20261013/mesa-aux-ped-8-seleccion/mesa-aux-ped__granito.png'
      assert page.locator('.piece-grid .material-variant-figure img').count()==21,(width,'specific granite product pictures',page.locator('.piece-grid .material-variant-figure img').count())
@@ -188,15 +172,16 @@ with sync_playwright() as app:
      granite_filter=page.locator('.material-variant-figure img').first.evaluate('(e)=>getComputedStyle(e).filter')
      assert granite_filter=='none',(width,granite_filter)
      granite_price=page.locator('[data-product="mesa-comedor-oval"] .piece-amount').inner_text()
-     page.locator('#material-picker').select_option('verde-alpi')
+     pick('mesa-comedor-oval','verde-alpi')
      green_price=page.locator('[data-product="mesa-comedor-oval"] .piece-amount').inner_text()
      green_filter=page.locator('.material-variant-figure img').first.evaluate('(e)=>getComputedStyle(e).filter')
      assert green_filter=='none',(width,green_filter)
-     assert 'Verde Alpi' in page.locator('#catalog-count').inner_text()
+     assert 'Verde Alpi' in page.locator('#mesa-comedor-oval .card-material').inner_text()
      assert green_price!=granite_price,(width,green_price,granite_price)
      assert page.locator('[data-product="macetero"] .material-variant-figure img').count()==1
      assert page.locator('.material-preview img').evaluate_all('(nodes)=>nodes.map(n=>n.getAttribute("src"))')!=original_images
      for model in ('consola-esc','banco-esc','mesa-comedor-oval','mesa-comedor-red','mesa-comedor-rect','mesa-centro-mon','mesa-centro-red'):
+      pick(model,'verde-alpi')
       image=page.locator(f'[data-product="{model}"] .material-variant-figure img')
       assert image.get_attribute('src')==(f'assets/catalogo/revisiones/20261013/variantes/consola-esc__verde-alpi.png' if model=='consola-esc' else f'assets/catalogo/variantes/{model}__verde-alpi.png')
       image.evaluate('(el)=>{el.loading="eager"}')
@@ -206,7 +191,7 @@ with sync_playwright() as app:
 
      # Product 06 now has its nine distinct stone renderings, independently of drawings.
      for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
-      page.locator('#material-picker').select_option(stone)
+      pick('mesa-aux-ped',stone)
       new=page.locator('[data-product="mesa-aux-ped"] .material-variant-figure img')
       assert new.count()==1
       assert new.get_attribute('src')=='assets/catalogo/revisiones/20261013/mesa-aux-ped-8-seleccion/mesa-aux-ped__'+stone+'.png'
@@ -215,8 +200,8 @@ with sync_playwright() as app:
       assert new.evaluate('(im)=>im.naturalWidth===1122&&im.naturalHeight===1402')
       assert new.evaluate('(im)=>getComputedStyle(im).filter')=='none'
      # Ten newly selected products: correct material-specific graphics.
-     page.locator('#material-picker').select_option('granito')
      for model in ('balda','banco-rect','consola-rect','cuenco','encimera-bano','encimera-cocina','lavabo-ped','lavabo-sobre','panel','peana'):
+      pick(model,'granito')
       im=page.locator(f'[data-product="{model}"] .material-variant-figure img')
       assert im.count()==1 and im.get_attribute('src')==f'assets/catalogo/revisiones/20261015/lote-80-originales/{model}__granito.png'
       im.evaluate('(e)=>{e.loading="eager"}')
@@ -224,7 +209,7 @@ with sync_playwright() as app:
       assert im.evaluate('(e)=>e.naturalWidth>1000&&e.naturalHeight>1300')
      # Bandeja: 8 selected stone-specific originals, 7 at 1122x1402 and granite at 1086x1448.
      for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
-      page.locator('#material-picker').select_option(stone)
+      pick('bandeja',stone)
       image=page.locator('[data-product="bandeja"] .material-variant-figure img')
       assert image.count()==1 and image.get_attribute('src')==f'assets/catalogo/revisiones/20261015/bandeja-8-candidatas/bandeja__{stone}.png'
       image.evaluate('(e)=>{e.loading="eager"}')
@@ -233,7 +218,7 @@ with sync_playwright() as app:
       assert image.evaluate('(e)=>getComputedStyle(e).filter')=='none'
      # Final product Macetero: identical 1024x1536 originals in all eight stone variants.
      for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
-      page.locator('#material-picker').select_option(stone)
+      pick('macetero',stone)
       im=page.locator('[data-product="macetero"] .material-variant-figure img')
       assert im.count()==1 and im.get_attribute('src')==f'assets/catalogo/revisiones/20261015/macetero-8-candidatas/macetero__{stone}.png'
       assert (im.get_attribute('width'),im.get_attribute('height'))==('1024','1536')
@@ -245,7 +230,7 @@ with sync_playwright() as app:
      # Mesa auxiliar con baldas: all eight additional specific stone materials.
      assert page.evaluate('window.LITOS_CATALOG_INFO.approvedVariantImages')==198
      for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
-      page.locator('#material-picker').select_option(stone)
+      pick('mesa-aux-bal',stone)
       im=page.locator('[data-product="mesa-aux-bal"] .material-variant-figure img')
       assert im.count()==1 and im.get_attribute('src')=='assets/catalogo/revisiones/20261014/mesa-aux-bal-8-seleccion/mesa-aux-bal__'+stone+'.png'
       im.evaluate('(x)=>{x.loading="eager"}')
@@ -253,8 +238,8 @@ with sync_playwright() as app:
       assert im.evaluate('(x)=>x.naturalWidth===1122&&x.naturalHeight===1402')
       assert im.evaluate('(x)=>getComputedStyle(x).filter')=='none'
      # New candidate previews: nine original material views remain untouched, seven added for travertine.
-     page.locator('#material-picker').select_option('travertino')
      for model in ('mesa-aux-ped','mesa-aux-bal','lavabo-ped','lavabo-sobre','bandeja','cuenco','balda'):
+      pick(model,'travertino')
       image=page.locator(f'[data-product="{model}"] .material-variant-figure img')
       assert image.count()==1
       assert image.get_attribute('src')=='assets/catalogo/revisiones/20261013/travertino-seleccion/'+model+'__travertino.png'
@@ -262,6 +247,7 @@ with sync_playwright() as app:
       image.evaluate('(el)=>el.decode()')
       assert image.evaluate('(el)=>el.naturalWidth===1122&&el.naturalHeight===1402')
      for model in ('consola-rect','banco-rect','encimera-bano','encimera-cocina','panel','peana','macetero'):
+      pick(model,'travertino')
       image=page.locator(f'[data-product="{model}"] .material-variant-figure img')
       assert image.count()==1
       assert image.get_attribute('src')=='assets/catalogo/revisiones/20261013/travertino-extra-seleccion/'+model+'__travertino.png'
@@ -272,37 +258,48 @@ with sync_playwright() as app:
      assert page.locator('.material-placeholder').count()==0
      # Nine new renderings must match the catalog material and never reuse outdated console art.
      for stone in ('travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
-      page.locator('#material-picker').select_option(stone)
+      pick('consola-esc',stone)
       console=page.locator('.piece-grid [data-product="consola-esc"] .material-variant-figure img')
       assert console.count()==1
       assert console.get_attribute('src')=='assets/catalogo/revisiones/20261013/variantes/consola-esc__'+stone+'.png'
       console.evaluate('(e)=>{e.loading="eager"}')
       console.evaluate('(e)=>e.decode()')
       assert console.evaluate('(e)=>e.naturalWidth===1122&&e.naturalHeight===1402')
-     page.locator('#material-picker').select_option('verde-alpi')
+     pick('mesa-comedor-oval','verde-alpi')
      assert page.locator('[data-product="consola-rect"] .material-variant-figure img').is_visible()
-     assert 'colourofstone.com' in page.locator('#material-source').get_attribute('href')
-     # Technical view is a tenth presentation option, NOT a tenth stone.
-     last_price=page.locator('[data-product="mesa-comedor-oval"] .piece-amount').inner_text()
-     page.locator('#material-picker').select_option('plano-tecnico')
-     assert page.locator('.technical-placeholder').count()==4
-     assert page.locator('.technical-drawing-figure img').count()==21
-     for image in page.locator('.technical-drawing-figure img').all():
-      image.evaluate('(el)=>{el.loading="eager"}')
-      image.evaluate('(el)=>el.decode()')
-      assert image.evaluate("(el)=>el.naturalWidth===(el.src.includes('/revisiones/20261013/planos/')?1448:1600)&&el.naturalHeight===(el.src.includes('/revisiones/20261013/planos/')?1086:1200)")
-     assert page.locator('#material-source').is_hidden()
-     assert all(page.locator(f'[data-product="{id}"] .technical-drawing-figure img').get_attribute('src')=='assets/catalogo/revisiones/20261013/planos-12-seleccion/'+id+'.png' for id in ('mesa-aux-bal','consola-rect','banco-rect','lavabo-sobre','encimera-bano','encimera-cocina','balda','panel','bandeja','peana','cuenco','macetero'))
-     assert page.locator('#catalog-count').inner_text().endswith('(21/25 disponibles)')
-     assert page.locator('[data-product="mesa-comedor-oval"] .piece-amount').inner_text()==last_price
-     assert page.locator('.technical-drawing-figure img').count()==21
-     for corrected in ('mesa-comedor-oval','consola-esc'):
-      revised=page.locator('.piece-grid [data-product="'+corrected+'"] .technical-drawing-figure img')
-      assert revised.get_attribute('src')=='assets/catalogo/revisiones/20261013/planos/'+corrected+'.png'
-      revised.evaluate('(e)=>e.decode()')
-     page.locator('#material-picker').select_option('verde-alpi')
-     assert page.locator('.technical-placeholder').count()==0
-     assert page.locator('#material-source').is_visible()
+     # Drawings are scoped to the open model. The grid retains its photos and prices.
+     dialog=page.locator('#product-dialog')
+     drawings={}
+     missing=set()
+     for card in page.locator('.piece-grid .piece-card').all():
+      model=card.get_attribute('data-product')
+      photo=card.locator('img').first.get_attribute('src')
+      card.locator('.product-open').click()
+      if model=='mesa-comedor-oval':
+       assert 'colourofstone.com' in dialog.locator('#material-source').get_attribute('href')
+      price=dialog.locator('#detail-price').inner_text()
+      dialog.locator('[data-piece-view="plano-tecnico"]').click()
+      assert dialog.locator('#material-source').is_hidden()
+      assert dialog.locator('#detail-price').inner_text()==price
+      assert card.locator('img').first.get_attribute('src')==photo
+      image=dialog.locator('.technical-drawing-figure img')
+      if image.count():
+       drawings[model]=image.get_attribute('src')
+       image.evaluate('(el)=>el.decode()')
+       assert image.evaluate("(el)=>el.naturalWidth===(el.src.includes('/revisiones/20261013/planos/')?1448:1600)&&el.naturalHeight===(el.src.includes('/revisiones/20261013/planos/')?1086:1200)")
+      else:
+       assert dialog.locator('.technical-placeholder').count()==1
+       missing.add(model)
+      dialog.locator('[data-piece-view="material"]').click()
+      assert dialog.locator('.technical-placeholder, .technical-drawing-figure').count()==0
+      assert dialog.locator('.detail-stage img').first.get_attribute('src')==photo
+      if card.locator('.stone-sample').count():assert dialog.locator('#material-source').is_visible()
+      dialog.locator('.detail-close').click()
+     assert len(drawings)==21 and missing=={'mesa-auxiliar-piedra-metal','ajedrez-marmol','mesa-parchis-taracea-piedra','mesa-auxiliar-base-cruzada'}
+     for model in ('mesa-aux-bal','consola-rect','banco-rect','lavabo-sobre','encimera-bano','encimera-cocina','balda','panel','bandeja','peana','cuenco','macetero'):
+      assert drawings[model]=='assets/catalogo/revisiones/20261013/planos-12-seleccion/'+model+'.png'
+     for model in ('mesa-comedor-oval','consola-esc'):
+      assert drawings[model]=='assets/catalogo/revisiones/20261013/planos/'+model+'.png'
      page.locator('[data-category-filter="Baño"]').click()
      assert page.locator('.piece-card:visible').count()==3
      page.locator('[data-category-filter="Todos"]').click()
@@ -358,6 +355,24 @@ with sync_playwright() as app:
     assert page.locator('#inscripciones .engraving-card').count()==2
     assert page.locator('#dibujos .engraving-card').count()==2
     assert page.locator('.engraving-card details').count()==4
+    page.locator('.engraving-shortcuts a[href="#pisapapeles"]').click()
+    paper=page.locator('#pisapapeles')
+    assert paper.locator('#examples').is_visible() and paper.locator('#examples').get_attribute('src').endswith('pisapapeles-verde-carrara.webp')
+    assert paper.locator('#inscription').input_value()=='Nombre Apellido Apellido'
+    assert paper.locator('.stone-sample').count()==9
+    for sample in paper.locator('.stone-sample').all():
+     sample.click()
+     assert sample.get_attribute('aria-checked')=='true' and paper.locator('#design').is_visible()
+     page.wait_for_function("label=>document.querySelector('#design').getAttribute('aria-label').includes(label)",arg=sample.get_attribute('aria-label'))
+    paper.locator('[data-kind="logo"]').click()
+    assert 'logotipo' in paper.locator('#design').get_attribute('aria-label')
+    paper.locator('[data-kind="name"]').click()
+    paper.locator('#inscription').fill('Nombre de prueba')
+    assert 'Nombre de prueba' in paper.locator('#design').get_attribute('aria-label')
+    paper.locator('[data-paper-view="dimensions"]').click()
+    assert paper.locator('#dimensions').is_visible()
+    paper.locator('[data-paper-view="examples"]').click()
+    assert paper.locator('#examples').is_visible() and paper.locator('#design').is_hidden()
     if width==390:
      first=page.locator('.engraving-card details').first
      first.locator('summary').click()
