@@ -4,7 +4,7 @@
  La mesa auxiliar de piedra y metal tiene una orientación base propia; no usa esa fórmula.
 */
 (()=>{'use strict';const root=document.querySelector('.catalog-mobiliario');if(!root)return;
-const materials=[["travertino","Travertino beige",70,"#cdb69a","https://preciom2.com/guias/revestimientos/piedra-natural/"],["caliza","Caliza Campaspero",50,"#dfccb1","https://canustone.com/"],["macael","Mármol Blanco Macael",97,"#eeebe6","https://interpiedrahispanica.es/wp-content/uploads/2025/05/TARIFA-BLANCO-MACAEL-MADRID-FEBRERO-2025.pdf"],["carrara","Mármol Carrara",120,"#dddde0","https://preciom2.com/guias/revestimientos/marmol-blanco-carrara/"],["marquina","Mármol Negro Marquina",125,"#343231","https://preciom2.com/guias/revestimientos/marmol-blanco-carrara/"],["granito","Granito gris",65,"#99958f","https://preciom2.com/guias/revestimientos/piedra-natural/"],["cuarcita","Cuarcita común",55,"#aeaaa0","https://preciom2.com/guias/revestimientos/piedra-natural/"],["calacatta","Mármol Calacatta Gold",221,"#f3ebdc","https://www.tiendadelmarmol.com/es/piedranatural/marmol-lujo-calacatta-gold-precio-m2"],["verde-alpi","Mármol Verde Alpi",262,"#174735","https://colourofstone.com/es/shop/piedra-natural/azulejos/verde-alpi/"]];
+const {materials, selector, mark} = window.LitosPiedras;
 const STONE_METAL_ID='mesa-auxiliar-piedra-metal';
 const STONE_METAL_PRICE_NOTE='Orientación inicial para la versión base; precio según piedra, medidas y acabado pendiente de validar. No es una oferta comercial.';
 const products=[["mesa-comedor-oval","Mesa de comedor ovalada","Mesas",4600,"mesa-comedor","west","Mesa de gran formato con apoyos escultóricos",1],["mesa-comedor-red","Mesa de comedor redonda","Mesas",1600,"","west","Tablero circular y pedestal cilíndrico central; concepto visual",1],["mesa-comedor-rect","Mesa de comedor rectangular","Mesas",2700,"","west","Sobre rectangular de cantos redondeados y dos soportes cilíndricos de igual diámetro; concepto visual",1],["mesa-centro-mon","Mesa de centro monolítica","Mesas",2200,"mesa-centro","west","Centro de salón con presencia mineral",1],["mesa-centro-red","Mesa de centro circular","Mesas",2000,"","west","Centro de salón en formato circular",1],["mesa-aux-ped","Mesa auxiliar pedestal","Mesas",1200,"mesa-auxiliar","west","Sobre y apoyo mineral de pequeño formato",1],["mesa-aux-bal","Mesa auxiliar con baldas","Mesas",1050,"","west","Mesa de apoyo con dos superficies",1],["consola-esc","Consola escultórica","Consolas",3500,"consola","nat","Consola de volumen arquitectónico",1],["consola-rect","Consola recta","Consolas",2440,"","one","Consola de sobre rectangular",1],["banco-esc","Banco escultórico","Bancos",1900,"banco","bench","Banco de piedra con cantos orgánicos",1],["banco-rect","Banco lineal","Bancos",1900,"","bench","Asiento rectilíneo mineral, viabilidad pendiente",0],["lavabo-ped","Lavabo pedestal","Baño",2500,"lavabo","basin","Pieza de baño con taza y pie",1],["lavabo-sobre","Lavabo de sobreponer","Baño",310,"","san","Lavabo circular de travertino Ø40 cm",1],["encimera-bano","Encimera de baño","Baño",650,"","slab","Encimera suspendida con lavabo integrado; concepto visual",0],["encimera-cocina","Encimera de cocina","Arquitectura",1600,"","slab","Superficie de cocina; montaje no incluido",0],["balda","Balda / repisa de piedra","Arquitectura",250,"","bald","Pieza de balda con canto trabajado",0],["panel","Panel de revestimiento (m²)","Arquitectura",140,"","slab","Importe por m², no por objeto",0],["bandeja","Bandeja de piedra","Objetos",180,"","tray","Bandeja de travertino; comparable directo",1],["peana","Peana escultórica","Objetos",750,"","pedestal","Referente indirecto, precio modelado",0],["cuenco","Cuenco decorativo","Objetos",95,"","small","Pieza tallada pequeña, analogía de accesorio",0],["macetero","Macetero mineral","Objetos",360,"","slab","Macetero de piedra con olivo decorativo; concepto visual",0],["mesa-auxiliar-base-cruzada","Mesa auxiliar de piedra con base cruzada","Mesas",null,"","", "Tablero rectangular de piedra natural con apoyos verticales cruzados; diseño conceptual sin medidas ni precio confirmados",0],["mesa-parchis-taracea-piedra","Mesa de parchís en piedra natural","Mesas",null,"","", "Mesa de juego con tablero de taracea multicolor y estructura de madera oscura; tablero decorativo pendiente de verificación de jugabilidad",0],["ajedrez-marmol","Juego de ajedrez de mármol","Objetos",null,"","","Tablero de mármol con piezas de diseño geométrico moderno; combinaciones de blanco con negro, verde o rojo",0],["mesa-auxiliar-piedra-metal","Mesa auxiliar de piedra y metal","Mesas",395,"","","Tapa y balda inferior de piedra natural sobre un bastidor metálico abierto de acabado bronce envejecido. Medidas de diseño orientativas: 60 × 45 × 61 cm (ancho × fondo × alto)",0]];
@@ -12,11 +12,7 @@ const links={"west":"https://www.westwing.es/muebles/~travertino/","one":"https:
 const grid=root.querySelector('.piece-grid');
 const sourcePhotos=[...grid.querySelectorAll('.piece-photos')];
 const imageSources=Object.fromEntries(['mesa-comedor','mesa-centro','consola','banco','lavabo','mesa-auxiliar'].map((name,i)=>[name,sourcePhotos[i]?.outerHTML]));
-const picker=root.querySelector('#material-picker');
 const filters=[...root.querySelectorAll('[data-category-filter]')];
-if(!grid||!picker) return;
-const materialHelp=root.querySelector('.material-heading > p');
-if(materialHelp){materialHelp.textContent='';}
 const formatter=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 const stoneMetalPrice='Desde '+formatter.format(395);
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
@@ -57,7 +53,7 @@ const showTechnical=(card)=>{
   if(host.dataset.view!==key){
    host.replaceChildren();
    const figure=document.createElement('figure');figure.className='technical-drawing-figure';
-   const img=document.createElement('img');img.src=file;img.loading='lazy';img.decoding='async';
+   const img=document.createElement('img');img.src=file;img.loading='eager';img.decoding='async';
    img.width=file.includes('/revisiones/20261013/')?1448:1600;img.height=file.includes('/revisiones/20261013/')?1086:1200;
    img.alt='Boceto técnico conceptual de '+card.querySelector('h3').textContent+': alzado, planta y perfil, con cotas en cm';
    const cap=document.createElement('figcaption');cap.textContent='Alzado · Planta · Perfil · Cotas orientativas en cm · No es plano de fabricación';
@@ -84,7 +80,7 @@ const chessVariants=Object.freeze([
  {id:'blanco-verde',name:'Blanco y verde',src:'assets/catalogo/conceptos/20261108/ajedrez-blanco-verde.webp'},
  {id:'blanco-rojo',name:'Blanco y rojo',src:'assets/catalogo/conceptos/20261108/ajedrez-blanco-rojo.webp'}
 ]);
-let chessVariantId='blanco-negro';
+const CHESS_ID = 'ajedrez-marmol';
 const showMaterial=(card,material)=>{
  if(card.dataset.product===STONE_METAL_ID){
   const host=card.querySelector('.material-preview');
@@ -120,7 +116,7 @@ const showMaterial=(card,material)=>{
  }
  if(card.dataset.product==='ajedrez-marmol'){
   const host=card.querySelector('.material-preview');
-  const option=chessVariants.find(v=>v.id===chessVariantId);
+  const option=chessVariants.find(v=>v.id===selections.get(CHESS_ID));
   const key='chess__'+option.id;
   if(host.dataset.view!==key){
    host.replaceChildren();
@@ -191,130 +187,233 @@ const showMaterial=(card,material)=>{
   host.querySelector('.material-placeholder-text').textContent='Vista en '+material[1]+' pendiente · sin fotografía de este modelo';
  }
 };
-grid.innerHTML=products.map((p,i)=>'<article class="piece-card product-model" id="'+safe(p[0])+'" data-product="'+safe(p[0])+'" data-category="'+safe(p[2])+'" data-base="'+(p[3]===null?'NaN':p[3])+'">'+
-'<div class="material-preview" aria-label="Imagen del modelo y disponibilidad del material"></div>'+
-'<div class="piece-details"><p class="piece-index">'+String(i+1).padStart(2,'0')+' / '+safe(p[2].toUpperCase())+' · '+(p[0]===STONE_METAL_ID?'CONCEPTO':p[3]===null?'CONCEPTO':p[7]?'COMPARABLE':'EXTRAPOLACIÓN')+'</p><h3>'+safe(p[1])+'</h3><p>'+safe(p[6])+'.</p><div class="piece-benchmark"><span>'+(p[0]===STONE_METAL_ID?'Orientación de la versión base':p[3]===null?'Precio no definido':'Estimación en <span class="card-material">travertino</span>')+'</span><strong class="piece-amount">'+(p[0]===STONE_METAL_ID?stoneMetalPrice:p[3]===null?'Sin precio publicado':formatter.format(p[3]))+'</strong></div>'+(p[0]===STONE_METAL_ID?'<p class="piece-comparison">'+STONE_METAL_PRICE_NOTE+'</p>':p[3]===null?'<p class="piece-comparison">Diseño conceptual ilustrativo. Sin precio estimado, dimensiones ni disponibilidad confirmadas. No es una oferta comercial.</p>':'<p class="piece-comparison">Referencia externa: <a href="'+links[p[5]]+'" target="_blank" rel="noopener noreferrer">consultar fuente ↗</a>. '+(p[7]?'Precio orientado por artículo o familia comparable.':'Extrapolación de categoría, sin comparable idéntico.')+' No es tarifa de LITOS.</p>')+'</div><button type="button" class="product-open" aria-haspopup="dialog" aria-label="Ver ficha completa: '+safe(p[1])+'">Ver ficha completa <span aria-hidden="true">↗</span></button></article>').join('');
-// Details are shown on demand; source PNGs and existing 21 model records remain unchanged.
-const dialog=document.createElement('dialog');
-dialog.className='product-dialog';
-dialog.id='product-dialog';
+// El material acompaña a su modelo al filtrar, abrir la ficha y consultar el plano.
+const initial = new Map([
+  ['mesa-comedor-red','verde-alpi'], ['mesa-comedor-rect','calacatta'],
+  ['mesa-centro-mon','marquina'], ['mesa-centro-red','carrara'],
+  [CHESS_ID,chessVariants[0].id]
+]);
+const selections = new Map(products.map(([id]) => [id,initial.get(id) || materials[0][0]]));
+const materialById = new Map(materials.map(m => [m[0],m]));
+const productById = new Map(products.map(p => [p[0],p]));
+const cards = new Map();
+const hasStones = id => id !== CHESS_ID && !specialConcepts[id];
+const dialog = document.createElement('dialog');
+dialog.className = 'product-dialog';
+dialog.id = 'product-dialog';
 dialog.setAttribute('aria-labelledby','detail-product-title');
-dialog.innerHTML='<div class="detail-panel">'+
- '<div class="detail-topline"><span>LITOS / Colección conceptual · Ficha del producto</span><button type="button" class="detail-close" aria-label="Cerrar ficha del producto">Cerrar <span aria-hidden="true">×</span></button></div>'+
- '<div class="detail-material-row"><label for="detail-material-picker">Piedra o plano técnico</label><select id="detail-material-picker" autocomplete="off">'+materials.map(m=>'<option value="'+safe(m[0])+'">'+safe(m[1])+'</option>').join('')+'<option value="plano-tecnico">Plano técnico · alzado, planta y perfil</option></select><span class="detail-material-help">Vista sincronizada con el catálogo. El precio conserva la última piedra elegida.</span></div>'+
- '<div class="detail-layout">'+
- '<div class="detail-stage"><h3 class="detail-image-alt-title"></h3><div class="material-preview" aria-label="Vista completa de la pieza y del material"></div></div>'+
- '<div class="detail-copy"><p class="piece-index" id="detail-index"></p><h2 id="detail-product-title"></h2><p id="detail-summary"></p>'+
- '<div class="detail-benchmark"><span><span id="detail-benchmark-label">Referencia estimada · </span><span id="detail-stone"></span></span><strong id="detail-price"></strong></div>'+
- '<p id="detail-comparable"></p><a id="detail-source" target="_blank" rel="noopener noreferrer">Consultar referencia de mercado ↗</a>'+
- '<p class="detail-disclaimer" hidden></p>'+
- '</div></div></div>';
+dialog.innerHTML = `
+  <div class="detail-panel">
+    <div class="detail-topline">
+      <span>LITOS <span class="detail-collection">/ Colección conceptual</span> · Ficha de producto</span>
+      <button class="detail-close" type="button" aria-label="Cerrar ficha del producto" autofocus>Cerrar <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="detail-layout">
+      <div class="detail-stage">
+        <h3 class="detail-image-alt-title"></h3>
+        <div class="material-preview"></div>
+        <div class="piece-views" role="group" aria-label="Vista de la pieza">
+          <button type="button" data-piece-view="material" aria-pressed="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="9" r="1.4"/><path d="M3 18l5-5 4 3 4-6 5 7"/></svg>
+            Pieza
+          </button>
+          <button type="button" data-piece-view="plano-tecnico" aria-pressed="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21V3l18 18H3Zm5-5v-3l3 3H8Zm-5-5h2m-2 4h2M16 3h5v5M3 1v4m9-2h10"/></svg>
+            Plano técnico
+          </button>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p class="piece-index" id="detail-index"></p>
+        <h2 id="detail-product-title"></h2>
+        <p id="detail-summary"></p>
+        <div class="detail-material-row">
+          <p>Piedra <strong id="detail-stone" aria-live="polite"></strong></p>
+        </div>
+        <div class="detail-benchmark">
+          <span id="detail-benchmark-label"></span>
+          <strong id="detail-price" aria-live="polite"></strong>
+        </div>
+        <p id="detail-comparable"></p>
+        <div class="detail-sources">
+          <a id="detail-source" target="_blank" rel="noopener noreferrer">Referencia de mercado ↗</a>
+          <a id="material-source" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+    </div>
+  </div>`;
 root.append(dialog);
-const detailPicker=dialog.querySelector('#detail-material-picker');
-const detailStage=dialog.querySelector('.detail-stage');
-let detailOpener=null;
-const swatch=root.querySelector('#material-color');
-swatch?.addEventListener('click',()=>{
- try{if(typeof picker.showPicker==='function')picker.showPicker();
- else{picker.focus();picker.click()}}
- catch{picker.focus();picker.click()}
-});
-let category='Todos';
-let lastStone=materials[0];
-function render(){
- const technical=picker.value===TECHNICAL_VIEW;
- const selected=materials.find(x=>x[0]===picker.value);
- if(selected)lastStone=selected;
- const m=lastStone;
- root.querySelector('#material-cost').textContent=technical?'Alzado · planta · perfil · cotas en cm':'Índice de piedra: '+m[2]+' €/m²';
- root.querySelector('#material-name').textContent=technical?'Plano técnico · vista conceptual':m[1];
- const a=root.querySelector('#material-source');a.href=m[4];a.title='Consultar precio índice de '+m[1];
- a.hidden=technical;
- root.querySelector('#material-color').style.backgroundColor=m[3];
- root.dataset.selectedStone=m[0];
- root.dataset.selectedView=technical?TECHNICAL_VIEW:'material';
- swatch?.setAttribute('aria-label',technical?'Seleccionar una piedra. Vista técnica activa':'Elegir otra piedra. Actual: '+m[1]);
- let count=0;
- for(const card of grid.querySelectorAll('.product-model')){
-  card.hidden=category!=='Todos'&&card.dataset.category!==category;
-  if(!card.hidden)count++;
-  const base=Number(card.dataset.base),raw=base*(.7+.3*m[2]/70);
-  card.querySelector('.piece-amount').textContent=card.dataset.product===STONE_METAL_ID?stoneMetalPrice:Number.isFinite(base)?formatter.format(Math.round(raw/10)*10):'Sin precio publicado';
-  const label=card.querySelector('.card-material');if(label)label.textContent=m[1];
-  if(technical)showTechnical(card);else showMaterial(card,m);
- }
- root.querySelector('#catalog-count').textContent=technical?
-  count+' propuestas · vista de planos técnicos ('+Object.keys(approvedTechnicalDrawings).length+'/'+products.length+' disponibles)':
-  count+' propuestas en '+m[1];
- if(dialog.open){
-  detailPicker.value=picker.value;
-  if(technical)showTechnical(detailStage);else showMaterial(detailStage,m);
-  const current=grid.querySelector('[data-product="'+detailStage.dataset.product+'"]');
-  if(current)dialog.querySelector('#detail-price').textContent=current.querySelector('.piece-amount').textContent;
-  dialog.querySelector('#detail-stone').textContent=detailStage.dataset.product==='ajedrez-marmol'?(chessVariants.find(v=>v.id===chessVariantId)?.name||'Blanco y negro'):detailStage.dataset.product==='mesa-parchis-taracea-piedra'?'composición multicolor':m[1];
- }
+const detail = id => dialog.querySelector('#'+id);
+const stage = dialog.querySelector('.detail-stage');
+const controls = dialog.querySelector('.detail-material-row');
+const close = dialog.querySelector('.detail-close');
+let activeId = null;
+let opener = null;
+controls.append(selector('Piedra de la ficha', stone => selectStone(activeId,stone)));
+
+function makeCard(p) {
+  const [id,name,family,base] = p;
+  const card = document.createElement('article');
+  card.className = 'piece-card product-model';
+  card.id = id;
+  card.dataset.product = id;
+  card.dataset.category = family;
+  const estimated = base !== null && id !== STONE_METAL_ID;
+  card.innerHTML = `
+    <div class="material-preview"></div>
+    <div class="model-text">
+      <h3>${safe(name)}</h3>
+      <p class="card-material" aria-live="polite"></p>
+    </div>
+    <div class="model-base">
+      <div><strong class="piece-amount${base===null?' no-price':''}"></strong>${estimated?' <span>aprox.</span>':''}</div>
+      <button type="button" class="product-open" aria-haspopup="dialog" aria-label="Ver ficha de ${safe(name)}">Ver ficha
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </button>
+    </div>`;
+  if(hasStones(id)){
+    const row = selector('Piedra de '+name, stone => selectStone(id,stone));
+    card.querySelector('.material-preview').after(row);
+  }
+  cards.set(id,card);
+  drawCard(id);
+  return card;
 }
-function openDetail(card){
- const p=products.find(item=>item[0]===card.dataset.product);
- if(!p)return;
- detailOpener=card.querySelector('.product-open');
- detailStage.dataset.product=p[0];
- detailStage.querySelector('.material-preview').removeAttribute('data-view');
- detailStage.querySelector('.detail-image-alt-title').textContent=p[1];
- dialog.querySelector('#detail-index').textContent=p[2]+' · '+(p[0]===STONE_METAL_ID?'Concepto · dos niveles':p[3]===null?'Concepto':p[7]?'Referencia comparable':'Estimación extrapolada');
- dialog.querySelector('.detail-material-row').hidden=p[0]==='ajedrez-marmol';
- dialog.querySelector('#detail-benchmark-label').textContent=p[0]===STONE_METAL_ID?'Piedra seleccionada · ':p[3]===null?'Combinación · ':'Referencia estimada · ';
- dialog.querySelector('#detail-product-title').textContent=p[1];
- dialog.querySelector('#detail-summary').textContent=p[6]+'.';
- dialog.querySelector('#detail-comparable').textContent=p[0]===STONE_METAL_ID?STONE_METAL_PRICE_NOTE:p[0]==='ajedrez-marmol'?'Tres combinaciones de mármol. Las imágenes son conceptuales; dimensiones, fabricación y precio requieren validación técnica.':p[3]===null?'Diseño conceptual sin precio ni dimensiones acreditadas. Características técnicas pendientes de comprobar.':p[7]?'Estimación basada en artículo o familia comparable; precio real no confirmado.':'Extrapolación sin un comparable idéntico; viabilidad y precio real sin confirmar.';
- dialog.querySelector('#detail-source').hidden=p[3]===null||p[0]===STONE_METAL_ID;
- if(p[3]!==null&&p[0]!==STONE_METAL_ID)dialog.querySelector('#detail-source').href=links[p[5]];
- else dialog.querySelector('#detail-source').removeAttribute('href');
- dialog.querySelector('.detail-disclaimer').textContent=p[0]===STONE_METAL_ID
-  ?'Visualización conceptual, no obra ejecutada. Medidas orientativas; fabricación, estabilidad y carga pendientes de validación técnica.'
-  :'Visualización conceptual, no obra ejecutada. Las cifras son comparables de terceros o extrapolaciones; no son tarifas de LITOS ni una oferta comercial.';
- detailPicker.value=picker.value;
- if(!dialog.open)dialog.showModal();
- render();
- dialog.querySelector('.detail-close').focus();
+
+function estimatedPrice(p,m) {
+  if(p[0]===STONE_METAL_ID) return stoneMetalPrice;
+  if(p[3]===null) return 'Sin precio publicado';
+  const raw = p[3]*(.7+.3*m[2]/70);
+  return formatter.format(Math.round(raw/10)*10) + (p[0]==='panel'?' / m²':'');
 }
+
+function drawCard(id) {
+  const p = productById.get(id);
+  const card = cards.get(id);
+  const value = selections.get(id);
+  const m = materialById.get(value);
+  showMaterial(card,m);
+  card.querySelector('.piece-amount').textContent = estimatedPrice(p,m);
+  card.querySelector('.card-material').textContent = id===CHESS_ID
+    ? chessVariants.find(v=>v.id===value).name : specialConcepts[id] ? 'Taracea multicolor' : m[1];
+  mark(card,value);
+}
+
+function selectStone(id,stone) {
+  if(!id || !hasStones(id) || !materialById.has(stone)) return;
+  selections.set(id,stone);
+  drawCard(id);
+  if(dialog.open && activeId===id) drawDetail();
+}
+
+function drawDetail(view='material') {
+  const id = activeId;
+  const p = productById.get(id);
+  const m = materialById.get(selections.get(id));
+  const technical = view===TECHNICAL_VIEW;
+  if(technical) showTechnical(stage);
+  else showMaterial(stage,m);
+  stage.querySelectorAll('img').forEach(image=>image.loading='eager');
+  for(const button of dialog.querySelectorAll('[data-piece-view]')){
+    button.setAttribute('aria-pressed',String(button.dataset.pieceView===view));
+  }
+  controls.hidden = !hasStones(id);
+  detail('material-source').hidden = technical || !hasStones(id);
+  if(hasStones(id)){
+    mark(controls,m[0]);
+    detail('detail-stone').textContent = m[1];
+    detail('material-source').href = m[4];
+    detail('material-source').textContent = 'Índice de piedra · '+m[2]+' €/m² ↗';
+  } else {
+    detail('material-source').removeAttribute('href');
+    detail('detail-stone').textContent = '';
+  }
+  detail('detail-price').textContent = estimatedPrice(p,m);
+}
+
+function openDetail(card) {
+  activeId = card.dataset.product;
+  const p = productById.get(activeId);
+  opener = card.querySelector('.product-open');
+  stage.dataset.product = activeId;
+  stage.querySelector('.detail-image-alt-title').textContent = p[1];
+  const baseOnly = activeId===STONE_METAL_ID;
+  const concept = p[3]===null;
+  detail('detail-index').textContent = p[2]+' · '+(baseOnly||concept?'Concepto':p[7]?'Referencia comparable':'Estimación de categoría');
+  detail('detail-product-title').textContent = p[1];
+  detail('detail-summary').textContent = p[6]+'.';
+  detail('detail-benchmark-label').textContent = baseOnly?'Orientación para la versión base':concept?'Diseño conceptual':'Referencia estimada';
+  detail('detail-price').classList.toggle('no-price',concept);
+  detail('detail-comparable').textContent = baseOnly ? STONE_METAL_PRICE_NOTE
+    : concept ? 'Diseño conceptual sin precio ni dimensiones confirmadas.'
+    : (p[7]?'Estimación basada en un artículo o una familia comparable.':'Estimación a partir de otras piezas de la misma categoría.')+' El precio real está sin confirmar.';
+  const source = detail('detail-source');
+  source.hidden = concept || baseOnly;
+  if(source.hidden) source.removeAttribute('href');
+  else source.href = links[p[5]];
+  drawDetail();
+  if(!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  close.focus({preventScroll:true});
+}
+
+function selectChess(button) {
+  const id = button.dataset.chessVariant;
+  selections.set(CHESS_ID,id);
+  drawCard(CHESS_ID);
+  if(dialog.open) drawDetail();
+  const host = dialog.open?stage:cards.get(CHESS_ID);
+  host.querySelector('[data-chess-variant="'+id+'"]').focus({preventScroll:true});
+}
+
 grid.addEventListener('click',event=>{
- const choice=event.target.closest('[data-chess-variant]');
- if(choice){chessVariantId=choice.dataset.chessVariant;render();return;}
- const card=event.target.closest('.product-model');
- if(card&&!event.target.closest('a'))openDetail(card);
+  const chess = event.target.closest('[data-chess-variant]');
+  if(chess) return selectChess(chess);
+  if(event.target.closest('a,.stone-samples,.chess-variants')) return;
+  const card = event.target.closest('.product-model');
+  if(card) openDetail(card);
 });
-dialog.querySelector('.detail-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{
- const choice=event.target.closest('[data-chess-variant]');
- if(choice){chessVariantId=choice.dataset.chessVariant;render();return;}
- if(event.target===dialog)dialog.close();
+  if(event.target===dialog || event.target.closest('.detail-close')) return dialog.close();
+  const chess = event.target.closest('[data-chess-variant]');
+  if(chess) return selectChess(chess);
+  const view = event.target.closest('[data-piece-view]');
+  if(view) drawDetail(view.dataset.pieceView);
 });
 dialog.addEventListener('close',()=>{
- // El evento close es asíncrono. Una ficha nueva puede abrirse antes de que
- // llegue el evento anterior: no borrar entonces el producto ya activo.
- if(dialog.open)return;
- detailStage.dataset.product='';
- if(detailOpener&&detailOpener.isConnected)detailOpener.focus({preventScroll:true});
+  if(dialog.open) return;
+  stage.removeAttribute('data-product');
+  activeId = null;
+  if(opener?.isConnected) opener.focus({preventScroll:true});
 });
-detailPicker.addEventListener('change',()=>{
- picker.value=detailPicker.value;
- render();
-});
-picker.addEventListener('change',render);
-filters.forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.categoryFilter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render()}));
-render();
-// A direct link opens this product without depending on its position in the grid.
-function openLinkedProduct(){
- if(window.location.hash!=='#'+STONE_METAL_ID)return;
- const card=document.getElementById(STONE_METAL_ID);
- if(!card)return;
- picker.value='macael';
- category='Todos';
- filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.categoryFilter===category)));
- render();
- openDetail(card);
+
+function filterCategory(family) {
+  let count = 0;
+  for(const card of cards.values()){
+    card.hidden = family!=='Todos' && card.dataset.category!==family;
+    if(!card.hidden) count++;
+  }
+  filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.categoryFilter===family)));
+  root.querySelector('#catalog-count').textContent = count+' propuestas';
 }
+filters.forEach(btn=>{
+  const family = btn.dataset.categoryFilter;
+  const amount = family==='Todos'?products.length:products.filter(p=>p[2]===family).length;
+  const counter = document.createElement('span');
+  counter.textContent = ' '+amount;
+  btn.replaceChildren(family,counter);
+  btn.addEventListener('click',()=>filterCategory(family));
+});
+grid.replaceChildren(...products.map(makeCard));
+filterCategory('Todos');
+function openLinkedProduct() {
+  const id = location.hash.slice(1);
+  if(!cards.has(id)) return;
+  if(cards.get(id).hidden) filterCategory('Todos');
+  openDetail(cards.get(id));
+}
+// Solo la primera apertura directa utiliza la fotografía de Macael del producto 25.
+if(location.hash==='#'+STONE_METAL_ID) selectStone(STONE_METAL_ID,'macael');
 window.addEventListener('hashchange',openLinkedProduct);
 openLinkedProduct();
 window.LITOS_CATALOG_INFO=Object.freeze({materials:materials.length,products:products.length,modelSensitivity:0.3,tonalMockup:false,approvedVariantImages:Object.keys(approvedVariants).length+Object.keys(stoneMetalVariants).length,technicalDrawings:Object.keys(approvedTechnicalDrawings).length,technicalView:TECHNICAL_VIEW});
