@@ -77,10 +77,10 @@ with sync_playwright() as pw:
         choose('plano-tecnico')
         drawing=page.locator('.detail-stage .technical-drawing-figure img')
         assert drawing.count()==1
-        assert drawing.get_attribute('src')=='assets/catalogo/planos/mesa-centro-mon.png'
+        assert drawing.get_attribute('src')=='assets/catalogo/planos-r1/mesa-centro-mon.png'
         drawing.evaluate('(im)=>{im.loading="eager"}')
         drawing.evaluate('(im)=>im.decode()')
-        assert drawing.evaluate('(im)=>im.naturalWidth===1600&&im.naturalHeight===1200')
+        assert drawing.evaluate('(im)=>im.naturalWidth===2100&&im.naturalHeight===1486')
         assert drawing.evaluate('(im)=>getComputedStyle(im).objectFit')=='contain'
         assert page.locator('.piece-grid .technical-drawing-figure img').count()==0
         assert page.locator('.piece-grid .technical-placeholder').count()==0
@@ -113,7 +113,7 @@ with sync_playwright() as pw:
         assert natural.get_attribute('src')=='assets/catalogo/revisiones/20261013/travertino-seleccion/mesa-aux-bal__travertino.png'
         natural.evaluate('(e)=>e.decode()')
         choose('plano-tecnico')
-        assert page.locator('.detail-stage .technical-drawing-figure img').get_attribute('src')=='assets/catalogo/revisiones/20261013/planos-12-seleccion/mesa-aux-bal.png'
+        assert page.locator('.detail-stage .technical-drawing-figure img').get_attribute('src')=='assets/catalogo/planos-r1/mesa-aux-bal.png'
         choose('marquina')
         page.locator('.detail-close').click()
         assert not dialog.is_visible()
@@ -159,7 +159,7 @@ with sync_playwright() as pw:
             image.evaluate('(el)=>el.decode()')
             assert image.evaluate('(el)=>el.naturalWidth===1024&&el.naturalHeight===1536')
         choose('plano-tecnico')
-        assert page.locator('.detail-stage .technical-drawing-figure img').get_attribute('src')=='assets/catalogo/revisiones/20261013/planos-12-seleccion/macetero.png'
+        assert page.locator('.detail-stage .technical-drawing-figure img').get_attribute('src')=='assets/catalogo/planos-r1/macetero.png'
         page.locator('.detail-close').click()
 
         # Mesa auxiliar pedestal: all new stone materials are displayed and synced.
@@ -173,7 +173,7 @@ with sync_playwright() as pw:
             im.evaluate('(e)=>e.decode()')
             assert im.evaluate('(e)=>e.naturalWidth===1122&&e.naturalHeight===1402')
         choose('plano-tecnico')
-        assert page.locator('.detail-stage .technical-drawing-figure img').get_attribute('src')=='assets/catalogo/planos/mesa-aux-ped.png'
+        assert page.locator('.detail-stage .technical-drawing-figure img').get_attribute('src')=='assets/catalogo/planos-r1/mesa-aux-ped.png'
         page.locator('.detail-close').click()
         assert not dialog.is_visible()
 
@@ -190,10 +190,10 @@ with sync_playwright() as pw:
         before_technical=page.locator('#detail-price').inner_text()
         choose('plano-tecnico')
         revised_plan=page.locator('.detail-stage .technical-drawing-figure img')
-        assert revised_plan.get_attribute('src')=='assets/catalogo/revisiones/20261013/planos/consola-esc.png'
+        assert revised_plan.get_attribute('src')=='assets/catalogo/planos-r1/consola-esc.png'
         revised_plan.evaluate('(e)=>{e.loading="eager"}')
         revised_plan.evaluate('(e)=>e.decode()')
-        assert revised_plan.evaluate('(e)=>e.naturalWidth===1448&&e.naturalHeight===1086')
+        assert revised_plan.evaluate('(e)=>e.naturalWidth===2100&&e.naturalHeight===1486')
         assert page.locator('#detail-price').inner_text()==before_technical
         page.locator('.detail-close').click()
         assert not dialog.is_visible()
@@ -202,10 +202,10 @@ with sync_playwright() as pw:
         assert dialog.is_visible()
         choose('plano-tecnico')
         sheet=page.locator('.detail-stage .technical-drawing-figure img')
-        assert sheet.count()==1 and sheet.get_attribute('src')=='assets/catalogo/revisiones/20261013/planos-12-seleccion/macetero.png'
+        assert sheet.count()==1 and sheet.get_attribute('src')=='assets/catalogo/planos-r1/macetero.png'
         sheet.evaluate('(im)=>{im.loading="eager"}')
         sheet.evaluate('(im)=>im.decode()')
-        assert sheet.evaluate('(im)=>im.naturalWidth===1600&&im.naturalHeight===1200')
+        assert sheet.evaluate('(im)=>im.naturalWidth===2100&&im.naturalHeight===1486')
         page.locator('.detail-close').click()
         assert not dialog.is_visible()
         page.locator('[data-category-filter="Baño"]').click()
@@ -230,7 +230,7 @@ with sync_playwright() as pw:
                     assert image.evaluate('(im)=>[im.naturalWidth,im.naturalHeight]')==dimensions
                     assert image.evaluate('(im)=>getComputedStyle(im).filter')=='none'
             choose('plano-tecnico')
-            assert page.locator('.detail-stage .technical-placeholder').count()==1
+            assert page.locator('.detail-stage .technical-drawing-figure img').get_attribute('src')=='assets/catalogo/planos-r1/mesa-auxiliar-base-cruzada.png'
             page.locator('.detail-close').click()
             assert not dialog.is_visible()
         # New product: exercise all nine photos, honest pricing and keyboard behavior on mobile and desktop.
@@ -266,7 +266,7 @@ with sync_playwright() as pw:
                 assert ' '.join(card.locator('.piece-amount').inner_text().split())=='Desde 395 €'
                 assert page.locator('.detail-copy a').count()==0
             choose('plano-tecnico')
-            assert page.locator('.detail-stage .technical-placeholder').count()==1
+            assert page.locator('.detail-stage .technical-drawing-figure img').get_attribute('src')=='assets/catalogo/planos-r1/mesa-auxiliar-piedra-metal.png'
             assert page.locator('.piece-grid .technical-placeholder').count()==0
             assert page.locator('.piece-grid .technical-drawing-figure img').count()==0
             assert ' '.join(page.locator('#detail-price').inner_text().split())=='Desde 395 €'

@@ -139,7 +139,7 @@
     const finish=paint(state.finish,material.dark);
     const svg=node('svg',{xmlns:NS,viewBox:'0 0 1000 1000',width:1000,height:1000,role:'img','aria-labelledby':'memorial-svg-title memorial-svg-description','data-model':model.id,'data-stone':material.id,'data-variant':variant.id,'data-type':font.id,'data-finish':finish.id,'data-layout':layout.id});
     add(svg,'title',{id:'memorial-svg-title'},'Composición orientativa en '+material.name);
-    add(svg,'desc',{id:'memorial-svg-description'},'Recreación digital por capas. '+model.name+'. '+layout.name+'. No es un plano de fabricación.');
+    add(svg,'desc',{id:'memorial-svg-description'},'Recreación digital por capas. '+model.name+'. '+layout.name+'.');
     const defs=add(svg,'defs');
     add(defs,'style',{},`@font-face{font-family:"${font.family}";src:url("${resources[font.path]}") format("woff2");font-style:${font.style};font-weight:400}`);
     const stage=add(defs,'radialGradient',{id:'stage-light',cx:'.25',cy:'.12',r:'.95'});
@@ -342,7 +342,6 @@
       for(const box of [symbolBox,flowerBox,textBox,devotionalBox,secondaryBox].filter(Boolean))add(guides,'rect',{x:box.x,y:box.y,width:box.w,height:box.h});
     }
     add(svg,'text',{x:500,y:916,'text-anchor':'middle','font-family':'Arial, sans-serif','font-size':13,'letter-spacing':2,fill:'#5e594f'},'LITOS · SIMULACIÓN ORIENTATIVA');
-    add(svg,'text',{x:500,y:942,'text-anchor':'middle','font-family':'Arial, sans-serif','font-size':12,fill:'#716c63'},'Textura recreada · No es un plano de fabricación');
     const movable=boxes.filter(b=>['symbol','devotional','ornament','secondary'].includes(b.kind));
     const texts=boxes.filter(b=>b.kind.startsWith('text:'));
     const intersects=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;

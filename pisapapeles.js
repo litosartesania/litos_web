@@ -42,7 +42,7 @@ function show(id){
   $("#paper-caption").textContent=({
     examples:"Imagen conceptual de dos grabados en Verde Alpi y Carrara.",
     design:byStone.get(current).label+" · Simulación del grabado y la veta.",
-    dimensions:"Medidas en centímetros. Cantos planos y esquinas a 90°."
+    dimensions:"100 × 100 × 20 mm · Pulsa el plano para ampliar."
   })[id];
   if(id==="design")drawPaper();
 }

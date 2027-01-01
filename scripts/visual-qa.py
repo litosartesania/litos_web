@@ -312,7 +312,6 @@ with sync_playwright() as app:
      # Drawings are scoped to the open model. The grid retains its photos and prices.
      dialog=page.locator('#product-dialog')
      drawings={}
-     missing=set()
      for card in page.locator('.piece-grid .piece-card').all():
       model=card.get_attribute('data-product')
       photo=card.locator('img').first.get_attribute('src')
@@ -328,23 +327,19 @@ with sync_playwright() as app:
       assert dialog.locator('#detail-price').inner_text()==price
       assert card.locator('img').first.get_attribute('src')==photo
       image=dialog.locator('.technical-drawing-figure img')
-      if image.count():
-       drawings[model]=image.get_attribute('src')
-       image.evaluate('(el)=>el.decode()')
-       assert image.evaluate("(el)=>el.naturalWidth===(el.src.includes('/revisiones/20261013/planos/')?1448:1600)&&el.naturalHeight===(el.src.includes('/revisiones/20261013/planos/')?1086:1200)")
-      else:
-       assert dialog.locator('.technical-placeholder').count()==1
-       missing.add(model)
+      assert image.count()==1
+      drawings[model]=image.get_attribute('src')
+      image.evaluate('(el)=>el.decode()')
+      assert image.evaluate("(el)=>el.naturalWidth===2100&&el.naturalHeight===1486")
+      assert dialog.locator('.technical-drawing-figure a').get_attribute('href')==drawings[model]
       dialog.locator('[data-piece-view="material"]').click()
       assert dialog.locator('.technical-placeholder, .technical-drawing-figure').count()==0
       assert dialog.locator('.detail-stage img').first.get_attribute('src')==photo
       assert dialog.locator('.detail-copy a').count()==0
       dialog.locator('.detail-close').click()
-     assert len(drawings)==21 and missing=={'mesa-auxiliar-piedra-metal','ajedrez-marmol','mesa-parchis-taracea-piedra','mesa-auxiliar-base-cruzada'}
-     for model in ('mesa-aux-bal','consola-rect','banco-rect','lavabo-sobre','encimera-bano','encimera-cocina','balda','panel','bandeja','peana','cuenco','macetero'):
-      assert drawings[model]=='assets/catalogo/revisiones/20261013/planos-12-seleccion/'+model+'.png'
-     for model in ('mesa-comedor-oval','consola-esc'):
-      assert drawings[model]=='assets/catalogo/revisiones/20261013/planos/'+model+'.png'
+     assert len(drawings)==25
+     for model in drawings:
+      assert drawings[model]=='assets/catalogo/planos-r1/'+model+'.png'
      page.locator('[data-category-filter="Baño"]').click()
      assert page.locator('.piece-card:visible').count()==3
      page.locator('[data-category-filter="Todos"]').click()

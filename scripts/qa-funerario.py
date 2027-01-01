@@ -50,7 +50,7 @@ with sync_playwright() as p:
         plan=pending_plan.value
         assert plan.suggested_filename=='LITOS-plano-colocacion-orientativo.svg' and plan.failure() is None
         plan_text=Path(plan.path()).read_text(encoding='utf8')
-        assert 'width="900"' in plan_text and 'height="700"' in plan_text and 'NO USAR PARA CORTE' in plan_text
+        assert 'width="900"' in plan_text and 'height="700"' in plan_text and 'NO USAR PARA CORTE' not in plan_text and 'COTAS' in plan_text
         page.locator('#memorial-layout').select_option('devocionlateral')
         page.locator('#memorial-gallery-religiosas .memorial-motif[data-item-id="cristo-corona"]').click()
         page.wait_for_selector('[data-slot="devotional"] image')
