@@ -81,7 +81,7 @@ with sync_playwright() as app:
      assert page.locator('.memorial-motif-section').count()==6
      assert page.locator('#memorial-gallery-category').count()==0
      assert page.locator('#memorial-model option').count()==10
-     assert page.locator('#memorial-stone option').count()==7
+     assert page.locator('#memorial-stone option').count()==8
      assert page.locator('#memorial-type option').count()==10
      page.wait_for_selector('#memorial-workbench[data-ready="true"]',state='attached')
      submenu.locator('[data-family="columbario"]').click()
@@ -90,6 +90,12 @@ with sync_playwright() as app:
      submenu.locator('#memorial-explore').click()
      assert page.locator('.memorial-case-card').count()==18
      page.locator('#memorial-create').click()
+     travertino=page.locator('#memorial-swatches button[data-stone="travertino"]')
+     travertino.click()
+     page.wait_for_selector('#memorial-slab[data-stone="travertino"][data-finish="oscuro"]')
+     assert travertino.get_attribute('aria-pressed')=='true'
+     assert page.locator('#memorial-stone option:checked').inner_text()=='Travertino'
+     assert 'Travertino' in page.locator('#memorial-caption').inner_text()
      page.locator('.memorial-controls details').evaluate_all('(els)=>els.forEach(e=>e.open=true)')
      page.locator('#memorial-model').select_option('columbario')
      page.locator('#memorial-stone').select_option('macael')

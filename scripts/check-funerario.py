@@ -1,20 +1,27 @@
 """Static consistency and privacy checks for the isolated memorial implementation."""
 from pathlib import Path
-import json,hashlib,re,xml.etree.ElementTree as ET
+import base64,json,hashlib,re,xml.etree.ElementTree as ET
 root=Path(__file__).resolve().parents[1]
 catalog=json.loads((root/'assets/funerario/configuracion/catalogo.json').read_text())
 commercial=json.loads((root/'assets/funerario/configuracion/modelos-comerciales.json').read_text())
 manifest=json.loads((root/'docs/FUNERARIO_ASSETS_MANIFEST.json').read_text())
 review_manifest=json.loads((root/'docs/FUNERARIO_REVIEW_ASSETS_MANIFEST.json').read_text())
-assert len(catalog['materials'])==7 and sum(len(m['variants']) for m in catalog['materials'])==14
+assert len(catalog['materials'])==8
+assert {m['id'] for m in catalog['materials']}=={'sudafrica','absoluto','tezal','macael','italia','champagne','quintana','travertino'}
 assert len(catalog['ornaments'])==60 and len(catalog['fonts'])==10
 assert len(catalog['layouts'])==12 and len(catalog['models'])==10
 assert len(commercial['models'])==18 and len(catalog['accessories'])==15
-assert len(manifest['files'])==146 and len(review_manifest['files'])==0
+assert len(manifest['files'])==148 and len(review_manifest['files'])==0
 face=catalog['models'][0]['face'];assert 0<face[2]<=1 and 0<face[3]<=1
 bundle=(root/'funerario-recursos.js').read_text()
 pack=json.loads(bundle.split('window.LitosMemorialData=',1)[1].rstrip().rstrip(';'))
 assert pack['catalog']=={**catalog,'commercialModels':commercial['models']}
+for material in catalog['materials']:
+    assert [v['id'] for v in material['variants']]==['1','2']
+    textures=[(root/v['path']).read_bytes() for v in material['variants']]
+    assert textures[0]!=textures[1],material['id']
+    for variant,data in zip(material['variants'],textures):
+        assert pack['resources'][variant['path']]=='data:image/webp;base64,'+base64.b64encode(data).decode('ascii')
 for entry in manifest['files']+review_manifest['files']:
     data=(root/entry['path']).read_bytes()
     assert len(data)==entry['bytes'] and hashlib.sha256(data).hexdigest()==entry['sha256']
@@ -77,4 +84,4 @@ assert 'SIMULACIÓN ORIENTATIVA' in (root/'funerario-compositor.js').read_text()
 assert 'LITOS-simulacion-orientativa.png' in (root/'funerario-exportar.js').read_text()
 assert set(pack['resources'])=={v['path'] for m in catalog['materials'] for v in m['variants']}|{f['path'] for f in catalog['fonts']}|{o['path'] for o in catalog['ornaments'] if o.get('format')!='image/webp'}|{p for a in catalog['accessories'] for p in (a['path'],a['thumbnailPath'])}|{o['thumbnailPath'] for o in catalog['ornaments'] if o['id'] in {p['state'].get(slot) for p in commercial['models'] for slot in ['symbol','devotional','ornament','secondary']} and o.get('thumbnailPath')}
 assert {x['path'] for x in manifest['files'] if '/ornamentos/religiosas/relieves/' in x['path']}=={p for o in catalog['ornaments'] if o['id'] in figuratives for p in (o['path'],o['thumbnailPath'])}
-print('PASS: 146 public assets, 18 commercial models, 15 accessory resources, 8 selectable relief prototypes loaded on demand, 5 rejected drawings hidden and local-only runtime')
+print('PASS: 148 public assets, 8 stones with two textures each, 18 commercial models, 15 accessory resources, 8 selectable relief prototypes loaded on demand, 5 rejected drawings hidden and local-only runtime')

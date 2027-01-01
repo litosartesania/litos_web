@@ -775,6 +775,7 @@ html:has(.product-dialog[open]){overflow:hidden}
 .memorial-controls{
  display:block;
  min-width:0;
+ container-type:inline-size;
  padding:.2rem .95rem 1rem;
 }
 .memorial-controls details{
@@ -788,6 +789,11 @@ html:has(.product-dialog[open]){overflow:hidden}
 .memorial-controls summary{min-height:54px;font-size:.9rem}
 .memorial-controls .memorial-panel{padding-bottom:.95rem}
 .memorial-controls .memorial-swatches{grid-template-columns:repeat(4,minmax(0,1fr))}
+@container (max-width:18rem){
+ .memorial-controls .memorial-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .memorial-swatch img{aspect-ratio:2.5}
+ .memorial-swatch span{min-height:0}
+}
 .memorial-controls .memorial-panel select,
 .memorial-controls .memorial-panel textarea{font-size:.85rem}
 .memorial-display{
