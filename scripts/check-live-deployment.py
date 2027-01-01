@@ -56,7 +56,7 @@ FILES = {
     "mobiliario.html": (
         "muestras.js?v=hoja-20261230-fichas",
         "styles.css?v=limpieza-20261230-menu-planos-r1",
-        "catalogo-precios.js?v=planos-r1",
+        "catalogo-precios.js?v=planos-r2",
         "Colección conceptual · 25 productos · 9 piedras · 25 planos",
         'class="catalog-workspace"',
         CONTACT_ACTION,
@@ -65,7 +65,7 @@ FILES = {
         "Inscripciones en piedra",
         "Pisapapeles de piedra", "Nombre Apellido Apellido", 'data-paper-view="dimensions"', "Canto recto pulido", "Esquina a 90°",
         "muestras.js?v=hoja-20261230-fichas", "pisapapeles.js?v=planos-r1",
-        "pisapapeles-verde-carrara.webp",
+        "pisapapeles-verde-carrara.webp", "pisapapeles.png?v=r2",
         'id="paper-price"', "Precio orientativo por unidad",
         "Mural «Si…»",
         "Placa «Si…»",
@@ -302,7 +302,7 @@ EXTRA_TRAVERTINE=json.loads((ROOT/'docs/TRAVERTINO_7_EXTRAS_INTEGRACION_20261013
 assert len(EXTRA_TRAVERTINE)==7 and len({x['product_id'] for x in EXTRA_TRAVERTINE})==7
 REVISIONS=[i for i in REVISIONS if i['kind']=='material_variant']
 assert len(REVISIONS)==9
-PLANS=json.loads((ROOT/'docs/PLANOS_R1.json').read_text())
+PLANS=json.loads((ROOT/'docs/PLANOS_R2.json').read_text())
 assert len(PLANS)==26 and len({p['product_id'] for p in PLANS})==26
 
 MESA_AUX_PHOTOS=json.loads((ROOT/'docs/MESA_AUX_PED_8_VARIANTES_20261013.json').read_text(encoding='utf-8'))['images']

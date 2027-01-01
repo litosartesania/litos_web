@@ -143,13 +143,23 @@ items=[i for m in manifests for i in m['items']]
 variants={i['path'] for i in items}
 assert len(variants)==63 and all(p.startswith('assets/catalogo/variantes/') and p.endswith('.png') and '..' not in Path(p).parts for p in variants)
 expected.update(variants)
-plans=json.loads((root.parent/'docs/PLANOS_R1.json').read_text())
+plans=json.loads((root.parent/'docs/PLANOS_R2.json').read_text())
 plan_paths={p['path'] for p in plans}
 assert len(plans)==len(plan_paths)==len({p['product_id'] for p in plans})==26
 assert sum(p['size_bytes'] for p in plans)<6000000
+shelf_faces={'mesa-aux-bal':[245,275],'mesa-auxiliar-piedra-metal':[132,148]}
+assert set(shelf_faces)=={p['product_id'] for p in plans if 'shelf_faces_mm' in p}
 for p in plans:
  assert re.fullmatch('[a-z0-9-]+',p['product_id']) and p['path']=='assets/catalogo/planos-r1/'+p['product_id']+'.png'
  assert len(p['chains_mm'])==len(p['dimensions_mm'])==3
+ # Las cadenas se extraen de las llamadas de acotación de planta y perfil.
+ assert p['view_dimensions_mm']==p['chains_mm'],('missing dimensions',p['product_id'])
+ levels=p['levels_mm']
+ assert levels==sorted(set(levels)) and levels[0]==0 and levels[-1]==p['dimensions_mm'][2]
+ if p['product_id'] in shelf_faces:
+  low,high=shelf_faces[p['product_id']]
+  assert p['shelf_faces_mm']==[low,high] and low in levels and levels[levels.index(low)+1]==high
+  assert high-low in p['view_dimensions_mm'][2]
  for parts,total in zip(p['chains_mm'],p['dimensions_mm']):
   assert parts and min(parts)>0 and sum(parts)==total,(p['product_id'],parts,total)
 expected.update(plan_paths)
@@ -454,7 +464,8 @@ assert all(x in htmls['grabados.html'] for x in ('pisapapeles.js?v=planos-r1','i
 paper=(root/'pisapapeles.js').read_text(encoding='utf-8')
 assert all(x not in paper+samples for x in ('fetch(', 'XMLHttpRequest','sendBeacon','localStorage','sessionStorage','document.cookie','innerHTML'))
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
-assert 'catalogo-precios.js?v=planos-r1' in htmls['mobiliario.html']
+assert htmls['grabados.html'].count('assets/catalogo/planos-r1/pisapapeles.png?v=r2')==2
+assert 'catalogo-precios.js?v=planos-r2' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
 assert all((root/'catalogo-precios.js').read_text().count(item['path'])==(0 if item['path'].startswith('assets/catalogo/variantes/consola-esc__') else 1) for item in items)
