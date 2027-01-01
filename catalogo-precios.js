@@ -45,8 +45,10 @@ const showTechnical=card=>{
  const key='technical__'+id;
  if(host.dataset.view===key)return;
  const figure=document.createElement('figure');figure.className='technical-drawing-figure';
- const full=document.createElement('a');full.href=file;full.target='_blank';full.rel='noopener noreferrer';
- const img=document.createElement('img');img.src=file;img.width=2100;img.height=1486;
+ // Conservar los enlaces compartidos y renovar las copias guardadas en el navegador.
+ const url=file+'?v=r2';
+ const full=document.createElement('a');full.href=url;full.target='_blank';full.rel='noopener noreferrer';
+ const img=document.createElement('img');img.src=url;img.width=2100;img.height=1486;
  img.alt='Plano de '+card.querySelector('h3').textContent+' con cotas en milímetros';
  const label=document.createElement('span');label.textContent='Ampliar plano ↗';
  full.append(img,label);figure.append(full);host.replaceChildren(figure);

@@ -339,7 +339,7 @@ with sync_playwright() as app:
       dialog.locator('.detail-close').click()
      assert len(drawings)==25
      for model in drawings:
-      assert drawings[model]=='assets/catalogo/planos-r1/'+model+'.png'
+      assert drawings[model]=='assets/catalogo/planos-r1/'+model+'.png?v=r2'
      page.locator('[data-category-filter="Baño"]').click()
      assert page.locator('.piece-card:visible').count()==3
      page.locator('[data-category-filter="Todos"]').click()
