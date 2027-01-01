@@ -47,7 +47,8 @@ with sync_playwright() as p:
    assert page.locator('#memorial-text').input_value()=='NOMBRE APELLIDO'
   if model['id']=='nicho-cruz-incisa-florero':
    # Relative geometry and fictitious lettering must travel with a selected case.
-   assert page.locator('#memorial-symbol-scale').input_value()=='100'
+   # 100% of this preset's original cross zone is 63% of the 1080 x 720 face.
+   assert page.locator('#memorial-symbol-scale').input_value()=='63'
    assert page.locator('#memorial-symbol-x').input_value()=='50'
    assert page.locator('#memorial-symbol-y').input_value()=='50'
    assert page.locator('#memorial-accessory-x').input_value()=='91'
@@ -58,6 +59,7 @@ with sync_playwright() as p:
    assert page.locator('#memorial-field-epitaph').input_value()=='D. E. P.'
    bounds=page.locator('[data-slot=symbol] svg').evaluate('(e)=>({w:+e.getAttribute("width"),h:+e.getAttribute("height"),ratio:e.getAttribute("preserveAspectRatio")})')
    assert bounds['h']>bounds['w']*1.2 and bounds['ratio']=='none',bounds
+   assert abs(bounds['h']-700*720/1080*.63)<.01,bounds
    assert page.locator('[data-slot=accessory][data-accessory=florero-conico-acero]').count()==1
    name_ratio=float(page.locator('[data-field=name]').get_attribute('data-height-ratio'))
    assert .045<=name_ratio<=.0551,name_ratio

@@ -65,10 +65,33 @@ try:
   with page.expect_download() as pending:page.locator('#memorial-download').click()
   data=Path(pending.value.path()).read_bytes()
   assert data[:8]==b'\x89PNG\r\n\x1a\n' and int.from_bytes(data[16:20],'big')==2000
+  # The outline tree is a separate vector, selectable in either slot without a full-image request.
+  for group,slot in [('flores','ornament'),('secondary','secondary')]:
+   button=page.locator(f'#memorial-gallery-{group} [data-item-id="arbol-lineal"]')
+   button.click()
+   layer=page.locator(f'[data-slot="{slot}"][data-ornament="simbolos:arbol-lineal"] svg')
+   layer.wait_for()
+   assert button.get_attribute('aria-pressed')=='true'
+   assert page.locator('#memorial-'+slot).input_value()=='arbol-lineal'
+   path=layer.locator('path')
+   assert path.get_attribute('fill')=='none' and path.get_attribute('stroke')=='currentColor'
+   assert layer.evaluate('el=>{const b=el.getBBox(),v=el.viewBox.baseVal;return b.x>=v.x&&b.y>=v.y&&b.x+b.width<=v.x+v.width&&b.y+b.height<=v.y+v.height}')
+  assert page.locator('[data-ornament="simbolos:arbol-lineal"]').count()==2
+  # Both trees must reach the full face, even when the layout suggests a small motif.
+  for slot in ['ornament','secondary','devotional']:
+   scale=page.locator(f'#memorial-{slot}-scale')
+   scale.evaluate('el=>{el.value=el.max;el.dispatchEvent(new Event("input"))}')
+   page.wait_for_function('slot=>document.getElementById(slot+"-scale-value").textContent==="100 %"',arg=slot)
+   bounds=page.locator(f'[data-slot="{slot}"] svg').evaluate('el=>["x","y","width","height"].map(k=>+el.getAttribute(k))')
+   x,y,w,h=bounds
+   fx,fy,fw,fh=page.evaluate('()=>window.LitosMemorialData.catalog.models.find(m=>m.id===document.querySelector("#memorial-slab").dataset.model).face.map(n=>n*1000)')
+   assert x>=fx-.01 and y>=fy-.01 and x+w<=fx+fw+.01 and y+h<=fy+fh+.01,bounds
+   assert abs(max(w/fw,h/fh)-1)<.0001,bounds
+   if slot!='devotional':assert abs(w/h-.796)<.0001,bounds
   assert not any('TEXTO%20DE%20PRUEBA' in u for u in requests)
   assert not errors,errors
   assert all(u.startswith('blob:') or urlsplit(u).hostname=='127.0.0.1' for u in requests),requests
-  print('PASS: eight thumbnails, one selected full image, stone change reuses art, accessory retry recovery, PNG 2000 px, no visitor text requests')
+  print('PASS: eight thumbnails, one selected full image, stone change reuses art, accessory retry recovery, full-size symbols, PNG 2000 px, no visitor text requests')
   browser.close()
 finally:
  server.shutdown();server.server_close();thread.join(timeout=2)
