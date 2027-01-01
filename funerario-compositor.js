@@ -48,20 +48,28 @@
     if(!resource)throw Error('Motivo no disponible en esta vista.');
     const raster=entry.path.endsWith('.png')||entry.path.endsWith('.webp');
     const source=raster?null:new DOMParser().parseFromString(resource,'image/svg+xml').documentElement;
-    const factor=clamp(placement.scale,25,250)/100;
     // Certain engraved crosses are deliberately tall: a square placement
     // container compresses them compared with actual workshop compositions.
     const aspect=raster&&entry.digitalSize?entry.digitalSize[0]/entry.digitalSize[1]:
       Number.isFinite(entry.displayAspect)&&entry.displayAspect>0?entry.displayAspect:1;
-    const fullWidth=Math.min(box.w,box.h*aspect),fullHeight=fullWidth/aspect;
-    // The layout box supplies the initial size/centre; the sliders span the entire face.
-    const fit=Math.min(factor,(face.w*.96)/fullWidth,(face.h*.96)/fullHeight);
-    const width=fullWidth*fit,height=fullHeight*fit;
+    // Presets use the original layout zone. A manual size is a fraction of
+    // the largest undistorted artwork that fits on the available stone.
+    const manual=Number.isFinite(placement.facePercent);
+    const rise=face.archRise||0;
+    const maxWidth=Math.min(face.w,(face.h-rise)*aspect);
+    const zoneWidth=Math.min(box.w,box.h*aspect);
+    const width=manual
+      ?maxWidth*clamp(placement.facePercent,1,100)/100
+      :Math.min(zoneWidth*placement.scale/100,maxWidth*.96);
+    const height=width/aspect;
     const homeX=clamp(box.x+(box.w-width)/2,face.x,face.x+face.w-width);
-    const homeY=clamp(box.y+(box.h-height)/2,face.y,face.y+face.h-height);
+    // Keep preset anchors in the curved area. A resized figure can be
+    // moved all the way to either side, so its corners must clear the arch.
+    const top=manual?face.y+rise:face.y;
+    const homeY=clamp(box.y+(box.h-height)/2,top,face.y+face.h-height);
     const travel=(value,first,home,last)=>value<=50?first+(home-first)*value/50:home+(last-home)*(value-50)/50;
     const x=travel(clamp(placement.x,0,100),face.x,homeX,face.x+face.w-width);
-    const y=travel(clamp(placement.y,0,100),face.y,homeY,face.y+face.h-height);
+    const y=travel(clamp(placement.y,0,100),top,homeY,face.y+face.h-height);
     const technique=techniqueOverride||entry.simulatedTechnique||'grabado';
     const filterName=technique==='aplique 3D'?'applied-relief':technique==='bajorrelieve'||technique.includes('talla')?'carved-relief':technique==='metal'||technique.includes('aplique metálico')?'metal-applique':raster?'pictorial-engraved':'engraved';
     const g=add(group,'g',{'data-ornament':category+':'+id,'data-slot':slot,'data-zone':JSON.stringify(box),'data-technique':technique,color,fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round',filter:`url(#${filterName})`});
@@ -69,7 +77,7 @@
     // Only vetted repository SVG paths are imported, never user content.
     const artWidth=raster&&entry.digitalSize?entry.digitalSize[0]:100;
     const artHeight=raster&&entry.digitalSize?entry.digitalSize[1]:100;
-    const nested=add(g,'svg',{x,y,width,height,viewBox:`0 0 ${artWidth} ${artHeight}`,
+    const nested=add(g,'svg',{x,y,width,height,viewBox:source?.getAttribute('viewBox')||`0 0 ${artWidth} ${artHeight}`,
       // Anisotropic scaling is intentional only for vetted elongated silhouettes.
       preserveAspectRatio:!raster&&entry.displayShape==='vertical'?'none':'xMidYMid meet',
       'aria-hidden':'true'});
@@ -77,7 +85,7 @@
       if(!resource.startsWith('data:image/png;base64,')&&!resource.startsWith('data:image/webp;base64,'))throw Error('Imagen PNG/WebP incorrecta.');
       add(nested,'image',{href:resource,x:0,y:0,width:artWidth,height:artHeight,preserveAspectRatio:'xMidYMid meet'});
     }else for(const child of source.children)if(child.localName!=='title')nested.append(document.importNode(child,true));
-    return {x,y,w:width,h:height};
+    return {x,y,w:width,h:height,facePercent:100*width/maxWidth};
   }
   // Independent original silhouettes; no accessory dimensions or fixings are certified.
   function accessory(group,state,face,slot='accessory'){
@@ -193,7 +201,8 @@
     add(contact,'feDropShadow',{dx:2.5,dy:4,stdDeviation:2,'flood-color':'#11100e','flood-opacity':.62});
     const pattern=add(defs,'pattern',{id:'stone',patternUnits:'userSpaceOnUse',x:face.x,y:face.y,width:Math.max(face.w,face.h),height:Math.max(face.w,face.h)});
     add(pattern,'image',{href:resources[variant.path],x:0,y:0,width:Math.max(face.w,face.h),height:Math.max(face.w,face.h),preserveAspectRatio:'xMidYMid meet'});
-    const shape=model.architecture==='arco'?`M${face.x},${face.y+80} Q${face.x+face.w/2},${face.y-60} ${face.x+face.w},${face.y+80} V${face.y+face.h} H${face.x}Z`:`M${face.x},${face.y}H${face.x+face.w}V${face.y+face.h}H${face.x}Z`;
+    const archRise=model.architecture==='arco'?Math.min(80,face.h/4):0;
+    const shape=model.architecture==='arco'?`M${face.x},${face.y+archRise} Q${face.x+face.w/2},${face.y-archRise*.75} ${face.x+face.w},${face.y+archRise} V${face.y+face.h} H${face.x}Z`:`M${face.x},${face.y}H${face.x+face.w}V${face.y+face.h}H${face.x}Z`;
     const clip=add(defs,'clipPath',{id:'slab-clip'});add(clip,'path',{d:shape});
     add(svg,'rect',{x:0,y:0,width:1000,height:1000,fill:'url(#stage-light)'});
     const surface=add(svg,'g',{'data-layer':'surface'});
@@ -254,20 +263,21 @@
     const effects=add(svg,'g',{'data-layer':'surface-effects','clip-path':'url(#slab-clip)'});
     add(effects,'rect',{x:face.x,y:face.y,width:face.w,height:face.h,fill:'url(#polish)'});
     const symbols=add(svg,'g',{'data-layer':'symbols','clip-path':'url(#slab-clip)'}),ornaments=add(svg,'g',{'data-layer':'ornaments','clip-path':'url(#slab-clip)'});
+    const motifFace={...face,archRise};
     const boxes=[],warnings=[];
     const symbolBox=zone(face,layout.symbol),flowerBox=zone(face,layout.flower),textBox=zone(face,layout.text);
     const devotionalBox=layout.devotional?zone(face,layout.devotional):null;
     const secondaryBox=layout.secondary?zone(face,layout.secondary):null;
-    const placedSymbol=ornament(symbols,state.symbol,'cruces',symbolBox,state.symbolPlacement,finish.color,'symbol',face);
+    const placedSymbol=ornament(symbols,state.symbol,'cruces',symbolBox,state.symbolPlacement,finish.color,'symbol',motifFace);
     if(placedSymbol)boxes.push({kind:'symbol',id:state.symbol,...placedSymbol});
-    const placedDevotional=ornament(symbols,state.devotional||'ninguno','religiosas',devotionalBox,state.devotionalPlacement||{x:50,y:50,scale:85},'#f0efe8','devotional',face,state.devotionalTechnique||'aplique 3D',material.dark);
+    const placedDevotional=ornament(symbols,state.devotional||'ninguno','religiosas',devotionalBox,state.devotionalPlacement||{x:50,y:50,scale:85},'#f0efe8','devotional',motifFace,state.devotionalTechnique||'aplique 3D',material.dark);
     if(placedDevotional)boxes.push({kind:'devotional',id:state.devotional,...placedDevotional});
     else if(state.devotional&&state.devotional!=='ninguno'&&!devotionalBox)warnings.push('La imagen religiosa necesita una composición con zona propia.');
     const flowerEntry=catalog.ornaments.find(o=>o.id===state.ornament&&(o.category==='flores'||o.category==='simbolos'));
-    const placedFlower=ornament(ornaments,state.ornament,flowerEntry?.category,flowerBox,state.ornamentPlacement,finish.color,'ornament',face,undefined,material.dark);
+    const placedFlower=ornament(ornaments,state.ornament,flowerEntry?.category,flowerBox,state.ornamentPlacement,finish.color,'ornament',motifFace,undefined,material.dark);
     if(placedFlower)boxes.push({kind:'ornament',id:state.ornament,...placedFlower});
     const secondaryEntry=catalog.ornaments.find(o=>o.id===state.secondary&&(o.category==='flores'||o.category==='simbolos'));
-    const placedSecondary=ornament(ornaments,state.secondary||'ninguno',secondaryEntry?.category,secondaryBox,state.secondaryPlacement||{x:50,y:50,scale:85},finish.color,'secondary',face,undefined,material.dark);
+    const placedSecondary=ornament(ornaments,state.secondary||'ninguno',secondaryEntry?.category,secondaryBox,state.secondaryPlacement||{x:50,y:50,scale:85},finish.color,'secondary',motifFace,undefined,material.dark);
     if(placedSecondary)boxes.push({kind:'secondary',id:state.secondary,...placedSecondary});
     else if(state.secondary&&state.secondary!=='ninguno'&&!secondaryBox)warnings.push('El motivo adicional necesita una composición con zona propia.');
     const accessoryLayer=add(svg,'g',{'data-layer':'accessories'});

@@ -5,7 +5,7 @@ const rejected=new Set(['madre','corona','ala','orantes','palomamedallon']);
 const review=catalog.ornaments.filter(o=>o.path.endsWith('.svg')&&o.validation&&o.rights&&o.publicSelectable!==false&&!rejected.has(o.id));
 const approvedPrototypeIds=new Set(['santiago','doblefilete','moldurada','metalica','florenzada','medalloncruz']);
 const proposed=review.filter(o=>approvedPrototypeIds.has(o.id)&&o.category==='cruces'&&o.publicSelectable===true);
-if(review.length!==15||proposed.length!==6)throw Error('Unexpected review gallery coverage');
+if(review.length!==16||proposed.length!==6)throw Error('Unexpected review gallery coverage');
 if(proposed.some(o=>o.commercialReady!==false))throw Error('All cross proposals must be commercially unvalidated');
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeSvg=s=>{

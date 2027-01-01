@@ -60,8 +60,10 @@ async () => {
   const currentFace=catalog.models.find(model=>model.id===document.getElementById('memorial-model').value).face;
   const crossHeight=Number(document.querySelector('[data-ornament="cruces:latina"] svg').getAttribute('height'));
   assert(Math.abs(top-currentFace[1]*1000)<.01&&Math.abs(bottom+crossHeight-(currentFace[1]+currentFace[3])*1000)<.01,'cross spans face vertically');
-  scale.value='250';scale.dispatchEvent(new Event('input'));await raf();
+  scale.value=scale.max;scale.dispatchEvent(new Event('input'));await raf();
   assert(Number(document.querySelector('[data-ornament="cruces:latina"] svg').getAttribute('width'))>sizeBefore*2,'expanded scale');
+  const largeCross=document.querySelector('[data-ornament="cruces:latina"] svg');
+  assert(Math.abs(Math.max(largeCross.width.baseVal.value/(currentFace[2]*1000),largeCross.height.baseVal.value/(currentFace[3]*1000))-1)<.0001,'cross fits the whole slab');
   for(const finish of catalog.finishes){await select('finish',finish.id);assert(document.getElementById('memorial-slab').dataset.finish,'engraving finish');}
   await select('finish','oro');
   assert(document.querySelector('[data-slot="symbol"]').getAttribute('color')===document.querySelector('[data-layer="text"]').getAttribute('fill'),'common ornament and text color');

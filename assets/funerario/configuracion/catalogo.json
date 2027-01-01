@@ -1922,6 +1922,37 @@
       "technicalValidation": "Pendiente de taller."
     },
     {
+      "id": "arbol-lineal",
+      "name": "Árbol lineal",
+      "category": "simbolos",
+      "path": "assets/funerario/ornamentos/simbolos/arbollineal.svg",
+      "displayAspect": 0.796,
+      "simulatedTechnique": "grabado",
+      "publicSelectable": true,
+      "commercialReady": false,
+      "digitalSize": [
+        655.9,
+        824
+      ],
+      "compatibleLayouts": [
+        "centrado",
+        "lateral",
+        "superior",
+        "separadores",
+        "devocionlateral",
+        "medallonsuperior",
+        "relievelateral",
+        "crucifijolateral",
+        "relievesuperior",
+        "cruzalta",
+        "cruzderecha",
+        "arbolateral"
+      ],
+      "rights": "Trazado vectorial aportado para el catálogo de LITOS. Solo incluye el motivo ornamental.",
+      "validation": "Grabado de contorno sin relleno. El taller debe comprobar el grosor mínimo de las líneas a la escala elegida.",
+      "technicalValidation": "Pendiente de prueba en piedra."
+    },
+    {
       "id": "incisaalta",
       "name": "Cruz incisa alta",
       "category": "cruces",

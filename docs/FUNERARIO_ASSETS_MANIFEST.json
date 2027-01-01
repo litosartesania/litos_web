@@ -209,8 +209,8 @@
     },
     {
       "path": "assets/funerario/configuracion/catalogo.json",
-      "bytes": 68314,
-      "sha256": "d9a4606b63bf04d1a109872e3c1e056644c89d780f206dc77fc138aea9814b32"
+      "bytes": 69305,
+      "sha256": "23370f6ca5202225a49e57dec6f55deaaf7c2e409d18ec6919c3c0f181c3b66d"
     },
     {
       "path": "assets/funerario/configuracion/modelos-comerciales.json",
@@ -671,6 +671,11 @@
       "path": "assets/funerario/ornamentos/separadores/roseta.svg",
       "bytes": 351,
       "sha256": "f3e85d0faae780d47a67342979aa7eb39d99405038386c4e1a08509948f36ac8"
+    },
+    {
+      "path": "assets/funerario/ornamentos/simbolos/arbollineal.svg",
+      "bytes": 64347,
+      "sha256": "e757d40ca490a83819b72f7e6571f4ba63e2cb0dbc9f077e2bbd3315de51f3c0"
     },
     {
       "path": "assets/funerario/ornamentos/simbolos/ceramica.svg",

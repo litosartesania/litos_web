@@ -17,7 +17,7 @@ MANIFESTS = [json.loads((ROOT / p).read_text(encoding="utf-8")) for p in ("docs/
 assert [len(m["items"]) for m in MANIFESTS] == [10, 8, 9, 9, 9, 9, 9]
 ITEMS = [i for m in MANIFESTS for i in m["items"]]
 MEMORIAL = json.loads((ROOT / "docs/FUNERARIO_ASSETS_MANIFEST.json").read_text(encoding="utf-8"))
-assert len(MEMORIAL["files"]) == 145
+assert len(MEMORIAL["files"]) == 146
 STONE_METAL = json.loads((ROOT/'docs/catalogo/mesa-auxiliar-piedra-metal-20261208.json').read_text(encoding='utf-8'))
 STONE_METAL_IDS = {'travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'}
 assert STONE_METAL['product_id']=='mesa-auxiliar-piedra-metal' and len(STONE_METAL['images'])==9
@@ -330,7 +330,7 @@ for attempt in range(1, 25):
             data=read_live(p['path'],attempt)
             assert len(data)==p['size_bytes'] and hashlib.sha256(data).hexdigest()==p['sha256'], 'drawing SHA-256 mismatch'
 
-        print("PASS: live Pages seven HTML views, CSS/JS, memorial configurator, 145 public memorial assets and catalog source images including nine stone-and-metal variants hash-verified.", flush=True)
+        print("PASS: live Pages seven HTML views, CSS/JS, memorial configurator, 146 public memorial assets and catalog source images including nine stone-and-metal variants hash-verified.", flush=True)
         sys.exit(0)
     except (AssertionError, URLError, HTTPError, TimeoutError, UnicodeDecodeError) as exc:
         print(f"WAIT {attempt}/24: {exc}", flush=True)

@@ -6,6 +6,9 @@
   const {catalog,resources}=window.LitosMemorialData;
   const isPublic=item=>item.publicSelectable!==false;
   const publicOrnaments=catalog.ornaments.filter(isPublic);
+  const motifSlots=['symbol','devotional','ornament','secondary'];
+  const placements=[...motifSlots,'accessory','accessory2'];
+  const formatScale=new Intl.NumberFormat('es-ES',{maximumFractionDigits:1});
   // Exactly one source of form state; inputs stay inside their five accordions.
   const controls=root.querySelector('.memorial-controls');
   const sidebar=document.createElement('aside');
@@ -29,7 +32,7 @@
     }
     // Restore each model's deliberate visual proportions, not merely its material
     // and ornament IDs. Only allow numeric placement controls from our public JSON.
-    for(const id of ['symbol','devotional','ornament','secondary','accessory','accessory2']){
+    for(const id of placements){
       const key=id+'Placement',placement=preset.state[key];
       if(!placement||typeof placement!=='object'||Array.isArray(placement))continue;
       for(const part of ['x','y','scale']){
@@ -389,10 +392,16 @@
       $('material-note').textContent=scene.material.description+' '+scene.material.status+(scene.material.id==='italia'?' · Variedad comercial exacta sin identificar.':'');
       $('model-note').textContent=scene.model.note;
       swatches.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.stone===state.stone)));
-      for(const prefix of ['symbol','devotional','ornament','secondary','accessory','accessory2'])document.getElementById(prefix+'-scale-value').textContent=state[prefix+'Placement'].scale+' %';
       $('size-value').textContent=state.textSize+' %';$('leading-value').textContent=state.leading+' %';
-      for(const prefix of ['symbol','devotional','ornament','secondary','accessory','accessory2']){
-        const disabled=state[prefix]==='ninguno';
+      for(const prefix of placements){
+        const motif=motifSlots.includes(prefix);
+        const scale=$(prefix+'-scale');
+        const size=motif?scene.boxes.find(box=>box.kind===prefix)?.facePercent:state[prefix+'Placement'].scale;
+        const disabled=state[prefix]==='ninguno'||size===undefined;
+        if(!disabled)scale.value=String(size);
+        const label=disabled?'—':formatScale.format(scale.valueAsNumber)+' %';
+        document.getElementById(prefix+'-scale-value').textContent=label;
+        scale.setAttribute('aria-valuetext',label);
         for(const suffix of ['x','y','scale'])$(prefix+'-'+suffix).disabled=disabled;
       }
       if(!exporting)status(scene.warnings.length?scene.warnings.join(' '):scene.adjusted?'Composición actualizada. Tamaño ajustado para mantener el texto dentro de su zona.':'Composición actualizada. Lista para descargar.');
@@ -437,7 +446,14 @@
     $('height-mm').dispatchEvent(new Event('input',{bubbles:true}));
     status('Medida observada en muestra histórica. Verificar las cotas reales con el taller.');
   });
-  for(const prefix of ['symbol','devotional','ornament','secondary','accessory','accessory2'])for(const suffix of ['x','y','scale'])$(prefix+'-'+suffix).addEventListener('input',()=>{state[prefix+'Placement'][suffix]=Number($(prefix+'-'+suffix).value);if(prefix==='accessory'){state.accessorySide='free';$('accessorySide').value='free';}requestRender();});
+  for(const prefix of placements)for(const suffix of ['x','y','scale']){
+    $(prefix+'-'+suffix).addEventListener('input',event=>{
+      const key=suffix==='scale'&&motifSlots.includes(prefix)?'facePercent':suffix;
+      state[prefix+'Placement'][key]=event.currentTarget.valueAsNumber;
+      if(prefix==='accessory'){state.accessorySide='free';$('accessorySide').value='free';}
+      requestRender();
+    });
+  }
   for(const field of catalog.fields){
     const input=field.id==='name'?$('text'):$('field-'+field.id);
     input.addEventListener('input',()=>{state.fields[field.id].text=input.value.slice(0,field.max);requestRender();});
@@ -448,7 +464,7 @@
     $('devotional-technique').value=state.devotionalTechnique;
     for(const id of ['fixings','guides'])$(id).checked=state[id];
     $('size').value=state.textSize;$('leading').value=state.leading;
-    for(const prefix of ['symbol','devotional','ornament','secondary','accessory','accessory2'])for(const suffix of ['x','y','scale'])$(prefix+'-'+suffix).value=state[prefix+'Placement'][suffix];
+    for(const prefix of placements)for(const suffix of ['x','y'])$(prefix+'-'+suffix).value=state[prefix+'Placement'][suffix];
     for(const field of catalog.fields){(field.id==='name'?$('text'):$('field-'+field.id)).value=state.fields[field.id].text;$('show-'+field.id).checked=state.fields[field.id].visible;}
     $('width-mm').value=state.dimensions?.widthMm||'';$('height-mm').value=state.dimensions?.heightMm||'';
     renderAccessoryGallery();
