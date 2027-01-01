@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FEED = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQvxUGh6URzZtLXiNBmcTo7DM_ZNonEAY-U6ea7xjlpx6oN0XETiHWIcgWOB4vtbB9D_syTt4bM5l4O/pub?gid=915040405&single=true&output=csv'
 LIVE = 'https://litosartesania.github.io/litos_web/muestras.js'
 PREVIEW = re.compile(r'const priceCents = Object\.freeze\(/\* preview \*/(\{[^\n]*?\})\);')
-LIMIT = 32768
+LIMIT = 65536
 
 
 def product_keys():
@@ -28,7 +28,7 @@ def product_keys():
     other = {p[0] for p in rows} - single - {'ajedrez-marmol'}
     result = single | {'ajedrez-marmol__blanco-' + c for c in ('negro', 'verde', 'rojo')}
     result.update(p + '__' + m[0] for p in other | {'pisapapeles'} for m in stones)
-    if len(result) != 212 or not all(re.fullmatch('[a-z0-9_-]+', k) for k in result):
+    if len(result) != 419 or not all(re.fullmatch('[a-z0-9_-]+', k) for k in result):
         raise ValueError('Review the catalog and price sheet together')
     return result
 
@@ -78,7 +78,7 @@ def collect():
     if os.getenv('GITHUB_EVENT_NAME') == 'schedule':
         current = read_url(LIVE + '?prices=' + str(int(time.time())))
         changed = code(data) not in current
-    print('Validated 212 prices. Deployment needed:', changed)
+    print('Validated 419 prices. Deployment needed:', changed)
     with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
         print('changed=' + str(changed).lower(), file=output)
         print('prices=' + data, file=output)
@@ -115,7 +115,7 @@ def install(site, prices):
                 raise ValueError('Check the static furniture cards')
         path.write_text(html, encoding='utf-8')
     script.write_text(PREVIEW.sub(code(data), original), encoding='utf-8')
-    print('Installed 212 verified prices. Version', version)
+    print('Installed 419 verified prices. Version', version)
 
 
 if __name__ == '__main__':

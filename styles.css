@@ -1455,3 +1455,8 @@ html:has(.review-head) { --main-height: 0px; }
   .paper .types button{min-height:43px}
 }
 @media(max-width:379px){.paper .views{gap:12px}}
+
+/* Colección Angular */
+.catalog-mobiliario .piece-card[data-angular] .model-text::before{content:'ANGULAR  /  ' attr(data-code);display:block;color:var(--gold,#caa97e);font-size:.7rem;letter-spacing:.13em;margin:.1rem 0 .4rem}
+.catalog-mobiliario .technical-drawing-figure a.plan-pdf{display:block;width:fit-content;margin:.65rem auto .1rem;padding:.45rem .7rem;border:1px solid currentColor;font-size:.81rem;color:inherit;cursor:pointer}
+.catalog-mobiliario .technical-drawing-figure a.plan-pdf:hover{color:#d7bc94}

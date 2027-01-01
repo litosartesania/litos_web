@@ -56,9 +56,9 @@ FILES = {
     ),
     "mobiliario.html": (
         "muestras.js?v=hoja-20261230-fichas",
-        "styles.css?v=limpieza-20261230-menu-planos-r1",
-        "catalogo-precios.js?v=planos-r2",
-        "Colección conceptual · 25 productos · 9 piedras · 25 planos",
+        "styles.css?v=limpieza-20261230-menu-planos-r1-angular1",
+        "catalogo-precios.js?v=angular-1",
+        "Colección conceptual · 48 productos · 9 piedras · 48 planos",
         'class="catalog-workspace"',
         CONTACT_ACTION,
     ),
@@ -321,6 +321,9 @@ assert len(BANDEJA8)==8 and {i['stone_id'] for i in BANDEJA8}=={'caliza','macael
 MACETERO8=json.loads((ROOT/'docs/MACETERO_8_SELECCION_20261015.json').read_text(encoding='utf-8'))['images']
 assert len(MACETERO8)==8 and {i['stone_id'] for i in MACETERO8}=={'caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'}
 
+ANGULAR = json.loads((ROOT/'docs/catalogo/angular.json').read_text(encoding='utf-8'))
+assert len(ANGULAR)==23
+
 for attempt in range(1, 25):
     try:
         check(attempt)
@@ -331,7 +334,13 @@ for attempt in range(1, 25):
             data=read_live(p['path'],attempt)
             assert len(data)==p['size_bytes'] and hashlib.sha256(data).hexdigest()==p['sha256'], 'drawing SHA-256 mismatch'
 
-        print("PASS: live Pages seven HTML views, CSS/JS, memorial configurator, 148 public memorial assets and catalog source images including nine stone-and-metal variants hash-verified.", flush=True)
+        for model in ANGULAR:
+            prefix='assets/catalogo/angular/'+model['product_id']
+            assert prefix+'.png' in script
+            for suffix in ['.png', '.pdf'] + ['__'+stone+'.webp' for stone in sorted(STONE_METAL_IDS)]:
+                blob=read_live(prefix+suffix,attempt)
+                assert hashlib.sha256(blob).hexdigest()==model['assets'][suffix], (prefix,suffix)
+        print("PASS: seven HTML views, CSS/JS, memorial configurator, 148 memorial assets, 207 Angular images, 23 Angular drawings and PDFs, and catalog source images hash-verified.", flush=True)
         sys.exit(0)
     except (AssertionError, URLError, HTTPError, TimeoutError, UnicodeDecodeError) as exc:
         print(f"WAIT {attempt}/24: {exc}", flush=True)
