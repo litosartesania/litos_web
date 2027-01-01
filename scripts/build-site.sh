@@ -134,3 +134,15 @@ done
 # Generic memorial layers: explicit, hash-verified public allowlist.
 node tools/build-funerario-resources.mjs
 python3 scripts/stage-funerario.py "$site"
+
+
+# 23 modelos de la selección Angular. Sólo imágenes y documentos por código.
+mkdir -p "$site/assets/catalogo/angular"
+for product in a01e a01h a01a a01d a02a a02c a02b a03a a03b a03c a05a a05b a05c a06d a06e a06f a10a a12a a12b a12c a21a a21b a21c; do
+ for stone in travertino caliza macael carrara marquina granito cuarcita calacatta verde-alpi; do
+  cp "assets/catalogo/angular/${product}__${stone}.webp" "$site/assets/catalogo/angular/"
+ done
+ for ext in png pdf; do
+  cp "assets/catalogo/angular/$product.$ext" "$site/assets/catalogo/angular/"
+ done
+done

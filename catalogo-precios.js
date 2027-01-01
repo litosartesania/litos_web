@@ -4,7 +4,8 @@ const PARCHIS_ID='mesa-parchis-taracea-piedra';
 const CROSS_BASE_ID='mesa-auxiliar-base-cruzada';
 const STONE_METAL_ID='mesa-auxiliar-piedra-metal';
 // Identificador, nombre, categoría, imágenes iniciales y descripción.
-const products=[["mesa-comedor-oval","Mesa de comedor ovalada","Mesas","mesa-comedor","Mesa de gran formato con apoyos escultóricos"],["mesa-comedor-red","Mesa de comedor redonda","Mesas","","Tablero circular y pedestal cilíndrico central"],["mesa-comedor-rect","Mesa de comedor rectangular","Mesas","","Sobre rectangular de cantos redondeados y dos soportes cilíndricos de igual diámetro"],["mesa-centro-mon","Mesa de centro monolítica","Mesas","mesa-centro","Centro de salón con presencia mineral"],["mesa-centro-red","Mesa de centro circular","Mesas","","Centro de salón en formato circular"],["mesa-aux-ped","Mesa auxiliar pedestal","Mesas","mesa-auxiliar","Sobre y apoyo mineral de pequeño formato"],["mesa-aux-bal","Mesa auxiliar con baldas","Mesas","","Mesa de apoyo con dos superficies"],["consola-esc","Consola escultórica","Consolas","consola","Consola de volumen arquitectónico"],["consola-rect","Consola recta","Consolas","","Consola de sobre rectangular"],["banco-esc","Banco escultórico","Bancos","banco","Banco de piedra con cantos orgánicos"],["banco-rect","Banco lineal","Bancos","","Asiento recto sobre dos apoyos de piedra"],["lavabo-ped","Lavabo pedestal","Baño","lavabo","Pieza de baño con taza y pie"],["lavabo-sobre","Lavabo de sobreponer","Baño","","Lavabo circular de piedra de 40 cm de diámetro"],["encimera-bano","Encimera de baño","Baño","","Encimera suspendida con lavabo integrado"],["encimera-cocina","Encimera de cocina","Arquitectura","","Superficie de cocina. Montaje no incluido"],["balda","Balda / repisa de piedra","Arquitectura","","Pieza de balda con canto trabajado"],["panel","Panel de revestimiento (m²)","Arquitectura","","Panel de piedra natural para revestir paredes"],["bandeja","Bandeja de piedra","Objetos","","Bandeja rectangular de piedra con el borde elevado"],["peana","Peana escultórica","Objetos","","Peana de piedra natural para esculturas y objetos decorativos"],["cuenco","Cuenco decorativo","Objetos","","Cuenco de piedra tallada de pequeño formato"],["macetero","Macetero mineral","Objetos","","Macetero de piedra con olivo decorativo"],["mesa-auxiliar-base-cruzada","Mesa auxiliar de piedra con base cruzada","Mesas","","Tablero rectangular de piedra natural sobre dos apoyos verticales cruzados"],["mesa-parchis-taracea-piedra","Mesa de parchís en piedra natural","Mesas","","Mesa con tablero de taracea de piedra multicolor y estructura de madera oscura. El trazado del tablero está pendiente de validación para el juego"],["ajedrez-marmol","Juego de ajedrez de mármol","Objetos","","Tablero de mármol con piezas geométricas a juego"],["mesa-auxiliar-piedra-metal","Mesa auxiliar de piedra y metal","Mesas","","Tapa y balda inferior de piedra natural sobre un bastidor metálico abierto de acabado bronce envejecido. Medidas del diseño de 60 × 45 × 61 cm (ancho × fondo × alto)"]];
+const products=[["mesa-comedor-oval","Mesa de comedor ovalada","Mesas","mesa-comedor","Mesa de gran formato con apoyos escultóricos"],["mesa-comedor-red","Mesa de comedor redonda","Mesas","","Tablero circular y pedestal cilíndrico central"],["mesa-comedor-rect","Mesa de comedor rectangular","Mesas","","Sobre rectangular de cantos redondeados y dos soportes cilíndricos de igual diámetro"],["mesa-centro-mon","Mesa de centro monolítica","Mesas","mesa-centro","Centro de salón con presencia mineral"],["mesa-centro-red","Mesa de centro circular","Mesas","","Centro de salón en formato circular"],["mesa-aux-ped","Mesa auxiliar pedestal","Mesas","mesa-auxiliar","Sobre y apoyo mineral de pequeño formato"],["mesa-aux-bal","Mesa auxiliar con baldas","Mesas","","Mesa de apoyo con dos superficies"],["consola-esc","Consola escultórica","Consolas","consola","Consola de volumen arquitectónico"],["consola-rect","Consola recta","Consolas","","Consola de sobre rectangular"],["banco-esc","Banco escultórico","Bancos","banco","Banco de piedra con cantos orgánicos"],["banco-rect","Banco lineal","Bancos","","Asiento recto sobre dos apoyos de piedra"],["lavabo-ped","Lavabo pedestal","Baño","lavabo","Pieza de baño con taza y pie"],["lavabo-sobre","Lavabo de sobreponer","Baño","","Lavabo circular de piedra de 40 cm de diámetro"],["encimera-bano","Encimera de baño","Baño","","Encimera suspendida con lavabo integrado"],["encimera-cocina","Encimera de cocina","Arquitectura","","Superficie de cocina. Montaje no incluido"],["balda","Balda / repisa de piedra","Arquitectura","","Pieza de balda con canto trabajado"],["panel","Panel de revestimiento (m²)","Arquitectura","","Panel de piedra natural para revestir paredes"],["bandeja","Bandeja de piedra","Objetos","","Bandeja rectangular de piedra con el borde elevado"],["peana","Peana escultórica","Objetos","","Peana de piedra natural para esculturas y objetos decorativos"],["cuenco","Cuenco decorativo","Objetos","","Cuenco de piedra tallada de pequeño formato"],["macetero","Macetero mineral","Objetos","","Macetero de piedra con olivo decorativo"],["mesa-auxiliar-base-cruzada","Mesa auxiliar de piedra con base cruzada","Mesas","","Tablero rectangular de piedra natural sobre dos apoyos verticales cruzados"],["mesa-parchis-taracea-piedra","Mesa de parchís en piedra natural","Mesas","","Mesa con tablero de taracea de piedra multicolor y estructura de madera oscura. El trazado del tablero está pendiente de validación para el juego"],["ajedrez-marmol","Juego de ajedrez de mármol","Objetos","","Tablero de mármol con piezas geométricas a juego"],["mesa-auxiliar-piedra-metal","Mesa auxiliar de piedra y metal","Mesas","","Tapa y balda inferior de piedra natural sobre un bastidor metálico abierto de acabado bronce envejecido. Medidas del diseño de 60 × 45 × 61 cm (ancho × fondo × alto)"],["a01e","Mesa ovalada · Dos alas","Mesas","","Dos apoyos en ángulo con las alas orientadas hacia los extremos. 2200 × 1050 × 750 mm"],["a01h","Mesa ovalada · Marco de bronce","Mesas","","Cuatro montantes de acero acabado bronce con piedra encastrada. 2200 × 1050 × 750 mm"],["a01a","Mesa ovalada · Octógonos","Mesas","","Dos pedestales huecos de ocho caras con juntas a inglete. 2200 × 1050 × 750 mm"],["a01d","Mesa ovalada · Cuatro patas","Mesas","","Cuatro patas de sección cuadrada con núcleo de acero. 2200 × 1050 × 750 mm"],["a02a","Mesa redonda · Cruz","Mesas","","Cuatro aletas que se abren hacia el suelo desde un eje central. 1400 × 1400 × 750 mm"],["a02c","Mesa redonda · Bastidor","Mesas","","Cuatro montantes revestidos entre dos marcos de acabado bronce. 1400 × 1400 × 750 mm"],["a02b","Mesa redonda · Trípode","Mesas","","Tres patas inclinadas a 120° con núcleo de acero. 1400 × 1400 × 750 mm"],["a03a","Mesa rectangular · Dos planos","Mesas","","Dos placas transversales bajo un sobre de esquinas curvas. 2200 × 1000 × 750 mm"],["a03b","Mesa rectangular · Esquina","Mesas","","Cuatro apoyos en ángulo con las alas hacia el interior. 2200 × 1000 × 750 mm"],["a03c","Mesa rectangular · Aspas","Mesas","","Dos aspas de acero acabado bronce con diagonales de piedra. 2200 × 1000 × 750 mm"],["a05a","Mesa de centro · Cruz","Mesas","","Cuatro aletas de piedra en cruz bajo un sobre circular. 1000 × 1000 × 340 mm"],["a05b","Mesa de centro · Tres apoyos","Mesas","","Tres apoyos cuadrados equidistantes con alma de acero. 1000 × 1000 × 340 mm"],["a05c","Mesa de centro · Pórticos","Mesas","","Dos marcos abiertos de acabado bronce con frentes de piedra. 1000 × 1000 × 340 mm"],["a06d","Mesa auxiliar · Trípode","Mesas","","Tres patas finas de sección rectangular abiertas hacia la base. 450 × 450 × 520 mm"],["a06e","Mesa auxiliar · Marco de bronce","Mesas","","Marco abierto de acero acabado bronce con cuatro incrustaciones. 450 × 450 × 520 mm"],["a06f","Mesa auxiliar · Cruz","Mesas","","Cuatro aletas trapezoidales de canto recto en cruz. 450 × 450 × 520 mm"],["a10a","Banco · Dos planos","Bancos","","Asiento de una pieza sobre dos placas retranqueadas. 1800 × 420 × 450 mm"],["a12a","Lavabo · Pedestal","Baño","","Cubeta de acero acabado bronce sobre un pedestal cuadrado registrable. 460 × 460 × 880 mm"],["a12b","Lavabo · Aristas","Baño","","Cuatro caras inclinadas y perfiles de acabado bronce en las esquinas. 460 × 460 × 880 mm"],["a12c","Lavabo · Balda","Baño","","Laterales rectos, trasera registrable y balda de acabado bronce. 460 × 460 × 880 mm"],["a21a","Macetero · Cuatro caras","Objetos","","Cuatro caras inclinadas con cubeta extraíble y drenaje central. 550 × 550 × 780 mm"],["a21b","Macetero · Bastidor","Objetos","","Vaso de piedra sobre un soporte metálico de acabado bronce. 550 × 550 × 780 mm"],["a21c","Macetero · Copa","Objetos","","Copa de ocho lados sobre cuello facetado y pie cuadrado. 550 × 550 × 780 mm"]];
+const angularIds=new Set(["a01e","a01h","a01a","a01d","a02a","a02c","a02b","a03a","a03b","a03c","a05a","a05b","a05c","a06d","a06e","a06f","a10a","a12a","a12b","a12c","a21a","a21b","a21c"]);
 const grid=root.querySelector('.piece-grid');
 const sourcePhotos=[...grid.querySelectorAll('.piece-photos')];
 const imageSources=Object.fromEntries(['mesa-comedor','mesa-centro','consola','banco','lavabo','mesa-auxiliar'].map((name,i)=>[name,sourcePhotos[i]?.outerHTML]));
@@ -27,7 +28,7 @@ const stoneMetalVariants=Object.freeze({
  "verde-alpi":"assets/catalogo/conceptos/20261208/mesa-auxiliar-piedra-metal__verde-alpi.webp"
 });
 // Planos R1 en mm. Cada identificador corresponde a una única lámina.
-const approvedTechnicalDrawings=Object.freeze({"mesa-comedor-oval":"assets/catalogo/planos-r1/mesa-comedor-oval.png","mesa-comedor-red":"assets/catalogo/planos-r1/mesa-comedor-red.png","mesa-comedor-rect":"assets/catalogo/planos-r1/mesa-comedor-rect.png","mesa-centro-mon":"assets/catalogo/planos-r1/mesa-centro-mon.png","mesa-centro-red":"assets/catalogo/planos-r1/mesa-centro-red.png","mesa-aux-ped":"assets/catalogo/planos-r1/mesa-aux-ped.png","mesa-aux-bal":"assets/catalogo/planos-r1/mesa-aux-bal.png","consola-esc":"assets/catalogo/planos-r1/consola-esc.png","consola-rect":"assets/catalogo/planos-r1/consola-rect.png","banco-esc":"assets/catalogo/planos-r1/banco-esc.png","banco-rect":"assets/catalogo/planos-r1/banco-rect.png","lavabo-ped":"assets/catalogo/planos-r1/lavabo-ped.png","lavabo-sobre":"assets/catalogo/planos-r1/lavabo-sobre.png","encimera-bano":"assets/catalogo/planos-r1/encimera-bano.png","encimera-cocina":"assets/catalogo/planos-r1/encimera-cocina.png","balda":"assets/catalogo/planos-r1/balda.png","panel":"assets/catalogo/planos-r1/panel.png","bandeja":"assets/catalogo/planos-r1/bandeja.png","peana":"assets/catalogo/planos-r1/peana.png","cuenco":"assets/catalogo/planos-r1/cuenco.png","macetero":"assets/catalogo/planos-r1/macetero.png","mesa-auxiliar-base-cruzada":"assets/catalogo/planos-r1/mesa-auxiliar-base-cruzada.png","mesa-parchis-taracea-piedra":"assets/catalogo/planos-r1/mesa-parchis-taracea-piedra.png","ajedrez-marmol":"assets/catalogo/planos-r1/ajedrez-marmol.png","mesa-auxiliar-piedra-metal":"assets/catalogo/planos-r1/mesa-auxiliar-piedra-metal.png"});
+const approvedTechnicalDrawings=Object.freeze({"mesa-comedor-oval":"assets/catalogo/planos-r1/mesa-comedor-oval.png","mesa-comedor-red":"assets/catalogo/planos-r1/mesa-comedor-red.png","mesa-comedor-rect":"assets/catalogo/planos-r1/mesa-comedor-rect.png","mesa-centro-mon":"assets/catalogo/planos-r1/mesa-centro-mon.png","mesa-centro-red":"assets/catalogo/planos-r1/mesa-centro-red.png","mesa-aux-ped":"assets/catalogo/planos-r1/mesa-aux-ped.png","mesa-aux-bal":"assets/catalogo/planos-r1/mesa-aux-bal.png","consola-esc":"assets/catalogo/planos-r1/consola-esc.png","consola-rect":"assets/catalogo/planos-r1/consola-rect.png","banco-esc":"assets/catalogo/planos-r1/banco-esc.png","banco-rect":"assets/catalogo/planos-r1/banco-rect.png","lavabo-ped":"assets/catalogo/planos-r1/lavabo-ped.png","lavabo-sobre":"assets/catalogo/planos-r1/lavabo-sobre.png","encimera-bano":"assets/catalogo/planos-r1/encimera-bano.png","encimera-cocina":"assets/catalogo/planos-r1/encimera-cocina.png","balda":"assets/catalogo/planos-r1/balda.png","panel":"assets/catalogo/planos-r1/panel.png","bandeja":"assets/catalogo/planos-r1/bandeja.png","peana":"assets/catalogo/planos-r1/peana.png","cuenco":"assets/catalogo/planos-r1/cuenco.png","macetero":"assets/catalogo/planos-r1/macetero.png","mesa-auxiliar-base-cruzada":"assets/catalogo/planos-r1/mesa-auxiliar-base-cruzada.png","mesa-parchis-taracea-piedra":"assets/catalogo/planos-r1/mesa-parchis-taracea-piedra.png","ajedrez-marmol":"assets/catalogo/planos-r1/ajedrez-marmol.png","mesa-auxiliar-piedra-metal":"assets/catalogo/planos-r1/mesa-auxiliar-piedra-metal.png","a01e":"assets/catalogo/angular/a01e.png","a01h":"assets/catalogo/angular/a01h.png","a01a":"assets/catalogo/angular/a01a.png","a01d":"assets/catalogo/angular/a01d.png","a02a":"assets/catalogo/angular/a02a.png","a02c":"assets/catalogo/angular/a02c.png","a02b":"assets/catalogo/angular/a02b.png","a03a":"assets/catalogo/angular/a03a.png","a03b":"assets/catalogo/angular/a03b.png","a03c":"assets/catalogo/angular/a03c.png","a05a":"assets/catalogo/angular/a05a.png","a05b":"assets/catalogo/angular/a05b.png","a05c":"assets/catalogo/angular/a05c.png","a06d":"assets/catalogo/angular/a06d.png","a06e":"assets/catalogo/angular/a06e.png","a06f":"assets/catalogo/angular/a06f.png","a10a":"assets/catalogo/angular/a10a.png","a12a":"assets/catalogo/angular/a12a.png","a12b":"assets/catalogo/angular/a12b.png","a12c":"assets/catalogo/angular/a12c.png","a21a":"assets/catalogo/angular/a21a.png","a21b":"assets/catalogo/angular/a21b.png","a21c":"assets/catalogo/angular/a21c.png"});
 const TECHNICAL_VIEW='plano-tecnico';
 const referenceImage=(p)=>{
  const slug=p[3];
@@ -41,17 +42,27 @@ const showTechnical=card=>{
  const host=card.querySelector('.material-preview');
  const id=card.dataset.product;
  const file=approvedTechnicalDrawings[id];
- if(file!=='assets/catalogo/planos-r1/'+id+'.png')throw Error('Plano sin registrar: '+id);
+ const angular=angularIds.has(id);
+ if(file!==(angular?'assets/catalogo/angular/':'assets/catalogo/planos-r1/')+id+'.png')throw Error('Plano sin registrar: '+id);
  const key='technical__'+id;
  if(host.dataset.view===key)return;
  const figure=document.createElement('figure');figure.className='technical-drawing-figure';
  // Conservar los enlaces compartidos y renovar las copias guardadas en el navegador.
- const url=file+'?v=r2';
+ const url=file+(angular?'?v=a1':'?v=r2');
  const full=document.createElement('a');full.href=url;full.target='_blank';full.rel='noopener noreferrer';
  const img=document.createElement('img');img.src=url;img.width=2100;img.height=1486;
  img.alt='Plano de '+card.querySelector('h3').textContent+' con cotas en milímetros';
  const label=document.createElement('span');label.textContent='Ampliar plano ↗';
- full.append(img,label);figure.append(full);host.replaceChildren(figure);
+ full.append(img,label);figure.append(full);
+ if(angular){
+  const pdf=document.createElement('a');
+  pdf.href='assets/catalogo/angular/'+id+'.pdf';
+  pdf.target='_blank';pdf.rel='noopener noreferrer';
+  pdf.className='plan-pdf';
+  pdf.textContent='Plano y despiece en PDF ↗';
+  figure.append(pdf);
+ }
+ host.replaceChildren(figure);
  host.dataset.view=key;
 };
 // Nueve renders fotorrealistas conceptuales coherentes para todas las piedras.
@@ -67,6 +78,23 @@ const chessVariants=Object.freeze([
 ]);
 const CHESS_ID = 'ajedrez-marmol';
 const showMaterial=(card,material)=>{
+ const id=card.dataset.product;
+ if(angularIds.has(id)){
+  const host=card.querySelector('.material-preview');
+  const variant=id+'__'+material[0];
+  if(host.dataset.view===variant)return;
+  const figure=document.createElement('figure');
+  figure.className='material-variant-figure angular-figure';
+  const img=document.createElement('img');
+  const planter=id.startsWith('a21');
+  img.width=planter?1086:1122;img.height=planter?1448:1402;img.loading='lazy';img.decoding='async';
+  img.alt='Imagen conceptual de '+card.querySelector('h3').textContent+' en '+material[1];
+  img.src='assets/catalogo/angular/'+variant+'.webp';
+  figure.append(img);
+  host.replaceChildren(figure);
+  host.dataset.view=variant;
+  return;
+ }
  if(card.dataset.product===STONE_METAL_ID){
   const host=card.querySelector('.material-preview');
   const file=stoneMetalVariants[material[0]];
@@ -238,6 +266,7 @@ function makeCard(p) {
   card.id = id;
   card.dataset.product = id;
   card.dataset.category = family;
+  if(angularIds.has(id)) card.dataset.angular=id.toUpperCase();
   card.innerHTML = `
     <div class="material-preview"></div>
     <div class="model-text">
@@ -250,6 +279,7 @@ function makeCard(p) {
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M6 5h13v13"/></svg>
       </button>
     </div>`;
+  if(card.dataset.angular)card.querySelector('.model-text').dataset.code=card.dataset.angular;
   if(hasStones(id)){
     const row = selector('Piedra de '+name, stone => selectStone(id,stone));
     card.querySelector('.material-preview').after(row);
@@ -309,7 +339,7 @@ function openDetail(card) {
   opener = card.querySelector('.product-open');
   stage.dataset.product = activeId;
   stage.querySelector('.detail-image-alt-title').textContent = p[1];
-  detail('detail-index').textContent = p[2];
+  detail('detail-index').textContent = angularIds.has(activeId) ? 'Angular · '+activeId.toUpperCase()+' · '+p[2] : p[2];
   detail('detail-product-title').textContent = p[1];
   detail('detail-summary').textContent = p[4]+'.';
   drawDetail();
@@ -351,7 +381,7 @@ dialog.addEventListener('close',()=>{
 function filterCategory(family) {
   let count = 0;
   for(const card of cards.values()){
-    card.hidden = family!=='Todos' && card.dataset.category!==family;
+    card.hidden = family==='Angular' ? !angularIds.has(card.dataset.product) : family!=='Todos' && card.dataset.category!==family;
     if(!card.hidden) count++;
   }
   filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.categoryFilter===family)));
@@ -359,7 +389,7 @@ function filterCategory(family) {
 }
 filters.forEach(btn=>{
   const family = btn.dataset.categoryFilter;
-  const amount = family==='Todos'?products.length:products.filter(p=>p[2]===family).length;
+  const amount = family==='Todos'?products.length:family==='Angular'?angularIds.size:products.filter(p=>p[2]===family).length;
   const counter = document.createElement('span');
   counter.textContent = ' '+amount;
   btn.replaceChildren(family,counter);
@@ -370,10 +400,11 @@ filters.forEach(btn=>{
   });
 });
 grid.replaceChildren(...products.map(makeCard));
-filterCategory('Todos');
+filterCategory(location.hash==='#angular'?'Angular':'Todos');
 familyNav.hidden=false;
 function openLinkedProduct() {
   const id = location.hash.slice(1);
+  if(id==='angular'){ filterCategory('Angular'); return; }
   if(!cards.has(id)) return;
   if(cards.get(id).hidden) filterCategory('Todos');
   openDetail(cards.get(id));
@@ -382,5 +413,5 @@ function openLinkedProduct() {
 if(location.hash==='#'+STONE_METAL_ID) selectStone(STONE_METAL_ID,'macael');
 window.addEventListener('hashchange',openLinkedProduct);
 openLinkedProduct();
-window.LITOS_CATALOG_INFO=Object.freeze({materials:materials.length,products:products.length,tonalMockup:false,approvedVariantImages:Object.keys(approvedVariants).length+Object.keys(stoneMetalVariants).length,technicalDrawings:Object.keys(approvedTechnicalDrawings).length,technicalView:TECHNICAL_VIEW});
+window.LITOS_CATALOG_INFO=Object.freeze({materials:materials.length,products:products.length,tonalMockup:false,approvedVariantImages:Object.keys(approvedVariants).length+Object.keys(stoneMetalVariants).length+Object.keys(crossBaseVariants).length+angularIds.size*materials.length,technicalDrawings:Object.keys(approvedTechnicalDrawings).length,technicalView:TECHNICAL_VIEW});
 })();

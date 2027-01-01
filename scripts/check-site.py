@@ -216,7 +216,7 @@ js=(root/'catalogo-precios.js').read_text(encoding='utf-8')
 mapped=re.search(r'const approvedTechnicalDrawings=Object\.freeze\((\{[^\n]*\})\);',js)
 assert mapped
 drawing_map=json.loads(mapped.group(1))
-assert drawing_map=={i['product_id']:i['path'] for i in plans if i['product_id']!='pisapapeles'}
+legacy_drawings={i['product_id']:i['path'] for i in plans if i['product_id']!='pisapapeles'}
 assert set(drawing_map)=={r[0] for r in json.loads(re.search(r'const products=(.*);',js)[1])}
 assert 'No es plano de fabricación' not in js and 'Plano técnico pendiente' not in js
 # All 8 original owner-provided stone views of Mesa auxiliar pedestal: exact bytes and selection.
@@ -356,6 +356,41 @@ memorial_bytes=sum((root/p).stat().st_size for p in memorial_paths)
 # Includes ten original accessory renders and their thumbnails; full images load on selection.
 assert memorial_bytes<4600000,'memorial resource budget exceeded'
 expected.update(memorial_paths)
+# Los 26 planos originales permanecen en su manifiesto histórico.
+angular=json.loads((root.parent/'docs/catalogo/angular.json').read_text(encoding='utf-8'))
+angular_ids=set(["a01e","a01h","a01a","a01d","a02a","a02c","a02b","a03a","a03b","a03c","a05a","a05b","a05c","a06d","a06e","a06f","a10a","a12a","a12b","a12c","a21a","a21b","a21c"])
+assert {a['product_id'] for a in angular}==angular_ids and len(angular)==23
+assert drawing_map=={**legacy_drawings,**{id:'assets/catalogo/angular/'+id+'.png' for id in angular_ids}}
+angular_paths=set()
+angular_sums=set()
+for a in angular:
+ model=a['product_id']
+ assert a['code']==model.upper()
+ assert len(a['dimensions_mm'])==len(a['chains_mm'])==3
+ for span,total in zip(a['chains_mm'],a['dimensions_mm']):
+  assert min(span)>0 and abs(sum(span)-total)<.00001
+  assert sum(round(v*100) for v in span)==total*100
+ assert a['levels_mm']==sorted(set(a['levels_mm'])) and a['levels_mm'][-1]==a['dimensions_mm'][2]
+ assert a['levels_mm']==[sum(a['chains_mm'][2][:k]) for k in range(len(a['chains_mm'][2])+1)]
+ if model=='a12c':
+  assert a['shelf_faces_mm']==a['levels_mm'][1:3]==[165,180] and a['chains_mm'][2][:3]==[165,15,520]
+ extensions={'.png','.pdf'}|{'__'+m+'.webp' for m in stone_metal_ids}
+ assert set(a['assets'])==extensions
+ for ext,sha in a['assets'].items():
+  name='assets/catalogo/angular/'+model+ext
+  blob=(root/name).read_bytes()
+  assert sha not in angular_sums and hashlib.sha256(blob).hexdigest()==sha,(name,'identidad de pieza')
+  if ext=='.png':
+   assert blob.startswith(bytes([137,80,78,71])) and (int.from_bytes(blob[16:20],'big'),int.from_bytes(blob[20:24],'big'))==(2100,1486)
+  elif ext=='.pdf':
+   assert blob.startswith(b'%PDF-') and blob.rstrip().endswith(b'%%EOF')
+  else:
+   aw,ah=webp_dimensions(blob)
+   assert min(aw,ah)>=900 and aw<ah,name
+  angular_paths.add(name)
+  angular_sums.add(sha)
+assert len(angular_paths)==253 and sum((root/p).stat().st_size for p in angular_paths)<145000000
+expected.update(angular_paths)
 actual={x.relative_to(root).as_posix() for x in root.rglob('*') if x.is_file()}
 assert actual==expected,(actual^expected)
 for item in items:
@@ -363,8 +398,8 @@ for item in items:
  data=f.read_bytes()
  assert len(data)==item['size_bytes'], ('wrong PNG size',item['path'])
  assert hashlib.sha256(data).hexdigest()==item['sha256'], ('wrong PNG SHA-256',item['path'])
-assert sum((root/p).stat().st_size for p in actual-variants-plan_paths-review_paths-selection_paths-extra_paths-mesa_aux_paths-mesa_bal_paths-new80_paths-bandeja_paths-macetero_paths-memorial_paths-hq_images-stone_metal_paths-cross_base_paths-engraving_paths-tessera_paths)<2500000, 'non-variant site unexpectedly large'
-assert sum((root/p).stat().st_size for p in actual)<sum(i['size_bytes'] for i in items)+sum(p['size_bytes'] for p in plans)+sum(i['size_bytes'] for i in corrections)+sum(i['size_bytes'] for i in selection)+sum(i['size_bytes'] for i in extra_selection)+sum(i['size_bytes'] for i in mesa_aux_photos)+sum(i['size_bytes'] for i in mesa_bal_photos)+sum(i['size_bytes'] for i in new80)+sum(i['size_bytes'] for i in bandeja_images)+sum(i['size_bytes'] for i in macetero_images)+2500000+memorial_bytes+sum((root/p).stat().st_size for p in hq_images)+stone_metal_bytes+cross_base_bytes+sum((root/p).stat().st_size for p in engraving_paths)+sum((root/p).stat().st_size for p in tessera_paths), 'site package unexpectedly large'
+assert sum((root/p).stat().st_size for p in actual-angular_paths-variants-plan_paths-review_paths-selection_paths-extra_paths-mesa_aux_paths-mesa_bal_paths-new80_paths-bandeja_paths-macetero_paths-memorial_paths-hq_images-stone_metal_paths-cross_base_paths-engraving_paths-tessera_paths)<2500000, 'non-variant site unexpectedly large'
+assert sum((root/p).stat().st_size for p in actual-angular_paths)<sum(i['size_bytes'] for i in items)+sum(p['size_bytes'] for p in plans)+sum(i['size_bytes'] for i in corrections)+sum(i['size_bytes'] for i in selection)+sum(i['size_bytes'] for i in extra_selection)+sum(i['size_bytes'] for i in mesa_aux_photos)+sum(i['size_bytes'] for i in mesa_bal_photos)+sum(i['size_bytes'] for i in new80)+sum(i['size_bytes'] for i in bandeja_images)+sum(i['size_bytes'] for i in macetero_images)+2500000+memorial_bytes+sum((root/p).stat().st_size for p in hq_images)+stone_metal_bytes+cross_base_bytes+sum((root/p).stat().st_size for p in engraving_paths)+sum((root/p).stat().st_size for p in tessera_paths), 'site package unexpectedly large'
 htmls={p:(root/p).read_text() for p in pages}
 # Canonical global navigation must remain byte-equivalent across all pages
 # except the current-page accessibility marker.
@@ -455,7 +490,8 @@ assert len(stones)==9 and {s[0] for s in stones}==stone_metal_ids
 assert 'radiogroup' in samples and 'aria-checked' in samples
 assert 'function publishedPrice(' in samples
 price_rows=json.loads(re.search(r'const products=(.*);',js).group(1))
-assert len({row[0] for row in price_rows})==25
+assert len({row[0] for row in price_rows})==48
+assert {p[0] for p in price_rows[25:]}==angular_ids
 assert all(len(row)==5 and all(isinstance(item,str) for item in row) for row in price_rows)
 assert all(len(row)==3 and re.fullmatch(r'#[a-fA-F0-9]{6}', row[2]) for row in stones)
 assert all(x in htmls['grabados.html'] for x in ('id="paper-price"','Precio orientativo por unidad','Incluye un nombre o un logotipo sencillo.'))
@@ -465,7 +501,7 @@ paper=(root/'pisapapeles.js').read_text(encoding='utf-8')
 assert all(x not in paper+samples for x in ('fetch(', 'XMLHttpRequest','sendBeacon','localStorage','sessionStorage','document.cookie','innerHTML'))
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
 assert htmls['grabados.html'].count('assets/catalogo/planos-r1/pisapapeles.png?v=r2')==2
-assert 'catalogo-precios.js?v=planos-r2' in htmls['mobiliario.html']
+assert 'catalogo-precios.js?v=angular-1' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
 assert all((root/'catalogo-precios.js').read_text().count(item['path'])==(0 if item['path'].startswith('assets/catalogo/variantes/consola-esc__') else 1) for item in items)
@@ -533,7 +569,7 @@ if '--production' in sys.argv:
  assert 'no procesa pagos' in htmls['aviso-legal.html'], 'release blocked: legal payment scope missing'
  assert 'publicidad remunerada' in htmls['aviso-legal.html'].lower(), 'release blocked: economic purpose unclear'
  assert 'GitHub Pages' in htmls['privacidad.html'] and 'IP' in htmls['privacidad.html'], 'release blocked: technical data processing not described'
- assert 'Colección conceptual · 25 productos · 9 piedras · 25 planos' in htmls['mobiliario.html']
+ assert 'Colección conceptual · 48 productos · 9 piedras · 48 planos' in htmls['mobiliario.html']
  assert 'Explora 21 conceptos en una galería' not in htmls['mobiliario.html']
  assert 'Imagen conceptual · Línea en estudio' not in htmls['mobiliario.html']
  assert 'Imágenes conceptuales, no portfolio ejecutado' not in htmls['mobiliario.html']

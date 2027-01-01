@@ -36,7 +36,7 @@ with sync_playwright() as app:
    assert marked==([selected] if selected else []),(file,'current page',marked)
    assert header.evaluate('(e)=>getComputedStyle(e).position')=='sticky',(file,'sticky header')
    assert header.evaluate('(e)=>getComputedStyle(e).backgroundColor')!='rgba(0, 0, 0, 0)'
-   sections={'mobiliario.html':7,'grabados.html':3,'teselas.html':5,'funerario.html':8}
+   sections={'mobiliario.html':8,'grabados.html':3,'teselas.html':5,'funerario.html':8}
    submenu=page.locator('.section-nav')
    assert submenu.count()==int(file in sections)
    if file in sections:
@@ -119,9 +119,9 @@ with sync_playwright() as app:
       sample=card.locator(f'.stone-sample[data-stone="{stone}"]')
       sample.click()
       assert sample.get_attribute('aria-checked')=='true' and not page.locator('#product-dialog').is_visible()
-     assert page.locator('.piece-card').count()==25
+     assert page.locator('.piece-card').count()==48
      assert page.locator('.piece-photos img').count()==0
-     assert page.locator('.piece-amount').count()==25
+     assert page.locator('.piece-amount').count()==48
      # Product 24: user-approved chess images and three synchronized variants.
      chess=page.locator('.piece-grid [data-product="ajedrez-marmol"]')
      assert chess.count()==1 and chess.locator('.chess-variant').count()==3
@@ -209,7 +209,7 @@ with sync_playwright() as app:
      assert page.locator('#mesa-comedor-oval .card-material').inner_text().endswith('Granito gris')
      assert page.locator('.material-preview .material-placeholder').count()==0,(width,'granito must have no placeholders',page.locator('.material-preview .material-placeholder').count())
      assert page.locator('[data-product="mesa-aux-ped"] .material-variant-figure img').get_attribute('src')=='assets/catalogo/revisiones/20261013/mesa-aux-ped-8-seleccion/mesa-aux-ped__granito.png'
-     assert page.locator('.piece-grid .material-variant-figure img').count()==21,(width,'specific granite product pictures',page.locator('.piece-grid .material-variant-figure img').count())
+     assert page.locator('.piece-grid .material-variant-figure img').count()==44,(width,'specific granite product pictures',page.locator('.piece-grid .material-variant-figure img').count())
      assert page.locator('.material-preview .piece-photos').count()==0
      assert page.locator('.concept-availability').count()==0
      assert page.locator('.concept-reference').count()==0
@@ -274,9 +274,9 @@ with sync_playwright() as app:
       im.evaluate('(e)=>e.decode()')
       assert im.evaluate('(e)=>e.naturalWidth===1024&&e.naturalHeight===1536')
       assert im.evaluate('(e)=>getComputedStyle(e).filter')=='none'
-      assert page.locator('.material-variant-figure img').count()==21 and page.locator('.material-placeholder').count()==0
+      assert page.locator('.material-variant-figure img').count()==44 and page.locator('.material-placeholder').count()==0
      # Mesa auxiliar con baldas: all eight additional specific stone materials.
-     assert page.evaluate('window.LITOS_CATALOG_INFO.approvedVariantImages')==198
+     assert page.evaluate('window.LITOS_CATALOG_INFO.approvedVariantImages')==414
      for stone in ('caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
       pick('mesa-aux-bal',stone)
       im=page.locator('[data-product="mesa-aux-bal"] .material-variant-figure img')
@@ -302,7 +302,7 @@ with sync_playwright() as app:
       image.evaluate('(el)=>{el.loading="eager"}')
       image.evaluate('(el)=>el.decode()')
       assert image.evaluate('(el)=>el.naturalWidth===1086&&el.naturalHeight===1448')
-     assert page.locator('.material-variant-figure img').count()==21
+     assert page.locator('.material-variant-figure img').count()==44
      assert page.locator('.material-placeholder').count()==0
      # Nine new renderings must match the catalog material and never reuse outdated console art.
      for stone in ('travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'):
@@ -323,7 +323,7 @@ with sync_playwright() as app:
       photo=card.locator('img').first.get_attribute('src')
       card.locator('.product-open').click()
       assert dialog.locator('.detail-copy a').count()==0
-      assert dialog.locator('#detail-index').inner_text()==card.get_attribute('data-category')
+      assert dialog.locator('#detail-index').inner_text()==('Angular · '+model.upper()+' · ' if card.get_attribute('data-angular') else '')+card.get_attribute('data-category')
       assert 'aprox.' not in card.inner_text()
       price=dialog.locator('#detail-price').inner_text()
       assert price==card.locator('.piece-amount').inner_text()
@@ -337,19 +337,26 @@ with sync_playwright() as app:
       drawings[model]=image.get_attribute('src')
       image.evaluate('(el)=>el.decode()')
       assert image.evaluate("(el)=>el.naturalWidth===2100&&el.naturalHeight===1486")
-      assert dialog.locator('.technical-drawing-figure a').get_attribute('href')==drawings[model]
+      assert dialog.locator('.technical-drawing-figure a').first.get_attribute('href')==drawings[model]
+      if card.get_attribute('data-angular'):
+       assert dialog.locator('.plan-pdf').get_attribute('href')=='assets/catalogo/angular/'+model+'.pdf'
+      else:
+       assert dialog.locator('.plan-pdf').count()==0
       dialog.locator('[data-piece-view="material"]').click()
       assert dialog.locator('.technical-placeholder, .technical-drawing-figure').count()==0
       assert dialog.locator('.detail-stage img').first.get_attribute('src')==photo
       assert dialog.locator('.detail-copy a').count()==0
       dialog.locator('.detail-close').click()
-     assert len(drawings)==25
+     assert len(drawings)==48
      for model in drawings:
-      assert drawings[model]=='assets/catalogo/planos-r1/'+model+'.png?v=r2'
+      assert drawings[model]==('assets/catalogo/angular/'+model+'.png?v=a1' if model in ["a01e","a01h","a01a","a01d","a02a","a02c","a02b","a03a","a03b","a03c","a05a","a05b","a05c","a06d","a06e","a06f","a10a","a12a","a12b","a12c","a21a","a21b","a21c"] else 'assets/catalogo/planos-r1/'+model+'.png?v=r2')
+     page.locator('[data-category-filter="Angular"]').click()
+     assert page.locator('.piece-card:visible').count()==23
+     assert page.locator('.piece-card[data-angular]:visible').count()==23
      page.locator('[data-category-filter="Baño"]').click()
-     assert page.locator('.piece-card:visible').count()==3
+     assert page.locator('.piece-card:visible').count()==6
      page.locator('[data-category-filter="Todos"]').click()
-     assert page.locator('.piece-card:visible').count()==25
+     assert page.locator('.piece-card:visible').count()==48
     assert page.locator('form').count()==1
     assert page.locator('.project-status').count()==0
     assert page.locator('.made-to-measure').count()==0 and page.locator('.page-pricing').count()==0

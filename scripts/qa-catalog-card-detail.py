@@ -19,10 +19,10 @@ with sync_playwright() as pw:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url,wait_until='domcontentloaded')
         cards=page.locator('.piece-card:visible')
-        assert cards.count()==25,(width,cards.count())
-        assert page.locator('.category-filter-bar button').count()==7
-        assert page.locator('.piece-grid .material-preview + .stone-samples').count()==23
-        assert page.locator('.piece-grid .stone-sample').count()==23*9
+        assert cards.count()==48,(width,cards.count())
+        assert page.locator('.category-filter-bar button').count()==8
+        assert page.locator('.piece-grid .material-preview + .stone-samples').count()==46
+        assert page.locator('.piece-grid .stone-sample').count()==46*9
         dialog=page.locator('#product-dialog')
         def chosen():
             return dialog.locator('.stone-sample[aria-checked="true"]').get_attribute('data-stone')
@@ -36,7 +36,7 @@ with sync_playwright() as pw:
             card=page.locator(f'.piece-grid [data-product="{product}"]')
             assert chosen()==stone and card.locator('[aria-checked="true"]').get_attribute('data-stone')==stone
             assert card.locator('.piece-amount').inner_text()==dialog.locator('#detail-price').inner_text()
-        assert page.locator('.product-open').count()==25
+        assert page.locator('.product-open').count()==48
         assert page.locator('form[data-litos-contact][action="https://docs.google.com/forms/d/e/1FAIpQLSfzOECml2XR6rWViL2FMk-73OZIZPLdsUB4AukcFFuloiEPDQ/formResponse"]').count()==1
         assert page.locator('form button[type="submit"]').is_enabled()
         boxes=[cards.nth(i).bounding_box() for i in range(6)]
@@ -209,9 +209,9 @@ with sync_playwright() as pw:
         page.locator('.detail-close').click()
         assert not dialog.is_visible()
         page.locator('[data-category-filter="Baño"]').click()
-        assert page.locator('.piece-card:visible').count()==3,(width,'family filter not retained')
+        assert page.locator('.piece-card:visible').count()==6,(width,'family filter not retained')
         page.locator('[data-category-filter="Todos"]').click()
-        assert page.locator('.piece-card:visible').count()==25
+        assert page.locator('.piece-card:visible').count()==48
         # Product 22: nine material-specific concepts synchronized in grid and detail.
         if width in (390,1440):
             cross=page.locator('.piece-grid [data-product="mesa-auxiliar-base-cruzada"]')
@@ -292,7 +292,7 @@ with sync_playwright() as pw:
         if width in (390,820,1440,1600):
             page.locator('#catalogo').scroll_into_view_if_needed()
             page.screenshot(path=str(out/f'catalogo-grid-{width}.png'),animations='disabled')
-        print('PASS',width,'gallery columns, independent materials, 25 cards, synced modal, ESC, image fallback, filters')
+        print('PASS',width,'gallery columns, independent materials, 48 cards, synced modal, ESC, image fallback, filters')
         page.close()
     browser.close()
 

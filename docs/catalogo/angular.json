@@ -1,0 +1,1240 @@
+[
+ {
+  "code": "A01E",
+  "product_id": "a01e",
+  "dimensions_mm": [
+   2200,
+   1050,
+   750
+  ],
+  "chains_mm": [
+   [
+    395.0,
+    248.0,
+    2.0,
+    50.0,
+    810.0,
+    50.0,
+    2.0,
+    248.0,
+    395.0
+   ],
+   [
+    295.0,
+    460.0,
+    295.0
+   ],
+   [
+    664.0,
+    44.0,
+    2.0,
+    40.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   664.0,
+   708.0,
+   710.0,
+   750.0
+  ],
+  "scale": 16,
+  "assets": {
+   ".png": "cfab8e9d1ee3dcadc5463904f20e11b762dca6f98c0ffe5f963258628ff0bf64",
+   ".pdf": "3cb1c91c871833cafb96cb002d91999992cc0e9a7c2c7e75f465f86f55a72c84",
+   "__travertino.webp": "d2b2af2cb626bb6d9e15bcab1296f0374c33d1349da88b67c61fb0ebaba819cd",
+   "__caliza.webp": "cc7d8d3e6e3392fe3f79d6cc641a8fc1c23e338e27211e6799d376840d4e8ef5",
+   "__macael.webp": "3226952d1145da253d6be307b6b3203ff70a3e226c6a86432b77c3ea62f967ce",
+   "__carrara.webp": "decd7837f35afbfbb5c8ee918e0cfbddf758e44552ae60fbe97537a1d6ffaa4e",
+   "__marquina.webp": "d6c3d1e8403158455a8675633fc17ec15f9f2d7921c7290e4e0f822b852b10c8",
+   "__granito.webp": "2c9ef79df2474419f765d76e8eb38c5cc467bcbcc9f4ce200c590e891295a703",
+   "__cuarcita.webp": "62f2511d4f831e54fce8bb159e2a2d4f48cd1903cf5f94460a0321dd0473797c",
+   "__calacatta.webp": "32f76c5a1abf1930f342c274e22138d41e29cd4cf1685e923c143ccc9faa098c",
+   "__verde-alpi.webp": "9f5fe36fc87fedd76988397d53033b173e4a2808955f20c249d9bf8b32aacd3a"
+  }
+ },
+ {
+  "code": "A01H",
+  "product_id": "a01h",
+  "dimensions_mm": [
+   2200,
+   1050,
+   750
+  ],
+  "chains_mm": [
+   [
+    415.0,
+    60.0,
+    1250.0,
+    60.0,
+    415.0
+   ],
+   [
+    215.0,
+    60.0,
+    500.0,
+    60.0,
+    215.0
+   ],
+   [
+    664.0,
+    44.0,
+    2.0,
+    40.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   664.0,
+   708.0,
+   710.0,
+   750.0
+  ],
+  "scale": 16,
+  "assets": {
+   ".png": "572ad18b71e4fd661a764cf04865a7d357362b66f6a07d2989ba2f7904aa2e0d",
+   ".pdf": "ceac38e2d6163634e0cf150dbef05d5074b9ec19ebfa749840174b55f59acccc",
+   "__travertino.webp": "3c0e60842e8f356e1baa8cd3bb4283fefa0bdc03ea8437c22dd430cf853ec8d5",
+   "__caliza.webp": "72677f7bd03a6489f6444706bbe383722bc24bb3d5b892daf2fc06b447fea134",
+   "__macael.webp": "0dcce0803d65a396ccb7db9cac739634c3a22aa8dc2694cd07a9df34d9136b25",
+   "__carrara.webp": "eb0adf9a6fd74fcb18b041144d3b30bafaf527877e886b1be0004d035576e651",
+   "__marquina.webp": "d55db7e77bbd06438e415475e500c646b8238ae2c5221a040b5f4f620e936123",
+   "__granito.webp": "ff3cef11ba2a2254de295f5451758e24e2efb6e1d5b35b6b9b0b96b79ecd1f09",
+   "__cuarcita.webp": "29d67ae04b46795621286551f2e4e7e0fbb8ad501c5b60039f23430ed168d671",
+   "__calacatta.webp": "e29f6a708cee37c194b732f6bdabc06c7ca03a3419b102a565240241a073b42a",
+   "__verde-alpi.webp": "ddfc99bbeeca98760c13226e41577cb4a34781c41f488b4c1cbc0f176606e3c7"
+  }
+ },
+ {
+  "code": "A01A",
+  "product_id": "a01a",
+  "dimensions_mm": [
+   2200,
+   1050,
+   750
+  ],
+  "chains_mm": [
+   [
+    360.0,
+    380.0,
+    720.0,
+    380.0,
+    360.0
+   ],
+   [
+    335.0,
+    380.0,
+    335.0
+   ],
+   [
+    664.0,
+    44.0,
+    2.0,
+    40.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   664.0,
+   708.0,
+   710.0,
+   750.0
+  ],
+  "scale": 16,
+  "assets": {
+   ".png": "03f88ab63591553a3b22268f8ac6e09fa38d227703277d8ca23c8d9659f36644",
+   ".pdf": "1dd880f2c1254bbf4ee0040762ad00d7ec292297f390f45a0487d92980b7dd70",
+   "__travertino.webp": "3c8d611eebd6a8e0227e87b48ae0cda3eb7441751acba2c6117a004e13da6e15",
+   "__caliza.webp": "d1d5577acfbd863e660da9d0a174b8f1b2b912dc806f9b0f32db03ce0e01d1ee",
+   "__macael.webp": "27cb79ac40a68f904121c1d97f58320c6a54b40edce80a37c0d708993c92f993",
+   "__carrara.webp": "80a4bccbf2ec5b66a30a7f343dbf71f98416eedb887f0e4ad46a5327d853dab9",
+   "__marquina.webp": "aa0299efbc343c4720296470ccda00f0b873223a9bbe02345c3326fc836175bb",
+   "__granito.webp": "df1e6f9ccde3004198faa931a26383c530b1c91416deda2049c3e61af1f4d3a9",
+   "__cuarcita.webp": "79507f2f9daebf0a03c63e2df7e0cc95c2a0e25eb00710ee18225e2afea9fd14",
+   "__calacatta.webp": "cf8a0fc420b903053e4ba304448ff8d7ad4368de29e6d9e30f34f187207fc678",
+   "__verde-alpi.webp": "29922a96d182c4f531de3a1203ca216fc5fc9c3d2062fba483ec8b7cf5c9b942"
+  }
+ },
+ {
+  "code": "A01D",
+  "product_id": "a01d",
+  "dimensions_mm": [
+   2200,
+   1050,
+   750
+  ],
+  "chains_mm": [
+   [
+    395.0,
+    100.0,
+    1210.0,
+    100.0,
+    395.0
+   ],
+   [
+    195.0,
+    100.0,
+    460.0,
+    100.0,
+    195.0
+   ],
+   [
+    664.0,
+    44.0,
+    2.0,
+    40.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   664.0,
+   708.0,
+   710.0,
+   750.0
+  ],
+  "scale": 16,
+  "assets": {
+   ".png": "93bcb580b4f101da2cddca6b65bb77302edb310b87ca5d2614b120bc0f22f265",
+   ".pdf": "712cc9189e22c604eaf01df9f2fbbac47559f040a9f50dc741c0d82bdbd64b34",
+   "__travertino.webp": "2c82ef9596aaea699080698d761cc6664589deeb314d218eb49c7e0db9b73fd4",
+   "__caliza.webp": "16758fa2a02f8a9c94f1cfbf4e637943190aad1d370897dbe660c43aed3d4464",
+   "__macael.webp": "788eff9a094357e64c1009c697ac2c488a8dacd35994184850730fc8bcb188cb",
+   "__carrara.webp": "685067de28726fb663241a04af4985e1854bfc63b50967b28e84acfc8429b517",
+   "__marquina.webp": "b8f587b6b7a72fac225639ceb9435060ea82bacaa9c58ab89e957ec1874fb28d",
+   "__granito.webp": "e1dccc261f5db981cd2884a2be6234c239646c85240bbf1aec6cc8935179724a",
+   "__cuarcita.webp": "d02c3d2b926057c4e30d0abc15be05a533016083fe297d42b3d42385b46392a3",
+   "__calacatta.webp": "2635feb2d008aee886ba0f8b6408231f5dd77be7f807209cb76db4207d7de5bc",
+   "__verde-alpi.webp": "6b055b4ea99a0f16b94ef9962c65656bdcdbeceb87456783a2bb028e19e8794c"
+  }
+ },
+ {
+  "code": "A02A",
+  "product_id": "a02a",
+  "dimensions_mm": [
+   1400,
+   1400,
+   750
+  ],
+  "chains_mm": [
+   [
+    250.0,
+    423.0,
+    2.0,
+    50.0,
+    2.0,
+    423.0,
+    250.0
+   ],
+   [
+    250.0,
+    423.0,
+    2.0,
+    50.0,
+    2.0,
+    423.0,
+    250.0
+   ],
+   [
+    672.0,
+    36.0,
+    2.0,
+    40.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   672.0,
+   708.0,
+   710.0,
+   750.0
+  ],
+  "scale": 20,
+  "assets": {
+   ".png": "d00577efd2bc71c1e46717bdeb6e3442aa8534f20a02fbe26d406f664fffd9d5",
+   ".pdf": "c4a3efee60a284b37e34ea7da69f661dccd3995a32791f53772687b3b63d29c8",
+   "__travertino.webp": "9bcb4faa404e42b374d1e5e3ab89912aea087ca0286d642733d3bfbdd458eb45",
+   "__caliza.webp": "27742baf06944cb9134693b88801d8b19fed7d3b433e9545d25038aa50fcaa83",
+   "__macael.webp": "da89cf0d3663b63f7494d3d93dd4ee404668304911af9ff0b95382fa88226e5c",
+   "__carrara.webp": "a2d7a83fb0e7b1a04aa49c17404004d32273adcb110e43f6b6de9315016f013d",
+   "__marquina.webp": "350583b3d014f8e3d06c4fb5f50489a2dff8b8ab99c55ef59f1983df80a9956f",
+   "__granito.webp": "eb75e4da918a86ee8415f0d0da98c12bf47895b215a5619e4c22c36843801093",
+   "__cuarcita.webp": "ab4e2296e073010cb874ad6c345e2d7a1cd46c2a18bd071700cef3f57530dd93",
+   "__calacatta.webp": "866b1b4d1c308bbf8f5cca718f2454cbb92b4e706cd8281853ec8fa58331d515",
+   "__verde-alpi.webp": "ffe5a9b0b8fa5b42358d85808925152b12cb7fa5de1fc1a88c05cf928c2a3791"
+  }
+ },
+ {
+  "code": "A02C",
+  "product_id": "a02c",
+  "dimensions_mm": [
+   1400,
+   1400,
+   750
+  ],
+  "chains_mm": [
+   [
+    350.0,
+    100.0,
+    500.0,
+    100.0,
+    350.0
+   ],
+   [
+    350.0,
+    100.0,
+    500.0,
+    100.0,
+    350.0
+   ],
+   [
+    20.0,
+    652.0,
+    36.0,
+    2.0,
+    40.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   20.0,
+   672.0,
+   708.0,
+   710.0,
+   750.0
+  ],
+  "scale": 20,
+  "assets": {
+   ".png": "25f674429d044527cbd4713b320080270bc123736a88645cf49084d1fd2f1bff",
+   ".pdf": "8d7533894ac4cb3c615d201160396289120bf316766fe7e3d623856a6a93bede",
+   "__travertino.webp": "ba8f0c6d768f421b8ff5ec0ed0775e35119b9d6531e0d1e7b9f2b93b6727e8c2",
+   "__caliza.webp": "7684e6d55712f617f5ae6c918a735381a22fc0c5578b2c6260d5b378d5ca50b5",
+   "__macael.webp": "297d3b481484bec431f9d42edd32f8e039d2fe0ed9fcf6d9a2b89e8f53c1e768",
+   "__carrara.webp": "9c459b9ccb2801950669c9c6c0c7842725ee243f37dbca6b89d6cb1b61325d6d",
+   "__marquina.webp": "b7801d1ccbabf522924bf6efc3021f07fc1302d078c8d4c02048d9f1f0d600ed",
+   "__granito.webp": "a1799916f3fa75e9764c67fb368649d8f3e3f67df5b9dc2367416b7386f26976",
+   "__cuarcita.webp": "a833e34a1248799054f9ddd9fb5ad3b791b77b960d618acc62ea99409e6a549f",
+   "__calacatta.webp": "5c16fc6fe678486b8735656b326d682715631448fd1529f56be26f7f9ed36384",
+   "__verde-alpi.webp": "b54621f16137408fd5b06aae562047cf59f3e4f1cef0c91e213328098dca3e38"
+  }
+ },
+ {
+  "code": "A02B",
+  "product_id": "a02b",
+  "dimensions_mm": [
+   1400,
+   1400,
+   750
+  ],
+  "chains_mm": [
+   [
+    141.89,
+    180.91,
+    314.2,
+    126.0,
+    314.2,
+    180.91,
+    141.89
+   ],
+   [
+    341.4,
+    177.2,
+    653.33,
+    136.14,
+    91.93
+   ],
+   [
+    672.0,
+    36.0,
+    2.0,
+    40.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   672.0,
+   708.0,
+   710.0,
+   750.0
+  ],
+  "scale": 20,
+  "assets": {
+   ".png": "5cdf9532a862b9b608cca10fe054380ba11dba46f88af0c3ea0b015585517b00",
+   ".pdf": "9cc6c4f5c4f375f5f9883c631f3a1a8c86a600d0b0362b64c74c29b20ab88892",
+   "__travertino.webp": "db84ae2ca9f70ccaf66372362ab5c39826d412412c23810d9fa269ac96bb969f",
+   "__caliza.webp": "eb7f76c1ad4472738beeb9bb547b47e5c5bf1d447459545a39886b51a4416b9f",
+   "__macael.webp": "af0bfbe1f1cdfc8f5c2d983d17f3e6b2cf3c69b331200d7a0152672c9e97a41d",
+   "__carrara.webp": "d25d3af87260ed836b5688afcf563f2f83ed1e5a08e693d0e32d80b85b69e695",
+   "__marquina.webp": "5008e182a183256fa29e2fefb20267b57dfcf520646a6b40f38a054d3e94270b",
+   "__granito.webp": "0088e786227a7352674a1880c7da1778d4b49b21f3083d4d0d84513d288cfe86",
+   "__cuarcita.webp": "dc545aa845d4157e1091fd9774e342663c6398beb2c940c806cd76b92ed9674b",
+   "__calacatta.webp": "1a9809e34764ca6b6f96f5a55ac7865596b0f6b1dec6297b231b826925372cd3",
+   "__verde-alpi.webp": "4a759a4cb04e58fde8e44a5e1686627e199b0ccae6e99e24865dcfe5dfd542c7"
+  }
+ },
+ {
+  "code": "A03A",
+  "product_id": "a03a",
+  "dimensions_mm": [
+   2200,
+   1000,
+   750
+  ],
+  "chains_mm": [
+   [
+    395.0,
+    70.0,
+    1270.0,
+    70.0,
+    395.0
+   ],
+   [
+    150.0,
+    700.0,
+    150.0
+   ],
+   [
+    664.0,
+    44.0,
+    2.0,
+    40.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   664.0,
+   708.0,
+   710.0,
+   750.0
+  ],
+  "scale": 16,
+  "assets": {
+   ".png": "f9eaa468f67eee1f36788c5054f41f226bb1edc720d82204cdcf11e3f553ed4f",
+   ".pdf": "24c991930362d60a121a52d9d7ea87fd92a450d00120b5044705c2b9c13fa92f",
+   "__travertino.webp": "958194e25b4ba5ac78fa262511cec51adfc574cc4ae7eaa88f66031df44ce4b9",
+   "__caliza.webp": "fb72a24638169954e9cf4df7c06f2e53ffc0bb7828017d52038d2c7a3ec816ed",
+   "__macael.webp": "c8db5513102f51678e7ed9337adcc0b640fb6032aa12a067626d152fbaf588e1",
+   "__carrara.webp": "096eb79e74e4cc1dcc3dd8fe2e314199ecd2daca1ef5ab2abb2adb8075b5e76a",
+   "__marquina.webp": "3260d1302071cbfe99e1b31b1016b1f786229a1bef82ce9ee918b908a170e422",
+   "__granito.webp": "a42112409da7a5f3439acd0934232c4b858f5d878fcf913cab1c574385827e2a",
+   "__cuarcita.webp": "08d8351e2c2cf9192f5b46e792b81e13244dfeb735f462e9b2140eda28d42c82",
+   "__calacatta.webp": "033cd990a63af5f4155eef7df105a4e656ce73b3af09eadb9dd256d12d8d8111",
+   "__verde-alpi.webp": "6cf4a2a25536b27debf59daee0c7d3a4578db8e05e0728ef53ea2650c5925ae0"
+  }
+ },
+ {
+  "code": "A03B",
+  "product_id": "a03b",
+  "dimensions_mm": [
+   2200,
+   1000,
+   750
+  ],
+  "chains_mm": [
+   [
+    210.0,
+    40.0,
+    2.0,
+    123.0,
+    1450.0,
+    123.0,
+    2.0,
+    40.0,
+    210.0
+   ],
+   [
+    120.0,
+    165.0,
+    430.0,
+    165.0,
+    120.0
+   ],
+   [
+    664.0,
+    44.0,
+    2.0,
+    40.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   664.0,
+   708.0,
+   710.0,
+   750.0
+  ],
+  "scale": 16,
+  "assets": {
+   ".png": "04b6475ccb15e11a362b8aa3c88ed519ff0a70510b3f97b721df7e5343361e72",
+   ".pdf": "1ede6c1991188458c8ea8c5d0471a0e52964bf97994074f6f41b6ce529d2778b",
+   "__travertino.webp": "2e7fa92dc9e63b22c19eaa534fadf0044e025ac7b8663a4368746bc9a81311fe",
+   "__caliza.webp": "e592c3e85ce55a882015eb292363a1965e6d2617d13f7035c79f3ef39e58579a",
+   "__macael.webp": "3a293ad09bd028a14d49f7e406c4260d211e0a56eefefd7de16914f96df639a6",
+   "__carrara.webp": "d4b22ef8ef4b44f5c2c368fddffacdd449a1f5a028e3456c9e62ef25d8a40709",
+   "__marquina.webp": "9740794438a7f12db077723faa6091fd08de50a30daa36e13c4ea61ed5e844c3",
+   "__granito.webp": "c14749ded901f5a352aba3b6c326f4297b1c4adff0d7011b0b01cc9058734005",
+   "__cuarcita.webp": "2453d19c29b012047e06322854cb4a10be5a0ee697b8390d3ea6a05d8a9b1710",
+   "__calacatta.webp": "af428ab9bce0ff74ddfc26914a48ed9d81fd21801535fb329ea87eb01256406f",
+   "__verde-alpi.webp": "4f3b03f121bd48713b96f1355d8e3a92c87b239fba6ec975decf5a4b13348336"
+  }
+ },
+ {
+  "code": "A03C",
+  "product_id": "a03c",
+  "dimensions_mm": [
+   2200,
+   1000,
+   750
+  ],
+  "chains_mm": [
+   [
+    261.51,
+    115.44,
+    195.54,
+    56.56,
+    941.9,
+    56.56,
+    195.54,
+    115.44,
+    261.51
+   ],
+   [
+    131.09,
+    139.77,
+    497.21,
+    61.92,
+    170.01
+   ],
+   [
+    664.0,
+    44.0,
+    2.0,
+    40.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   664.0,
+   708.0,
+   710.0,
+   750.0
+  ],
+  "scale": 16,
+  "assets": {
+   ".png": "23874707cbc58dd07e6e12e709288ceb1d51d1104541e789a91a9c00093e0f5f",
+   ".pdf": "d8e2f9746b45fb2c6477399ed8ec087b62fb94b42b5e00d93345c8ae93181c17",
+   "__travertino.webp": "a2f48a67c9a87f1025a01fe06c6563ddd156ad63f6acc7e49d7c4de0a59bad2a",
+   "__caliza.webp": "b84debeeb7437918175ef17bff0ae203ab39c65928993acad049d89f8f7fa629",
+   "__macael.webp": "c81d952a031d766a630669f5abe7dfdf70862b53a44f84126e8b9f03fdc13c2b",
+   "__carrara.webp": "972bb028d509550c53bb2b8a64eb94ecdf286f7c65b68713bee280086fa92c26",
+   "__marquina.webp": "02698fec750a0cee64ae79b7d801cbca3b6de61d81b0ffd7e83e400a75e02c5a",
+   "__granito.webp": "485130c0005c5bc50b200a147fbc90e7870b2c0a39eaac4325fdc13ec606c635",
+   "__cuarcita.webp": "641e4108254557428f9a27799e91a2ed29373b5fe367a673882ba1f25330861b",
+   "__calacatta.webp": "6a2820e70e51c263e13f4ef2384000b493d0ab74eef97358e858fa94998a77a5",
+   "__verde-alpi.webp": "e80e5211fc30472698316296c7ca4c5103926d7dfb6ad9c5cd673697ffc7628b"
+  }
+ },
+ {
+  "code": "A05A",
+  "product_id": "a05a",
+  "dimensions_mm": [
+   1000,
+   1000,
+   340
+  ],
+  "chains_mm": [
+   [
+    170.0,
+    308.0,
+    2.0,
+    40.0,
+    2.0,
+    308.0,
+    170.0
+   ],
+   [
+    170.0,
+    308.0,
+    2.0,
+    40.0,
+    2.0,
+    308.0,
+    170.0
+   ],
+   [
+    254.0,
+    24.0,
+    2.0,
+    60.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   254.0,
+   278.0,
+   280.0,
+   340.0
+  ],
+  "scale": 12.5,
+  "assets": {
+   ".png": "d0ec0a24b35e341e0cd599d3530955eda5390430d622600bf261e99b1409f7c2",
+   ".pdf": "972bf6ff5a134624471c6d5240b9f4cb231f6bdd257273dfb68af09c65397108",
+   "__travertino.webp": "8ac55aeb324561c0406d3e054350abc8c22497982f6e015e34a895f4528d315f",
+   "__caliza.webp": "833887564f5e2d3189ee44df2a590bd442f082266727b17c5c24ca7cd9dc510a",
+   "__macael.webp": "c0646b74bbe4a3c69be92b4d498f5c73cdcad7b0cd321bd91e24581ae599eaee",
+   "__carrara.webp": "fe97f8351244e5849178efd58c8bbd4e3e1e0cffd452ae11dc50902593316096",
+   "__marquina.webp": "495d9fd211cfc6493e62429e37cf7f804949c96b6683fa7af8de34095a2ae350",
+   "__granito.webp": "84190cf80d086cb35cbf21e9738f952440b411a45f6a85c11777c47a900d0f2b",
+   "__cuarcita.webp": "e4aa70118fb01681030da198187c2e2a8ad581b6b1173eb3bc4330842ec5516a",
+   "__calacatta.webp": "d2ea8c1985af7db9e565d0935cc993bc792ab3c3f9d289d94c1236dc0a0af244",
+   "__verde-alpi.webp": "42e416ffbc4efd4c98c13993c90b0db99f83a86fe5e89c8c1c48ba648af69605"
+  }
+ },
+ {
+  "code": "A05B",
+  "product_id": "a05b",
+  "dimensions_mm": [
+   1000,
+   1000,
+   340
+  ],
+  "chains_mm": [
+   [
+    178.05,
+    150.26,
+    116.69,
+    110.0,
+    116.69,
+    150.26,
+    178.05
+   ],
+   [
+    282.37,
+    150.26,
+    297.37,
+    110.0,
+    160.0
+   ],
+   [
+    254.0,
+    24.0,
+    2.0,
+    60.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   254.0,
+   278.0,
+   280.0,
+   340.0
+  ],
+  "scale": 12.5,
+  "assets": {
+   ".png": "122398c959552ef97c03ccbfaa01e68e1ee4b507c5c6f294d510dfca9502e6a3",
+   ".pdf": "e61e87dfabc43e5dc170d7ca71d7f72626de7d3713a302bf87b2ec9a33a88ef6",
+   "__travertino.webp": "0d96c0fd99e51e4fdb4b597624fd9b05b978f13e721996fa4843fbca4349a4c9",
+   "__caliza.webp": "3de57ffc1ddc511d71df9228e9d4bd76d63056c38a7153ca29972255921677ff",
+   "__macael.webp": "cb687843d3045506d53c198f775b9aee974f9d3355774cfcce459977d8b8699d",
+   "__carrara.webp": "170762677f8cdaf18308e187323303491250312475c6ce48fc6c4c22ef930dd2",
+   "__marquina.webp": "a172756c8a3a61858b11dfbb8ade398c7607c69a3432b22303db3ef4971369e7",
+   "__granito.webp": "586f82f7227e2a41b5fb57e78b0549d27232d435cfc249c971305e1deabfa26b",
+   "__cuarcita.webp": "b7eccb4170ebe779eb876d86dd14a40a53f48078c6c6edb034be8a2cd1c3d5d4",
+   "__calacatta.webp": "1af8dd68fd6c2a26caae2b451bde725c1ccc4fec736a805a56a5c398259231df",
+   "__verde-alpi.webp": "182226efa944a93e6c894d0b708c73301a943535a95f3659f9388b47182ddb40"
+  }
+ },
+ {
+  "code": "A05C",
+  "product_id": "a05c",
+  "dimensions_mm": [
+   1000,
+   1000,
+   340
+  ],
+  "chains_mm": [
+   [
+    205.0,
+    70.0,
+    450.0,
+    70.0,
+    205.0
+   ],
+   [
+    285.0,
+    70.0,
+    290.0,
+    70.0,
+    285.0
+   ],
+   [
+    20.0,
+    234.0,
+    24.0,
+    2.0,
+    60.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   20.0,
+   254.0,
+   278.0,
+   280.0,
+   340.0
+  ],
+  "scale": 12.5,
+  "assets": {
+   ".png": "4ec0090ce368c94e3192efdd4d3b5ecd3d2c0dde07272fab6f2bbd0ce97757ee",
+   ".pdf": "e1b3a310d15465bf498959fcd76d16d6aa3fe153a39bba5eb3d011da7eacee19",
+   "__travertino.webp": "a6c0ce8b9de04a488fb747283355dc123966ec2b626b8a6de047b8b2ca95eecf",
+   "__caliza.webp": "cdaa8b1c4127bf2eaf02511ecb9a5823ab23f604fbb338b1c90f7c1e33dd17b5",
+   "__macael.webp": "4e7ab34986f514407ecec8fe7e7c183b60656ee35e4827e05cbf04b60c4c2ffa",
+   "__carrara.webp": "8d35b5fc02253b1051f2d5f40156d0913fdaabfbdd0049d39b783165a28b6627",
+   "__marquina.webp": "d92b46506c462d42ba1daddc5e17b880b0152f9036e7e9cfbe68aa5469e93d21",
+   "__granito.webp": "e955bc0faa3ec3dc293e21fbbc58eb7846cc75457e9b4d38ea33e5ea7694d5de",
+   "__cuarcita.webp": "cbbded2f014a54f17bc1cb330a2aab526a253f850d762c87d863c2ed6078be4b",
+   "__calacatta.webp": "0e31ef98defedadf147e5bca48987d65c46e1a7a0c9c67d14ce2e2548fe945ac",
+   "__verde-alpi.webp": "5545d387bf2660b6c0bf805d7dac81e8f65a11a8e88011373215f88b73f3247b"
+  }
+ },
+ {
+  "code": "A06D",
+  "product_id": "a06d",
+  "dimensions_mm": [
+   450,
+   450,
+   520
+  ],
+  "chains_mm": [
+   [
+    36.65,
+    58.01,
+    107.34,
+    46.0,
+    107.34,
+    58.01,
+    36.65
+   ],
+   [
+    102.98,
+    60.04,
+    225.77,
+    40.42,
+    20.79
+   ],
+   [
+    472.0,
+    16.0,
+    2.0,
+    30.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   472.0,
+   488.0,
+   490.0,
+   520.0
+  ],
+  "scale": 7.5,
+  "assets": {
+   ".png": "30c0bb49abdf75f48baf69b43e12d7fedbd3c7a095888546ce7fd999c851c95d",
+   ".pdf": "358414296c0fe055a1d850b5c7ca80ff5c7d7228e9fd36a8bebc065fb2da0403",
+   "__travertino.webp": "3b5bd138b8a78449351b48c1b6bebc28595467b9efe241d4409c590781b248ae",
+   "__caliza.webp": "df4b17106ef2e3921057a6bc806cdd1ea22e58b5bc2971b7fe02b3f51e9b26b1",
+   "__macael.webp": "1f743365cd725a2493590d79aa5dd43a5cd1945598b21bee3981602692fb08c0",
+   "__carrara.webp": "d4b0c58601530a8a39c36fdd935668285ea189971e1cbc167e3e0ee4d2e55d56",
+   "__marquina.webp": "7036c8bfef2af8a38c0f1a65bf517ee9c52e7d89de2434912e95809f23f9c0fe",
+   "__granito.webp": "c68786e456914eccfa940d6218b237dd2ba0b3a24a90496820f658e317c950f0",
+   "__cuarcita.webp": "b93f6821f01123e92933542371128121bbfdc2049033ea2cb2e3f161c7cc9ed8",
+   "__calacatta.webp": "580763bc21cfb6a8495a8c2e87a8c35f16bd99ebd6fdee65524e7c4d47be5d63",
+   "__verde-alpi.webp": "d4d6f3cf1b024c549be999fdcb80ce6644f57734507001767a80a24e6c23b9ab"
+  }
+ },
+ {
+  "code": "A06E",
+  "product_id": "a06e",
+  "dimensions_mm": [
+   450,
+   450,
+   520
+  ],
+  "chains_mm": [
+   [
+    85.0,
+    28.0,
+    224.0,
+    28.0,
+    85.0
+   ],
+   [
+    85.0,
+    28.0,
+    224.0,
+    28.0,
+    85.0
+   ],
+   [
+    15.0,
+    457.0,
+    16.0,
+    2.0,
+    30.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   15.0,
+   472.0,
+   488.0,
+   490.0,
+   520.0
+  ],
+  "scale": 7.5,
+  "assets": {
+   ".png": "a7b4103bef01ab119a8365f198b6557ebf97eba594eef9e0ba514690d323bbaf",
+   ".pdf": "29b97535383bd2bf57f82ad074173ef0dcc83ebdda0cc62659b2bf1d690ee81f",
+   "__travertino.webp": "602a22d7db25ac6c275832b2fd8507d5808f50d68e6ced09bf184169921eb9d5",
+   "__caliza.webp": "a88e99659eae1e7d93217a31cb25f66b6e1e0ed05fbaa4ac963adad521ca8cb5",
+   "__macael.webp": "a4be04e0c974b462963caba0e285c500d0150914eef1fa0a8222d864181cba20",
+   "__carrara.webp": "cd32c530927f40b49ef65d941be974a86513eb8b671ab9c71e9325082af34694",
+   "__marquina.webp": "9454bc5ef7023c78f91d54f766c837fb804ba1c98da41f283f81a52158df8c65",
+   "__granito.webp": "4c772742a0e166b85c69ff8ac0b6a72259078d80322c622444328c1fde13c24f",
+   "__cuarcita.webp": "43009cd490143f4514c7a19443d654a73771bfe638a75a97b6732b66034038f1",
+   "__calacatta.webp": "4042493e2f264fd05b80e5e70266b7cfd35df9811bf518804607ec8e2bd8bc09",
+   "__verde-alpi.webp": "70dafb4caaaf42e150f710cc2ebebb003410195f9502cdede5d676cc2e98bfdc"
+  }
+ },
+ {
+  "code": "A06F",
+  "product_id": "a06f",
+  "dimensions_mm": [
+   450,
+   450,
+   520
+  ],
+  "chains_mm": [
+   [
+    45.0,
+    167.0,
+    2.0,
+    22.0,
+    2.0,
+    167.0,
+    45.0
+   ],
+   [
+    45.0,
+    167.0,
+    2.0,
+    22.0,
+    2.0,
+    167.0,
+    45.0
+   ],
+   [
+    472.0,
+    16.0,
+    2.0,
+    30.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   472.0,
+   488.0,
+   490.0,
+   520.0
+  ],
+  "scale": 7.5,
+  "assets": {
+   ".png": "0fa703054c15a710f9ef024a4f2a29d957ae750ace40b261c455817c56a72569",
+   ".pdf": "5013c2c17c2d38df8ec5fba2d218c498c2122e726cec6b9c3a7b58a113e24bd1",
+   "__travertino.webp": "907193c9dd977ccf269e6cd909bfd0e5c16a45f8aaeadabcfaef632759a190e0",
+   "__caliza.webp": "36793078f9b727243077c13b23d7f1a0f48c11f791a21f48d6d0eae86b93e478",
+   "__macael.webp": "33412ba454fefeafce52d1d7d853e480020166676454caeec9c6a3859a7812ae",
+   "__carrara.webp": "97a2847525e0f9e3556b0a7f0719751c5f45de105bb7cd8e898789d6a2b3344c",
+   "__marquina.webp": "192ad085ad4b88a9883fbdea44e38335a7850833c6f4cda7c8c462f9d0fbd4a5",
+   "__granito.webp": "083a934dae6689f520e14f622e3315457804b04146fb40390614ed7cd756aa17",
+   "__cuarcita.webp": "3f7d6583ad05e9439092ce55c4a5ab1f42b0ce3adff93cab66bfcb645ad37245",
+   "__calacatta.webp": "3bb91e2996191b835771d76a9cafa3a76020ee9d284f6696c5d5e7ff999ce487",
+   "__verde-alpi.webp": "5989a76e571a8824d3650019e5f53775b5c99fdd88ca54b4efea715a7982ef60"
+  }
+ },
+ {
+  "code": "A10A",
+  "product_id": "a10a",
+  "dimensions_mm": [
+   1800,
+   420,
+   450
+  ],
+  "chains_mm": [
+   [
+    230.0,
+    80.0,
+    1180.0,
+    80.0,
+    230.0
+   ],
+   [
+    50.0,
+    320.0,
+    50.0
+   ],
+   [
+    354.0,
+    44.0,
+    2.0,
+    50.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   354.0,
+   398.0,
+   400.0,
+   450.0
+  ],
+  "scale": 12.5,
+  "assets": {
+   ".png": "0e11309df47b26139f7e9993b33b94437d8a60e4cdc2b690d7c127e9ccc9f916",
+   ".pdf": "e860fa760ed4bb972d15ea036d74a6d4307d6c33a0b36ba8b96118adc8296be9",
+   "__travertino.webp": "54db83f3cf8e0abee7e2738dadbc8739e32c7779e4ccde96d3335d8dd70ef6d5",
+   "__caliza.webp": "f2bcbe6dab9456dce29ce12e9f80a6b172c2a114e83869e57ffc12fda11d83b8",
+   "__macael.webp": "300726623cc151555598c554ff06b4122a2255cbab308608c7577bf3f22a9296",
+   "__carrara.webp": "5f1e067561f05de89e5f536f1a718aa684fb61790dfdaa228c39bbbc3e9a6680",
+   "__marquina.webp": "fbaabfabfabe700ef1302a34dc188c0b917cd1cda5743023a7524142e2146af5",
+   "__granito.webp": "3c7a7f11648fb944b5fd7e1d2fd823aa759f4e29e1ff2fd318514f270f1f1214",
+   "__cuarcita.webp": "9d1b70c253da7c786a2f89156bac1802f80cdcb8c68e91cc20e5dbb64a80f289",
+   "__calacatta.webp": "de02c1dfe6bf1f53f15bef9e64fe324e312b873632cc1c898bcf53094ee23c86",
+   "__verde-alpi.webp": "9369bcf5946047404ea41d4bcad92556f7da30da51603c8e5e1fa0acc2d3a79d"
+  }
+ },
+ {
+  "code": "A12A",
+  "product_id": "a12a",
+  "dimensions_mm": [
+   460,
+   460,
+   880
+  ],
+  "chains_mm": [
+   [
+    105.0,
+    250.0,
+    105.0
+   ],
+   [
+    105.0,
+    250.0,
+    105.0
+   ],
+   [
+    16.0,
+    684.0,
+    6.0,
+    14.0,
+    8.0,
+    8.0,
+    142.0,
+    2.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   16.0,
+   700.0,
+   706.0,
+   720.0,
+   728.0,
+   736.0,
+   878.0,
+   880.0
+  ],
+  "scale": 12.5,
+  "assets": {
+   ".png": "93fb4b9e0e0c91d365e38b45b9967dbe04da64ffc81e7322af90202f675f9b8d",
+   ".pdf": "1b873e630bc01036610709087e484f0b0b67dbeb078668299a7dd075a9407fc3",
+   "__travertino.webp": "4f1209bff2b1f8ed878363e35cad9d2e3d9c93ce01d55c9d3870daf59e666a83",
+   "__caliza.webp": "b361f7f7fc12c98b0bc0987aa7033e8a54a03185f9aedc8f58e45dc783506a5e",
+   "__macael.webp": "b590b65171e3a9b6c187b0e0f3cfde2e585f2eb87181b87451fc8533e503a6ea",
+   "__carrara.webp": "6dbd4dfc7ea2a2fedc1a5a8e6c3f0f575aa9a55324fe9eeef46dc83bac8b136f",
+   "__marquina.webp": "ee67531bd5cebeaf5fc7a65c62e3e6d9868f63401d3d0d3034d62cf8eb9f6c83",
+   "__granito.webp": "0334638d748eea3669fdff8d6d95d8123700a8b68483f8e74a6d8d08d30a01f6",
+   "__cuarcita.webp": "02897a5442f547dd10a81bae2132165fc5313164dedcef53089c479aa47b2f51",
+   "__calacatta.webp": "ba224be6780ccc782dc11747a7a558758f44fd21d296d5d7544c34acab225319",
+   "__verde-alpi.webp": "e655eeb7b60efa2c898a1c3a8842289d5edef4f76391421541ea681c956b75db"
+  }
+ },
+ {
+  "code": "A12B",
+  "product_id": "a12b",
+  "dimensions_mm": [
+   460,
+   460,
+   880
+  ],
+  "chains_mm": [
+   [
+    110.0,
+    240.0,
+    110.0
+   ],
+   [
+    110.0,
+    240.0,
+    110.0
+   ],
+   [
+    728.0,
+    8.0,
+    142.0,
+    2.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   728.0,
+   736.0,
+   878.0,
+   880.0
+  ],
+  "scale": 12.5,
+  "assets": {
+   ".png": "7ff382f52a7630c0d2ff91f5cc9c55844c87a44755787e24f6a7e62377cfb582",
+   ".pdf": "bf772141a2b3875b98757f2d806ba2ac5562ed8f5f43b27e495319b7214f555b",
+   "__travertino.webp": "4b41afeedb953566d6df9afd310fa4f49598f3194259bebb56c844c1c8fe026d",
+   "__caliza.webp": "57021de03ce3fd88b4e4b3d5d7711de833c5e781fe0e371578e8770ffcc37e23",
+   "__macael.webp": "b93096e2838b7736fcf6eb02321869dfb9d2ead874e7740ac122a24828d3983d",
+   "__carrara.webp": "d6c3e269cdd03554272ca9753d11be73f46f886fe25ec006336f77f83cd53ce6",
+   "__marquina.webp": "618250e609b342ab648b76caedfccf61c0f1402dedc39112a889bfc1246cb5dd",
+   "__granito.webp": "60b37c16065f1aeae5f6785b35684cc671b3a00cf0e81b2c28296c5fefe49729",
+   "__cuarcita.webp": "3ae7bcaa89d76332cf30706d1edc03e97ad71533acad0b7e33cb7f4d66c93417",
+   "__calacatta.webp": "60852670d6d875247488c1ccc6d946147f2cbf71c87289164d3b8d19d840fd3b",
+   "__verde-alpi.webp": "ab421a48dad61658b54aad26efc3c4cc8353e2244414040a6641d559c41fab94"
+  }
+ },
+ {
+  "code": "A12C",
+  "product_id": "a12c",
+  "dimensions_mm": [
+   460,
+   460,
+   880
+  ],
+  "chains_mm": [
+   [
+    30.0,
+    2.0,
+    396.0,
+    2.0,
+    30.0
+   ],
+   [
+    10.0,
+    288.0,
+    2.0,
+    20.0,
+    140.0
+   ],
+   [
+    165.0,
+    15.0,
+    520.0,
+    28.0,
+    8.0,
+    142.0,
+    2.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   165.0,
+   180.0,
+   700.0,
+   728.0,
+   736.0,
+   878.0,
+   880.0
+  ],
+  "scale": 12.5,
+  "shelf_faces_mm": [
+   165,
+   180
+  ],
+  "assets": {
+   ".png": "72bb4daf4e5abbccd15acb2a43069d03606165560ec219f9379e2d13b2a1be63",
+   ".pdf": "65bea40210573abb7e7e5bfdeff002c9fa3efd71d4e4029d24e0584314f6db03",
+   "__travertino.webp": "c94c05a972157a309d329adb4342ec961673d223cfe9ac52df755bd5414e696c",
+   "__caliza.webp": "58acf92adbd44209d19fe72296e0f2bda2c6aa066027e207791d504dcb7e47f1",
+   "__macael.webp": "71cc8eca93ba14bb40af812e8b0bd39d3f7daccae73c601ca3dfaa969d12d854",
+   "__carrara.webp": "4424b41664e508b25cac2479dc1d611e774af5980382f558f3fbd37799cd8843",
+   "__marquina.webp": "5b2720c31ec880f574f21cfdf7b75e5a771c51afcfb72d1cf9426839983bea1d",
+   "__granito.webp": "a57fb637325d8483f9fb90871560debd76f4707326aa79af64d8d3ddeea06501",
+   "__cuarcita.webp": "757e4072d9bb8cfe2a73e9514c1528e900841ee342920ad7706fa010ae19fda3",
+   "__calacatta.webp": "0e4e0666479f5d007a51a7dc0bf061f8d60e54b93f51104dd7ac9e37f502af3d",
+   "__verde-alpi.webp": "5ed15a8b73fe88381d021da7786efede98894ba2289f742090e6a777c599bf8a"
+  }
+ },
+ {
+  "code": "A21A",
+  "product_id": "a21a",
+  "dimensions_mm": [
+   550,
+   550,
+   780
+  ],
+  "chains_mm": [
+   [
+    105.0,
+    340.0,
+    105.0
+   ],
+   [
+    105.0,
+    340.0,
+    105.0
+   ],
+   [
+    408.0,
+    12.0,
+    358.0,
+    2.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   408.0,
+   420.0,
+   778.0,
+   780.0
+  ],
+  "scale": 10,
+  "assets": {
+   ".png": "06fa89c7c912d6bc71f5015e6583c2a3c0dc6d00209eeeccec7ee0427353a13a",
+   ".pdf": "4eab5e98c1755e77bdaecddb6a1062e0313cecf89222d0aa54fd10c43356ed81",
+   "__travertino.webp": "42f088f0651045f31d487786926532af7d7a07b4c9851180a8a8b8344bf51fcf",
+   "__caliza.webp": "28f53953930c8c51502abc822e2f740e1b732f765ab58430599342a4a8b6b5cb",
+   "__macael.webp": "87d530667ee477d9ad7d1183b0089a91ac58173956f2709d7f3da30616a8220e",
+   "__carrara.webp": "d7dc399c608729a90f200a9eef37ca5dd16e4fc07a958b6f83c0957a99dfadc6",
+   "__marquina.webp": "bbe97638361eb9b59e67f1d9d3c7cf13a55a544ad1bbd665b75ce1d8e8507908",
+   "__granito.webp": "5b9a1c23c99f157961a97fa20dab3ba451c50ccbd60648de3891b103176ed0c0",
+   "__cuarcita.webp": "336c415d13c6ba02bd695743496c11f94b873aadd7735c7140ec47ff305ffac3",
+   "__calacatta.webp": "b06a0f455a4201992dde040714c8f062efb1f521cd0aa8190e1c9f669a7ea392",
+   "__verde-alpi.webp": "2f5b8105baaed8755abc55b762052a5fb77fbc0cdb13e04128dac7b0550ff49e"
+  }
+ },
+ {
+  "code": "A21B",
+  "product_id": "a21b",
+  "dimensions_mm": [
+   550,
+   550,
+   780
+  ],
+  "chains_mm": [
+   [
+    55.0,
+    440.0,
+    55.0
+   ],
+   [
+    55.0,
+    440.0,
+    55.0
+   ],
+   [
+    60.0,
+    20.0,
+    200.0,
+    20.0,
+    108.0,
+    12.0,
+    358.0,
+    2.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   60.0,
+   80.0,
+   280.0,
+   300.0,
+   408.0,
+   420.0,
+   778.0,
+   780.0
+  ],
+  "scale": 10,
+  "assets": {
+   ".png": "3530a33a78842604a29e6a413a77fb6e25f000369115b2067aec036e33d11bae",
+   ".pdf": "ddf1d279dc41f5b1f7f28a741d2fa615aac4d2fa28f386606595a8d4459cd433",
+   "__travertino.webp": "d2e249a231b8200fc20fb3209f909cfbd4ec21eb459ae6aa79bcbb404549acb1",
+   "__caliza.webp": "18720c870417b8356a710ac01dd6359ad4356548d6f92926ad7c305b7d77dfb9",
+   "__macael.webp": "b2d2a8d91d126164eaf4cabfc421ca335122899e4a38259f67fe2e76af4ccb98",
+   "__carrara.webp": "dd9c5ab7dcb61df36bbc128dfd8e902fab0fc7e70ad0b390beb0099bc9b07d68",
+   "__marquina.webp": "e76cf20e67c3229da3be14af13b73d1f7921f12e7efd355e3bc9ee548c3b6771",
+   "__granito.webp": "14908fe13011b7da35e82a3ea80730e0af41d3d60d13844128c6d42cb648f1ea",
+   "__cuarcita.webp": "4df710c061d0599e31f5bdc1cf302b97f85f280d0c5f3eb1b141706e2e141c15",
+   "__calacatta.webp": "62353deef43fa97cdb56960ebc602b34a1cdc3addffa997cca1c1f2a9f7113a5",
+   "__verde-alpi.webp": "49c30335fef73ae0121fce26cd33ed17b50345f1a0fcbc95148f698a9a969ace"
+  }
+ },
+ {
+  "code": "A21C",
+  "product_id": "a21c",
+  "dimensions_mm": [
+   550,
+   550,
+   780
+  ],
+  "chains_mm": [
+   [
+    75.0,
+    400.0,
+    75.0
+   ],
+   [
+    75.0,
+    400.0,
+    75.0
+   ],
+   [
+    104.0,
+    6.0,
+    205.0,
+    145.0,
+    53.0,
+    12.0,
+    253.0,
+    2.0
+   ]
+  ],
+  "levels_mm": [
+   0,
+   104.0,
+   110.0,
+   315.0,
+   460.0,
+   513.0,
+   525.0,
+   778.0,
+   780.0
+  ],
+  "scale": 10,
+  "assets": {
+   ".png": "6d864e6eb8309b8781b814cba3db4cf9ca79eb68754c4b4a13e236d2e5ebaf10",
+   ".pdf": "4cb383af363d97272c837966e6d9f3df446094cf0dc020c7b8835e15285bc164",
+   "__travertino.webp": "4ccbc799ae55bf204ae5b568c7284e4214e02f2a4dc32c60f3325454908de4e9",
+   "__caliza.webp": "b92398832f6ef5306df9fb18b5ffa2aa6f828822dbf9c842dc84c6dbe89c404a",
+   "__macael.webp": "6f59e4fb0fcb16b3ed66a15cda59f2ba4bcd18954d54b8d9e8ca7674769418c1",
+   "__carrara.webp": "2581ca28dbb1b37094e7d1c06d819d87fada8ef8f4721e3963064ce59f68037e",
+   "__marquina.webp": "8e0b4e5ea55c10e3ed92c6007af12100f67a0ab3d9582b1ae6173e8f9cf3b9ca",
+   "__granito.webp": "ddec275a1a59302054bb05620c5c8b833ae7eeb08c9f8939deb04844066fe80a",
+   "__cuarcita.webp": "3d898f0d35fb84800934fd8dc7c2901b07452883f0807ce7f9abf0d7315f6349",
+   "__calacatta.webp": "b0b919e7a661baf687fd6e39b55b4a759b5f3879311fea70a834cd3153cba3d1",
+   "__verde-alpi.webp": "8806cfacce6e13d690bee1ec00cd7591e34e073cadb9f33d1295eaf28b93e28a"
+  }
+ }
+]
