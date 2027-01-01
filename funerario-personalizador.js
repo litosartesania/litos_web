@@ -280,17 +280,18 @@
       plan.removeAttribute('width');plan.removeAttribute('height');
       plan.classList.add('memorial-plan-svg');host.replaceChildren(plan);
       const list=document.createElement('ol');
-      const face=scene.face,rounded=value=>Math.round(value*10)/10;
+      const face=scene.face;
       for(const box of scene.boxes){
         const row=document.createElement('li');
         const item=box.id?(box.kind.startsWith('accessory')?catalog.accessories:catalog.ornaments).find(candidate=>candidate.id===box.id):null;
         const field=box.kind.startsWith('text:')?catalog.fields.find(candidate=>'text:'+candidate.id===box.kind):null;
         const label=field?'Texto: '+field.label:item?.name||({frame:'Marco',separator:'Separador',secondSeparator:'Separador 2'}[box.kind]||box.kind);
-        row.textContent=`${label}: X ${rounded((box.x-face.x)/face.w*width)} · Y ${rounded((box.y-face.y)/face.h*height)} · ${rounded(box.w/face.w*width)} × ${rounded(box.h/face.h*height)} mm`;
+        const p=window.LitosMemorialExport.placement(box,face,width,height);
+        row.textContent=label+' · X '+p.x+' · Y '+p.y+' · '+p.w+' × '+p.h+' mm';
         list.append(row);
       }
       $('plan-measures').replaceChildren(list);
-    }catch(error){const p=document.createElement('p');p.textContent=error.message;host.replaceChildren(p);button.disabled=true;}
+    }catch(error){const p=document.createElement('p');p.textContent=error.message;host.replaceChildren(p);$('plan-measures').replaceChildren();button.disabled=true;}
   }
   const galleryGroups={cruces:['cruces'],religiosas:['religiosas'],flores:['flores','simbolos'],secondary:['flores','simbolos'],marcos:['marcos'],separadores:['separadores']};
   const gallerySlot={cruces:'symbol',religiosas:'devotional',flores:'ornament',secondary:'secondary',marcos:'frame',separadores:'separator'};
@@ -455,7 +456,7 @@
   $('reset').addEventListener('click',()=>{activePreset=null;state=initial();sync();renderGallery();render();});
   $('plan-download').addEventListener('click',()=>{
     if(!scene||scene.truncated||scene.unrendered)return;
-    try{window.LitosMemorialExport.downloadPlan(scene,Number($('width-mm').value),Number($('height-mm').value));status('Plano acotado descargado. Coteja las medidas y la tipografía con el taller antes de producir.');}
+    try{window.LitosMemorialExport.downloadPlan(scene,Number($('width-mm').value),Number($('height-mm').value));status('Plano acotado descargado.');}
     catch(error){status(error.message);}
   });
   $('download').addEventListener('click',async()=>{

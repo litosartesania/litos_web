@@ -44,20 +44,13 @@ done
 printf 'Site package with all 63 verified PNGs: '; du -sh "$site"
 
 
-# Nine reviewed conceptual drawings, copied verbatim.
-mkdir -p "$site/assets/catalogo/planos"
-for asset in mesa-comedor-oval.png mesa-comedor-red.png mesa-comedor-rect.png mesa-centro-mon.png mesa-centro-red.png consola-esc.png banco-esc.png mesa-aux-ped.png lavabo-ped.png; do
- cp "assets/catalogo/planos/$asset" "$site/assets/catalogo/planos/$asset"
+# Sólo las láminas vigentes. Los originales anteriores quedan en el repositorio.
+mkdir -p "$site/assets/catalogo/planos-r1" "$site/assets/catalogo/revisiones/20261013/variantes"
+for model in mesa-comedor-oval mesa-comedor-red mesa-comedor-rect mesa-centro-mon mesa-centro-red mesa-aux-ped mesa-aux-bal consola-esc consola-rect banco-esc banco-rect lavabo-ped lavabo-sobre encimera-bano encimera-cocina balda panel bandeja peana cuenco macetero mesa-auxiliar-base-cruzada mesa-parchis-taracea-piedra ajedrez-marmol mesa-auxiliar-piedra-metal pisapapeles; do
+ cp "assets/catalogo/planos-r1/$model.png" "$site/assets/catalogo/planos-r1/$model.png"
 done
-
-# Explicitly allowlist only the eleven corrected originals reviewed 2026-10-13.
-# The prior 63 variants and 9 technical sheets remain unchanged and still ship.
-mkdir -p "$site/assets/catalogo/revisiones/20261013/variantes" "$site/assets/catalogo/revisiones/20261013/planos"
 for material in travertino caliza macael carrara marquina granito cuarcita calacatta verde-alpi; do
  cp "assets/catalogo/revisiones/20261013/variantes/consola-esc__$material.png" "$site/assets/catalogo/revisiones/20261013/variantes/consola-esc__$material.png"
-done
-for model in consola-esc mesa-comedor-oval; do
- cp "assets/catalogo/revisiones/20261013/planos/$model.png" "$site/assets/catalogo/revisiones/20261013/planos/$model.png"
 done
 
 # Seven selected original travertine PNGs, strictly allowlisted by reviewed slug.
@@ -71,13 +64,6 @@ done
 mkdir -p "$site/assets/catalogo/revisiones/20261013/travertino-extra-seleccion"
 for model in consola-rect banco-rect encimera-bano encimera-cocina panel peana macetero; do
  cp "assets/catalogo/revisiones/20261013/travertino-extra-seleccion/${model}__travertino.png" "$site/assets/catalogo/revisiones/20261013/travertino-extra-seleccion/${model}__travertino.png"
-done
-
-# Do not stage all review candidates or SVGs in public Pages. Only 12 SHA-verified
-# conceptual orthographic PNGs are included in the published asset allowlist.
-mkdir -p "$site/assets/catalogo/revisiones/20261013/planos-12-seleccion"
-for model in mesa-aux-bal consola-rect banco-rect lavabo-sobre encimera-bano encimera-cocina balda panel bandeja peana cuenco macetero; do
- cp "assets/catalogo/revisiones/20261013/planos-12-seleccion/${model}.png" "$site/assets/catalogo/revisiones/20261013/planos-12-seleccion/${model}.png"
 done
 
 # Eight approved Mesa auxiliar pedestal materials; only selected original PNGs.

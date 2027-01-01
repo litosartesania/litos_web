@@ -50,21 +50,21 @@ FILES = {
     "funerario.html": (
         'id="memorial-workbench"',
         *MEMORIAL_URLS,
-        "Recreación digital orientativa",
+        "Composición digital a partir de las medidas indicadas.",
         CONTACT_ACTION,
     ),
     "mobiliario.html": (
         "muestras.js?v=hoja-20261230-fichas",
-        "styles.css?v=limpieza-20261230-menu",
-        "catalogo-precios.js?v=hoja-20261230-fichas-menu",
-        "Colección conceptual · 25 productos · 9 piedras · 21 planos",
+        "styles.css?v=limpieza-20261230-menu-planos-r1",
+        "catalogo-precios.js?v=planos-r1",
+        "Colección conceptual · 25 productos · 9 piedras · 25 planos",
         'class="catalog-workspace"',
         CONTACT_ACTION,
     ),
     "grabados.html": (
         "Inscripciones en piedra",
         "Pisapapeles de piedra", "Nombre Apellido Apellido", 'data-paper-view="dimensions"', "Canto recto pulido", "Esquina a 90°",
-        "muestras.js?v=hoja-20261230-fichas", "pisapapeles.js?v=hoja-20261230-fichas",
+        "muestras.js?v=hoja-20261230-fichas", "pisapapeles.js?v=planos-r1",
         "pisapapeles-verde-carrara.webp",
         'id="paper-price"', "Precio orientativo por unidad",
         "Mural «Si…»",
@@ -255,12 +255,6 @@ def check(attempt):
         assert script.count(p)==1,('extra travertine mapping',p)
         b=read_live(p,attempt)
         assert len(b)==i['size_bytes'] and hashlib.sha256(b).hexdigest()==i['sha256'],('extra travertine SHA-256',p)
-    for i in NEW_PLANS:
-        p=i['path']
-        assert p=='assets/catalogo/revisiones/20261013/planos-12-seleccion/'+i['product_id']+'.png'
-        assert script.count(p)==1,('new plan mapping',p)
-        b=read_live(p,attempt)
-        assert len(b)==i['size_bytes'] and hashlib.sha256(b).hexdigest()==i['sha256'],('new plan SHA-256',p)
     for x in MESA_AUX_PHOTOS:
         rel=x['path']
         assert rel=='assets/catalogo/revisiones/20261013/mesa-aux-ped-8-seleccion/mesa-aux-ped__'+x['stone_id']+'.png'
@@ -306,11 +300,10 @@ TRAVERTINE = json.loads((ROOT/'docs/TRAVERTINO_7_REVISION_20261013.json').read_t
 assert len(TRAVERTINE)==7 and len({x['product_id'] for x in TRAVERTINE})==7
 EXTRA_TRAVERTINE=json.loads((ROOT/'docs/TRAVERTINO_7_EXTRAS_INTEGRACION_20261013.json').read_text())['images']
 assert len(EXTRA_TRAVERTINE)==7 and len({x['product_id'] for x in EXTRA_TRAVERTINE})==7
-assert len(REVISIONS)==11
-PLANS = json.loads((ROOT/'docs/PLANOS_TECNICOS_20261012.json').read_text())['products']
-assert len(PLANS)==9
-NEW_PLANS=json.loads((ROOT/'docs/PLANOS_12_SELECCION_20261013.json').read_text(encoding='utf-8'))['images']
-assert len(NEW_PLANS)==12 and len({i['product_id'] for i in NEW_PLANS})==12
+REVISIONS=[i for i in REVISIONS if i['kind']=='material_variant']
+assert len(REVISIONS)==9
+PLANS=json.loads((ROOT/'docs/PLANOS_R1.json').read_text())
+assert len(PLANS)==26 and len({p['product_id'] for p in PLANS})==26
 
 MESA_AUX_PHOTOS=json.loads((ROOT/'docs/MESA_AUX_PED_8_VARIANTES_20261013.json').read_text(encoding='utf-8'))['images']
 assert len(MESA_AUX_PHOTOS)==8 and len({x['stone_id'] for x in MESA_AUX_PHOTOS})==8
@@ -332,7 +325,8 @@ for attempt in range(1, 25):
         check(attempt)
         script=read_live('catalogo-precios.js',attempt).decode('utf-8')
         for p in PLANS:
-            assert script.count(p['path'])==(0 if p['product_id'] in ('consola-esc','mesa-comedor-oval') else 1), 'stale approved drawing map'
+            source=read_live('grabados.html',attempt).decode('utf-8') if p['product_id']=='pisapapeles' else script
+            assert p['path'] in source, 'stale drawing map'
             data=read_live(p['path'],attempt)
             assert len(data)==p['size_bytes'] and hashlib.sha256(data).hexdigest()==p['sha256'], 'drawing SHA-256 mismatch'
 

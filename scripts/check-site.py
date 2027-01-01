@@ -143,21 +143,24 @@ items=[i for m in manifests for i in m['items']]
 variants={i['path'] for i in items}
 assert len(variants)==63 and all(p.startswith('assets/catalogo/variantes/') and p.endswith('.png') and '..' not in Path(p).parts for p in variants)
 expected.update(variants)
-plans=json.loads((root.parent/'docs/PLANOS_TECNICOS_20261012.json').read_text())['products']
-assert len(plans)==9 and len({p['product_id'] for p in plans})==9
-assert all(p['review_status']=='REVISADO_CON_HIPOTESIS' and p['width']==1600 and p['height']==1200 and p['path']=='assets/catalogo/planos/'+p['product_id']+'.png' for p in plans)
+plans=json.loads((root.parent/'docs/PLANOS_R1.json').read_text())
 plan_paths={p['path'] for p in plans}
+assert len(plans)==len(plan_paths)==len({p['product_id'] for p in plans})==26
+assert sum(p['size_bytes'] for p in plans)<6000000
+for p in plans:
+ assert re.fullmatch('[a-z0-9-]+',p['product_id']) and p['path']=='assets/catalogo/planos-r1/'+p['product_id']+'.png'
+ assert len(p['chains_mm'])==len(p['dimensions_mm'])==3
+ for parts,total in zip(p['chains_mm'],p['dimensions_mm']):
+  assert parts and min(parts)>0 and sum(parts)==total,(p['product_id'],parts,total)
 expected.update(plan_paths)
-# User-approved revised originals: nine console materials and two drawings. Old files stay.
-corrections=json.loads((root.parent/'docs/IMPORTACION_CONSOLA_ESC_20261013.json').read_text(encoding='utf-8'))['images']
-assert len(corrections)==11 and len({x['path'] for x in corrections})==11
+# Only the nine photographs remain active from this revision.
+corrections=[i for i in json.loads((root.parent/'docs/IMPORTACION_CONSOLA_ESC_20261013.json').read_text())['images'] if i['kind']=='material_variant']
 stone_ids={'travertino','caliza','macael','carrara','marquina','granito','cuarcita','calacatta','verde-alpi'}
-assert {x['stone_id'] for x in corrections if x['kind']=='material_variant'}==stone_ids
-assert {x['product_id'] for x in corrections if x['kind']=='technical_drawing'}=={'consola-esc','mesa-comedor-oval'}
+assert len(corrections)==9 and {i['stone_id'] for i in corrections}==stone_ids
 for i in corrections:
  rel=i['path']
  assert rel.startswith('assets/catalogo/revisiones/20261013/') and '..' not in Path(rel).parts and rel.endswith('.png')
- assert rel==('assets/catalogo/revisiones/20261013/variantes/consola-esc__'+i['stone_id']+'.png' if i['kind']=='material_variant' else 'assets/catalogo/revisiones/20261013/planos/'+i['product_id']+'.png')
+ assert rel=="assets/catalogo/revisiones/20261013/variantes/consola-esc__"+i["stone_id"]+".png"
  blob=(root/rel).read_bytes()
  assert len(blob)==i['size_bytes'] and hashlib.sha256(blob).hexdigest()==i['sha256'],('corrected image SHA-256',rel)
  assert blob[:8]==b'\x89PNG\r\n\x1a\n'
@@ -199,31 +202,13 @@ for i in extra_selection:
  assert (root/'catalogo-precios.js').read_text(encoding='utf-8').count(p)==1
  extra_paths.add(p)
 expected.update(extra_paths)
-# Twelve owner-supplied reviewed-for-preview ortho plates: SHA, allowlist, projection size.
-selected_drawings=json.loads((root.parent/'docs/PLANOS_12_SELECCION_20261013.json').read_text(encoding='utf-8'))['images']
-missing_ids={'mesa-aux-bal','consola-rect','banco-rect','lavabo-sobre','encimera-bano','encimera-cocina','balda','panel','bandeja','peana','cuenco','macetero'}
-assert len(selected_drawings)==12 and {i['product_id'] for i in selected_drawings}==missing_ids
-assert not ({i['product_id'] for i in plans}&missing_ids)
-new_drawings=set()
-for i in selected_drawings:
- p=i['path']
- assert i['review_status']=='PROPUESTA_PARA_REVISION_NO_PUBLICADA'
- assert p=='assets/catalogo/revisiones/20261013/planos-12-seleccion/'+i['product_id']+'.png'
- assert i['source_path']=='assets/catalogo/revisiones/20261013/planos-12-candidatos/'+i['product_id']+'.png'
- assert p not in new_drawings and '..' not in Path(p).parts
- b=(root/p).read_bytes()
- assert len(b)==i['size_bytes'] and hashlib.sha256(b).hexdigest()==i['sha256'],('new drawing SHA-256',p)
- assert b[:8]==b'\x89PNG\r\n\x1a\n'
- assert (int.from_bytes(b[16:20],'big'),int.from_bytes(b[20:24],'big'))==(i['width'],i['height'])==(1600,1200)
- assert (root/'catalogo-precios.js').read_text(encoding='utf-8').count(p)==1,('new drawing mapping',p)
- new_drawings.add(p)
 js=(root/'catalogo-precios.js').read_text(encoding='utf-8')
 mapped=re.search(r'const approvedTechnicalDrawings=Object\.freeze\((\{[^\n]*\})\);',js)
 assert mapped
 drawing_map=json.loads(mapped.group(1))
-assert len(drawing_map)==21 and set(drawing_map)==({p['product_id'] for p in plans}|missing_ids)
-assert all(drawing_map[i['product_id']]==i['path'] for i in selected_drawings)
-expected.update(new_drawings)
+assert drawing_map=={i['product_id']:i['path'] for i in plans if i['product_id']!='pisapapeles'}
+assert set(drawing_map)=={r[0] for r in json.loads(re.search(r'const products=(.*);',js)[1])}
+assert 'No es plano de fabricación' not in js and 'Plano técnico pendiente' not in js
 # All 8 original owner-provided stone views of Mesa auxiliar pedestal: exact bytes and selection.
 mesa_aux_manifest=json.loads((root.parent/'docs/MESA_AUX_PED_8_VARIANTES_20261013.json').read_text(encoding='utf-8'))
 mesa_aux_photos=mesa_aux_manifest['images']
@@ -342,9 +327,10 @@ for i in macetero_images:
 expected.update(macetero_paths)
 for p in plans:
  data=(root/p['path']).read_bytes()
- assert data[:8]==b'\x89PNG\r\n\x1a\n' and int.from_bytes(data[16:20],'big')==1600 and int.from_bytes(data[20:24],'big')==1200
+ assert data[:8]==b'\x89PNG\r\n\x1a\n' and int.from_bytes(data[16:20],'big')==p['width']==2100 and int.from_bytes(data[20:24],'big')==p['height']==1486
  assert len(data)==p['size_bytes'] and hashlib.sha256(data).hexdigest()==p['sha256'], ('technical drawing integrity',p['path'])
- assert (root/'catalogo-precios.js').read_text().count(p['path'])==(0 if p['product_id'] in ('consola-esc','mesa-comedor-oval') else 1)
+ page='grabados.html' if p['product_id']=='pisapapeles' else 'catalogo-precios.js'
+ assert p['path'] in (root/page).read_text()
 
 memorial_manifest=json.loads((root.parent/'docs/FUNERARIO_ASSETS_MANIFEST.json').read_text())
 memorial_paths={i['path'] for i in memorial_manifest['files']}|{'funerario-recursos.js','funerario-compositor.js','funerario-exportar.js'}
@@ -367,8 +353,8 @@ for item in items:
  data=f.read_bytes()
  assert len(data)==item['size_bytes'], ('wrong PNG size',item['path'])
  assert hashlib.sha256(data).hexdigest()==item['sha256'], ('wrong PNG SHA-256',item['path'])
-assert sum((root/p).stat().st_size for p in actual-variants-plan_paths-review_paths-selection_paths-extra_paths-new_drawings-mesa_aux_paths-mesa_bal_paths-new80_paths-bandeja_paths-macetero_paths-memorial_paths-hq_images-stone_metal_paths-cross_base_paths-engraving_paths-tessera_paths)<2500000, 'non-variant site unexpectedly large'
-assert sum((root/p).stat().st_size for p in actual)<sum(i['size_bytes'] for i in items)+sum(p['size_bytes'] for p in plans)+sum(i['size_bytes'] for i in corrections)+sum(i['size_bytes'] for i in selection)+sum(i['size_bytes'] for i in extra_selection)+sum(i['size_bytes'] for i in selected_drawings)+sum(i['size_bytes'] for i in mesa_aux_photos)+sum(i['size_bytes'] for i in mesa_bal_photos)+sum(i['size_bytes'] for i in new80)+sum(i['size_bytes'] for i in bandeja_images)+sum(i['size_bytes'] for i in macetero_images)+2500000+memorial_bytes+sum((root/p).stat().st_size for p in hq_images)+stone_metal_bytes+cross_base_bytes+sum((root/p).stat().st_size for p in engraving_paths)+sum((root/p).stat().st_size for p in tessera_paths), 'site package unexpectedly large'
+assert sum((root/p).stat().st_size for p in actual-variants-plan_paths-review_paths-selection_paths-extra_paths-mesa_aux_paths-mesa_bal_paths-new80_paths-bandeja_paths-macetero_paths-memorial_paths-hq_images-stone_metal_paths-cross_base_paths-engraving_paths-tessera_paths)<2500000, 'non-variant site unexpectedly large'
+assert sum((root/p).stat().st_size for p in actual)<sum(i['size_bytes'] for i in items)+sum(p['size_bytes'] for p in plans)+sum(i['size_bytes'] for i in corrections)+sum(i['size_bytes'] for i in selection)+sum(i['size_bytes'] for i in extra_selection)+sum(i['size_bytes'] for i in mesa_aux_photos)+sum(i['size_bytes'] for i in mesa_bal_photos)+sum(i['size_bytes'] for i in new80)+sum(i['size_bytes'] for i in bandeja_images)+sum(i['size_bytes'] for i in macetero_images)+2500000+memorial_bytes+sum((root/p).stat().st_size for p in hq_images)+stone_metal_bytes+cross_base_bytes+sum((root/p).stat().st_size for p in engraving_paths)+sum((root/p).stat().st_size for p in tessera_paths), 'site package unexpectedly large'
 htmls={p:(root/p).read_text() for p in pages}
 # Canonical global navigation must remain byte-equivalent across all pages
 # except the current-page accessibility marker.
@@ -441,7 +427,7 @@ assert all(p not in htmls['teselas.html'] for p in ('tessera-features','tessera-
 assert 'mosaico-piscina-peces-circular.webp' in htmls['teselas.html'] and 'El uso sumergido requiere comprobar' in htmls['teselas.html'], 'pool mosaic disclosures missing'
 assert 'id="memorial-workbench"' in htmls['funerario.html'] and 'id="memorial-text"' in htmls['funerario.html']
 assert 'Lápida de columbario' in htmls['funerario.html'] and 'Lápida con portada' in htmls['funerario.html'] and 'Losa para panteón' in htmls['funerario.html']
-assert 'no son estándares' in htmls['funerario.html']
+assert 'Composición digital a partir de las medidas indicadas.' in htmls['funerario.html']
 assert 'funerario-personalizador.js' in htmls['funerario.html']
 assert all('id="memorial-gallery-'+group+'"' in htmls['funerario.html'] for group in ('cruces','religiosas','flores','secondary','marcos','separadores')), 'motif galleries missing'
 assert 'id="memorial-gallery-category"' not in htmls['funerario.html'], 'obsolete duplicate tab/gallery remains'
@@ -464,11 +450,11 @@ assert all(len(row)==5 and all(isinstance(item,str) for item in row) for row in 
 assert all(len(row)==3 and re.fullmatch(r'#[a-fA-F0-9]{6}', row[2]) for row in stones)
 assert all(x in htmls['grabados.html'] for x in ('id="paper-price"','Precio orientativo por unidad','Incluye un nombre o un logotipo sencillo.'))
 assert 'const selections = new Map(' in js and 'drawCard(id)' in js
-assert all(x in htmls['grabados.html'] for x in ('pisapapeles.js?v=hoja-20261230-fichas','id="pisapapeles"','data-paper-view="dimensions"','id="dimensions"','>10 cm<','>2 cm<','Canto recto pulido','Esquina a 90°','Nombre Apellido Apellido','pisapapeles-verde-carrara.webp'))
+assert all(x in htmls['grabados.html'] for x in ('pisapapeles.js?v=planos-r1','id="pisapapeles"','data-paper-view="dimensions"','id="dimensions"','100 × 100 × 20 mm','80 × 80 mm','Canto recto pulido','Esquina a 90°','Nombre Apellido Apellido','pisapapeles-verde-carrara.webp'))
 paper=(root/'pisapapeles.js').read_text(encoding='utf-8')
 assert all(x not in paper+samples for x in ('fetch(', 'XMLHttpRequest','sendBeacon','localStorage','sessionStorage','document.cookie','innerHTML'))
 assert 'simulación digital de tonalidad' not in htmls['mobiliario.html']
-assert 'catalogo-precios.js?v=hoja-20261230-fichas-menu' in htmls['mobiliario.html']
+assert 'catalogo-precios.js?v=planos-r1' in htmls['mobiliario.html']
 assert 'material-preview' in (root/'catalogo-precios.js').read_text() and 'tonalMockup:false' in (root/'catalogo-precios.js').read_text()
 assert 'referenceByProduct' in (root/'catalogo-precios.js').read_text() and 'concept-availability' in (root/'catalogo-precios.js').read_text()
 assert all((root/'catalogo-precios.js').read_text().count(item['path'])==(0 if item['path'].startswith('assets/catalogo/variantes/consola-esc__') else 1) for item in items)
@@ -536,7 +522,7 @@ if '--production' in sys.argv:
  assert 'no procesa pagos' in htmls['aviso-legal.html'], 'release blocked: legal payment scope missing'
  assert 'publicidad remunerada' in htmls['aviso-legal.html'].lower(), 'release blocked: economic purpose unclear'
  assert 'GitHub Pages' in htmls['privacidad.html'] and 'IP' in htmls['privacidad.html'], 'release blocked: technical data processing not described'
- assert 'Colección conceptual · 25 productos · 9 piedras · 21 planos' in htmls['mobiliario.html']
+ assert 'Colección conceptual · 25 productos · 9 piedras · 25 planos' in htmls['mobiliario.html']
  assert 'Explora 21 conceptos en una galería' not in htmls['mobiliario.html']
  assert 'Imagen conceptual · Línea en estudio' not in htmls['mobiliario.html']
  assert 'Imágenes conceptuales, no portfolio ejecutado' not in htmls['mobiliario.html']
