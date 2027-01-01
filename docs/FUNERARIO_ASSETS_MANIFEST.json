@@ -209,8 +209,8 @@
     },
     {
       "path": "assets/funerario/configuracion/catalogo.json",
-      "bytes": 69305,
-      "sha256": "23370f6ca5202225a49e57dec6f55deaaf7c2e409d18ec6919c3c0f181c3b66d"
+      "bytes": 69945,
+      "sha256": "fc0d074bf97b056edf77a34e1ceb8c9d96cea246a3a6fda9f83a5181ff2432c0"
     },
     {
       "path": "assets/funerario/configuracion/modelos-comerciales.json",
@@ -386,6 +386,16 @@
       "path": "assets/funerario/materiales/tezal-2.webp",
       "bytes": 76770,
       "sha256": "46d8474c1e22a0326cdbc1c5abde0ffd77f354476cf57caa46f0e152bbf5a7c3"
+    },
+    {
+      "path": "assets/funerario/materiales/travertino-1.webp",
+      "bytes": 11440,
+      "sha256": "7956e0f8f421dadeac101daf9a918468d736a6f0f59152a0ca20917049644735"
+    },
+    {
+      "path": "assets/funerario/materiales/travertino-2.webp",
+      "bytes": 7576,
+      "sha256": "3a175fb28db5ed53f6eb8f96c697d483209b4b13c0de78fc68530d567af1cad6"
     },
     {
       "path": "assets/funerario/ornamentos/cruces/biselada.svg",

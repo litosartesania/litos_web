@@ -17,12 +17,15 @@ async () => {
   const inscription='TEXTO FICTICIO DE PRUEBA';
   field.value=inscription;field.dispatchEvent(new Event('input',{bubbles:true}));await raf();
   const locationBefore=location.href;
+  let variants=0;
   for(const material of catalog.materials)for(const variant of material.variants){
     await select('stone',material.id);await select('variant',variant.id);
     const svg=document.getElementById('memorial-slab');
     assert(svg.dataset.stone===material.id&&svg.dataset.variant===variant.id,'material/variant selection');
     assert(svg.querySelector('[data-field="name"]').textContent.includes(inscription),'material must retain text');
-    assert(svg.querySelector('image').getAttribute('href').startsWith('data:image/webp;base64,'),'embedded texture');
+    const texture=svg.querySelector('#stone image').getAttribute('href');
+    assert(texture.startsWith('data:image/webp;base64,')&&texture===window.LitosMemorialData.resources[variant.path],'embedded texture: '+variant.path);
+    variants++;
   }
   for(const item of catalog.ornaments.filter(x=>x.publicSelectable!==false)){
     const target=item.category==='cruces'?'symbol':item.category==='religiosas'?'devotional':item.category==='separadores'?'separator':item.category==='marcos'?'frame':'ornament';
@@ -115,5 +118,5 @@ async () => {
   for(const img of allImages)img.loading='eager';
   await Promise.all(allImages.map(img=>img.decode()));
   assert(allImages.every(img=>img.complete&&img.naturalWidth>0),'broken image');
-  return {compositions,materials:catalog.materials.length,variants:14,ornaments:catalog.ornaments.length,fonts:catalog.fonts.length,layouts:catalog.layouts.length,overflow:0};
+  return {compositions,materials:catalog.materials.length,variants,ornaments:catalog.ornaments.length,fonts:catalog.fonts.length,layouts:catalog.layouts.length,overflow:0};
 }

@@ -155,6 +155,7 @@ with sync_playwright() as p:
    assert page.locator('#memorial-canvas').bounding_box()['y']>=0
   page.locator('.memorial-controls > details').evaluate_all('(els)=>els.forEach(e=>e.open=false)')
   page.locator('.memorial-controls > details > summary').first.click()
+  assert page.locator('.memorial-swatch span').evaluate_all('(labels)=>labels.length===8 && labels.every(e=>e.scrollWidth<=e.clientWidth+1)'),w
   page.locator('.memorial-next-step').first.click()
   assert page.locator('.memorial-controls > details').nth(1).get_attribute('open') is not None
   page.locator('#memorial-canvas').scroll_into_view_if_needed()

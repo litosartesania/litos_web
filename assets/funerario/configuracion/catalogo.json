@@ -147,6 +147,27 @@
           "path": "assets/funerario/materiales/quintana-2.webp"
         }
       ]
+    },
+    {
+      "id": "travertino",
+      "name": "Travertino",
+      "family": "Travertino",
+      "dark": false,
+      "description": "Beige cálido con poros finos y vetas suaves.",
+      "source": "https://www.levantina.com/producto/travertino/",
+      "status": "Recreación orientativa · pendiente de muestra LITOS",
+      "variants": [
+        {
+          "id": "1",
+          "name": "Recreación A",
+          "path": "assets/funerario/materiales/travertino-1.webp"
+        },
+        {
+          "id": "2",
+          "name": "Recreación B",
+          "path": "assets/funerario/materiales/travertino-2.webp"
+        }
+      ]
     }
   ],
   "models": [

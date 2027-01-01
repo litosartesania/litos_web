@@ -8,7 +8,8 @@ const catalog={version:1,materials:[
  ['macael','Blanco Macael','Mármol',false,'Fondo blanco cristalino con vetas grises suaves.','https://www.marmolesmacael.com/catalogo'],
  ['italia','Blanco Italia','Mármol · denominación por confirmar',false,'Interpretación blanca veteada; variedad exacta pendiente.','https://grupocarmenamarmoles.com/catalogo/marmol-blanco-italia/'],
  ['champagne','Blanco Champagne','Granito',false,'Grano medio negro y gris sobre blanco.','https://arteaco.es/home/materiales/granito/gblanco/blancochampagne/'],
- ['quintana','Gris Quintana','Granito',false,'Gris compacto de grano fino a medio.','https://canterasagustintena.com/gris-quintana/']
+ ['quintana','Gris Quintana','Granito',false,'Gris compacto de grano fino a medio.','https://canterasagustintena.com/gris-quintana/'],
+ ['travertino','Travertino','Travertino',false,'Beige cálido con poros finos y vetas suaves.','https://www.levantina.com/producto/travertino/']
 ].map(([id,name,family,dark,description,source])=>({id,name,family,dark,description,source,status:'Recreación orientativa · pendiente de muestra LITOS',variants:[1,2].map(n=>({id:String(n),name:'Recreación '+(n===1?'A':'B'),path:`${root}/materiales/${id}-${n}.webp`}))})),
 models:[
  {id:'nicho',name:'Lápida de nicho recta',face:[.11,.19,.78,.65],architecture:'recta',note:'Proporción ilustrativa; introduce las medidas verificadas de la pieza.'},

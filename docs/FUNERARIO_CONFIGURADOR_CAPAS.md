@@ -58,8 +58,9 @@ Estado: prototipo funcional para revisión. Rama `work/funerario-capas-20261017`
 | Blanco Italia | A y B, provisionales | [Grupo Carmena](https://grupocarmenamarmoles.com/catalogo/marmol-blanco-italia/): confirma denominación comercial; la evidencia no identifica una variedad única | **Identificar piedra exacta y sustituir recreaciones si no corresponden** |
 | Blanco Champagne | A y B | [Arteaco](https://arteaco.es/home/materiales/granito/gblanco/blancochampagne/): granito blanco grisáceo con grano negro/gris | Validar distribución y grano; no interpretarlo como mármol crema |
 | Gris Quintana | A y B | [Canteras Agustín Tena](https://canterasagustintena.com/gris-quintana/): granito gris de cantera propia | Validar selección, tono y acabado |
+| Travertino | A y B | [Familia de travertinos de Levantina](https://www.levantina.com/producto/travertino/). Beige veteado en A y de aspecto más uniforme en B | Contrastar el color, el poro y el acabado con una muestra del taller |
 
-Los 14 WebP son **recreaciones generadas originales, no fotografías de muestras ni reproducciones certificadas de las variedades del taller**. Hay rasgos generales contrastados, pero no una calibración mineral o colorimétrica: la escala de grano, las vetas y los brillos necesitan revisión. No se consideran recursos comerciales definitivos ni obras ejecutadas. Dos atlas nuevos de 4 × 2 campos se empaquetaron por celdas completas, sin deformar las superficies ni incorporar originales particulares. La octava celda no se utiliza.
+Los 16 WebP son **recreaciones digitales orientativas**. La escala del grano, las vetas y el brillo requieren contraste con muestras del taller. Las catorce primeras texturas proceden de siete celdas de cada uno de los dos atlas de 4 × 2. Las dos de travertino se generaron por separado y se guardaron en `assets/funerario/materiales/travertino-1.webp` y `travertino-2.webp`. La octava celda de cada atlas sigue sin utilizarse.
 
 ## Tipografías y licencias
 
